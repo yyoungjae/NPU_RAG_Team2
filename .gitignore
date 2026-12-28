@@ -1,0 +1,23 @@
+# API 키
+.env
+.env.*
+!.env.example
+
+# 원문 문서와 벡터 DB (재배포 금지)
+data/
+chroma_db/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 편집기, OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
