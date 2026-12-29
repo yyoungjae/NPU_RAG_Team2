@@ -8,7 +8,9 @@ dependencies = [
     "chromadb>=1.5.9",
     "fastapi>=0.170.3",
     "langchain-openai>=1.8.11",
+    "langchain-text-splitters>=1.2.0",
     "openai>=3.76.1",
+    "pypdf>=7.4.2",
     "python-dotenv>=1.2.5",
     "uvicorn>=0.58.0",
 ]
