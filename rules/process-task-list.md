@@ -19,7 +19,7 @@
 ```text
 [완료] 2.1 안내서 텍스트 추출
 변경: scripts/ingest.py, tests/test_ingest.py
-검증: python -m pytest tests/test_ingest.py → 실제 결과
+검증: uv run python -m pytest tests/test_ingest.py → 실제 결과
 확인할 점: 사용자가 직접 봐야 할 것 (없으면 생략)
 다음: 2.2 인쇄 쪽번호 연결. 진행할까요?
 ```
@@ -30,7 +30,7 @@
 
 하위 작업이 모두 `[x]`가 되면 다음을 순서대로 한다.
 
-1. 전체 테스트(`python -m pytest`)를 실행한다. 실패하면 커밋하지 않는다.
+1. 전체 테스트(`uv run python -m pytest`)를 실행한다. 실패하면 커밋하지 않는다.
 2. 임시 파일과 디버그 코드를 정리한다.
 3. `git status`로 `.env`, `data/`, `chroma_db/`가 포함되지 않았는지 확인한다.
 4. 커밋할 파일과 메시지를 보여 주고 승인을 받는다.

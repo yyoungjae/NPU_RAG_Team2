@@ -11,6 +11,7 @@
 | 임베딩 모델 | `furiosa-ai/Qwen3-Embedding-8B` | 문서와 질문을 벡터로 변환 |
 | 생성 모델 | `furiosa-ai/Qwen3-30B-A3B-FP8` | 검색된 근거로 답변 생성 |
 | 추론 환경 | Furiosa RNGD (NPU), OpenAI 호환 API | 모델 실행 |
+| 패키지 관리 | uv | Python 버전, 가상환경, 패키지 관리 |
 | 테스트 | pytest | 백엔드 자동 테스트 |
 
 **질문 처리 흐름:** 화면(React) → FastAPI → Chroma에서 근거 검색 → RNGD에서 답변 생성 → 답변과 출처 표시
@@ -26,8 +27,14 @@ Windows PowerShell 기준입니다. **(준비 중)** 표시가 있는 단계는 
 | 프로그램 | 버전 | 확인 명령 |
 | :-- | :-- | :-- |
 | Git | 최신 버전 | `git --version` |
-| Python | 3.13 | `py -3.13 --version` |
+| uv | 최신 버전 | `uv --version` |
 | Node.js (npm 포함) | 최신 LTS | `node --version` |
+
+uv가 없으면 아래 명령으로 설치하고 터미널을 다시 엽니다. Python은 따로 설치하지 않아도 됩니다.
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
 
 ### 2. 저장소 받기
 
@@ -44,26 +51,23 @@ cd NPU_RAG_Team2
 git switch docs/3-file-system
 ```
 
-### 3. Python 가상환경
+### 3. Python 가상환경과 패키지 (준비 중: 작업 1.2)
 
 ```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\Activate.ps1
+uv sync
 ```
 
-프롬프트 앞에 `(.venv)`가 보이면 켜진 것입니다. 스크립트 실행이 차단되면 아래 명령을 실행한 뒤 다시 켭니다. 현재 터미널에만 적용됩니다.
+`.venv` 가상환경을 만들고 `uv.lock`에 적힌 버전으로 패키지를 설치합니다. Python 3.13이 없으면 uv가 내려받습니다. `git pull` 후 `pyproject.toml`이나 `uv.lock`이 바뀌었으면 다시 실행합니다.
+
+가상환경을 직접 켤 필요 없이 명령 앞에 `uv run`을 붙여 실행합니다.
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+uv run python --version
 ```
 
-### 4. Python 패키지 (준비 중: 작업 1.2)
+패키지를 추가할 때는 `pip install` 대신 `uv add 패키지명`을 쓰고, 바뀐 `pyproject.toml`과 `uv.lock`을 함께 커밋합니다.
 
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### 5. 환경 변수 (준비 중: 작업 1.3)
+### 4. 환경 변수 (준비 중: 작업 1.3)
 
 ```powershell
 Copy-Item .env.example .env
@@ -79,7 +83,7 @@ Copy-Item .env.example .env
 
 API 키는 코드, 커밋, 단체 채팅방에 올리지 않습니다.
 
-### 6. 원문 문서
+### 5. 원문 문서
 
 프로젝트 루트에 `data/` 폴더를 만들고 아래 문서를 넣습니다. 원문은 재배포하지 않으므로 Git에 올리지 않습니다.
 
@@ -88,12 +92,12 @@ API 키는 코드, 커밋, 단체 채팅방에 올리지 않습니다.
 | 국토교통부 「전세사기 피해예방 종합안내서(체크리스트 포함)」 | 발행일 2025.8.5., 파일 이름 `전세사기_피해예방_종합안내서.pdf` |
 | 주택임대차보호법 전문 (국가법령정보센터) | 시행 2026.1.2., 법률 제21065호. 파일 형식과 이름은 작업 2.1에서 확정 |
 
-### 7. 프런트엔드 패키지 (준비 중: 작업 6.1)
+### 6. 프런트엔드 패키지 (준비 중: 작업 6.1)
 
 ```powershell
 npm --prefix frontend install
 ```
 
-### 8. 확인
+### 7. 확인
 
 `.env`와 `data/`를 추가한 뒤 `git status`를 실행해, 두 항목이 목록에 **나오지 않는지** 확인합니다.
