@@ -18,7 +18,7 @@
 - `app/schemas.py` - 요청·응답 모델
 - `app/routers/ask.py` - 질의 API
 - `app/rag/clients.py` - 임베딩·LLM 클라이언트
-- `app/rag/retriever.py` - Chroma 검색
+- `app/rag/retriever.py` - 색인 준비 여부 확인, Chroma 검색
 - `app/rag/generator.py` - 프롬프트, 답변 생성, 출처 정리
 - `app/metrics.py` - 측정 기록 저장
 
@@ -50,22 +50,22 @@
 
 ## 작업
 
-- [ ] 0.0 기능 브랜치 생성
-  - [ ] 0.1 `git checkout -b feature/jeonse-rag` 실행. 규칙 문서와 `.gitignore`가 있는 `docs/3-file-system`에서 만든다
+- [x] 0.0 기능 브랜치 생성
+  - [x] 0.1 `git checkout -b feature/jeonse-rag` 실행. 규칙 문서와 `.gitignore`, uv 변경이 있는 `docs/uv-setup`에서 만든다
     - 검증: `git branch --show-current`가 `feature/jeonse-rag`를 출력하고, `rules/`와 `.gitignore`가 있다
 
-- [ ] 1.0 프로젝트 설정과 NPU 연결 확인
-  - [ ] 1.1 `.gitignore`에 `node_modules/`, `frontend/dist/`, `results/requests.jsonl` 추가. 키와 원문을 넣기 전에 끝낸다
+- [x] 1.0 프로젝트 설정과 NPU 연결 확인
+  - [x] 1.1 `.gitignore`에 `node_modules/`, `frontend/dist/`, `results/requests.jsonl` 추가. 키와 원문을 넣기 전에 끝낸다
     - 검증: `git check-ignore .env data/a.pdf chroma_db/a frontend/node_modules/a frontend/dist/a results/requests.jsonl`이 6개 경로를 모두 출력한다
-  - [ ] 1.2 uv로 Python 3.13 환경 구성. `pyproject.toml`, `uv.lock`, `.python-version`을 만든다
+  - [x] 1.2 uv로 Python 3.13 환경 구성. `pyproject.toml`, `uv.lock`, `.python-version`을 만든다
     - 검증: `uv sync --locked`가 성공하고 `uv run python -c "import fastapi, chromadb, langchain_openai"`가 오류 없이 끝난다. `uv run python --version`이 3.13을 출력한다
-  - [ ] 1.3 환경 변수 설정(`app/config.py`)과 `.env.example` 작성 (FR-5)
+  - [x] 1.3 환경 변수 설정(`app/config.py`)과 `.env.example` 작성 (FR-5)
     - 검증: 자동 테스트에서 `RNGD_API_KEY`가 없을 때 빠진 변수 이름을 알려 주고, 키 값은 출력하지 않는다
-  - [ ] 1.4 `GET /health` 작성. 색인이 없으면 `index_ready`가 `false`다 (FR-5)
+  - [x] 1.4 `GET /health` 작성. 색인이 없으면 `index_ready`가 `false`다 (FR-5)
     - 검증: 서버 실행 후 `curl.exe http://127.0.0.1:8000/health`가 `200`과 `"index_ready": false`를 반환한다
-  - [ ] 1.5 `[사람]` `.env.example`을 `.env`로 복사하고 API 키 입력. 키는 대화나 코드에 적지 않는다
+  - [x] 1.5 `[사람]` `.env.example`을 `.env`로 복사하고 API 키 입력. 키는 대화나 코드에 적지 않는다
     - 검증: `git status`에 `.env`가 나오지 않는다
-  - [ ] 1.6 모델 확인 스크립트(`scripts/check_npu.py`) 작성. 모델 목록을 조회하고 생성과 임베딩을 한 번씩 호출한다 (FR-2, PRD O-2)
+  - [x] 1.6 모델 확인 스크립트(`scripts/check_npu.py`) 작성. 모델 목록을 조회하고 생성과 임베딩을 한 번씩 호출한다 (FR-2, PRD O-2)
     - 검증: `uv run python -m scripts.check_npu`가 두 모델 ID의 유무, 생성 응답, 임베딩 차원을 출력한다. 모델이 없으면 멈추고 팀이 다시 정한다
 
 - [ ] 2.0 문서 전처리와 색인
