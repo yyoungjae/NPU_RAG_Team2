@@ -2,14 +2,16 @@
 
 기준 PRD: `tasks/prd-jeonse-rag.md`
 
-`[사람]`이 붙은 작업은 팀원이 직접 한다. 모든 명령은 프로젝트 루트에서 가상환경을 켠 상태로 실행한다. 다른 폴더에서 실행할 때는 따로 적었다.
+`[사람]`이 붙은 작업은 팀원이 직접 한다. 모든 명령은 프로젝트 루트에서 실행한다. Python 명령은 `uv run`으로 실행하므로 가상환경을 따로 켜지 않는다. 다른 폴더에서 실행할 때는 따로 적었다.
 
 ## 관련 파일
 
 작업하면서 실제로 만들거나 바꾼 파일에 맞게 고친다.
 
 **백엔드**
-- `requirements.txt` - Python 패키지 목록
+- `pyproject.toml` - Python 버전 범위와 패키지 목록
+- `uv.lock` - 설치할 패키지의 정확한 버전. 직접 고치지 않고 Git에 올린다
+- `.python-version` - uv가 사용할 Python 버전(3.13)
 - `.env.example` - 환경 변수 이름만 기록
 - `app/main.py` - FastAPI 앱, 라우터 등록, 오류 형식 변환
 - `app/config.py` - 환경 변수와 공통 설정(컬렉션 이름, 거리 설정)
@@ -39,13 +41,12 @@
 
 ## 실행 명령
 
-- 가상환경 생성: `py -3.13 -m venv .venv`
-- 가상환경 켜기(PowerShell): `.venv\Scripts\Activate.ps1`
-- 패키지 설치: `python -m pip install -r requirements.txt`
-- 색인: `python -m scripts.ingest`
-- 서버: `uvicorn app.main:app --reload`
+- 가상환경 생성과 패키지 설치: `uv sync`
+- 패키지 추가: `uv add 패키지명` (개발용은 `uv add --dev 패키지명`)
+- 색인: `uv run python -m scripts.ingest`
+- 서버: `uv run uvicorn app.main:app --reload`
 - 화면: `npm --prefix frontend run dev`
-- 테스트: `python -m pytest`
+- 테스트: `uv run python -m pytest`
 
 ## 작업
 
@@ -56,8 +57,8 @@
 - [ ] 1.0 프로젝트 설정과 NPU 연결 확인
   - [ ] 1.1 `.gitignore`에 `node_modules/`, `frontend/dist/`, `results/requests.jsonl` 추가. 키와 원문을 넣기 전에 끝낸다
     - 검증: `git check-ignore .env data/a.pdf chroma_db/a frontend/node_modules/a frontend/dist/a results/requests.jsonl`이 6개 경로를 모두 출력한다
-  - [ ] 1.2 Python 3.13 가상환경과 `requirements.txt` 작성
-    - 검증: 설치가 끝난 뒤 `python -c "import fastapi, chromadb, langchain_openai"`가 오류 없이 끝난다
+  - [ ] 1.2 uv로 Python 3.13 환경 구성. `pyproject.toml`, `uv.lock`, `.python-version`을 만든다
+    - 검증: `uv sync --locked`가 성공하고 `uv run python -c "import fastapi, chromadb, langchain_openai"`가 오류 없이 끝난다. `uv run python --version`이 3.13을 출력한다
   - [ ] 1.3 환경 변수 설정(`app/config.py`)과 `.env.example` 작성 (FR-5)
     - 검증: 자동 테스트에서 `RNGD_API_KEY`가 없을 때 빠진 변수 이름을 알려 주고, 키 값은 출력하지 않는다
   - [ ] 1.4 `GET /health` 작성. 색인이 없으면 `index_ready`가 `false`다 (FR-5)
@@ -65,7 +66,7 @@
   - [ ] 1.5 `[사람]` `.env.example`을 `.env`로 복사하고 API 키 입력. 키는 대화나 코드에 적지 않는다
     - 검증: `git status`에 `.env`가 나오지 않는다
   - [ ] 1.6 모델 확인 스크립트(`scripts/check_npu.py`) 작성. 모델 목록을 조회하고 생성과 임베딩을 한 번씩 호출한다 (FR-2, PRD O-2)
-    - 검증: `python -m scripts.check_npu`가 두 모델 ID의 유무, 생성 응답, 임베딩 차원을 출력한다. 모델이 없으면 멈추고 팀이 다시 정한다
+    - 검증: `uv run python -m scripts.check_npu`가 두 모델 ID의 유무, 생성 응답, 임베딩 차원을 출력한다. 모델이 없으면 멈추고 팀이 다시 정한다
 
 - [ ] 2.0 문서 전처리와 색인
   - [ ] 2.1 `[사람]` 안내서 PDF와 주택임대차보호법 전문을 `data/`에 넣기 (PRD O-6)
@@ -81,7 +82,7 @@
   - [ ] 2.6 임베딩 클라이언트 작성. `check_embedding_ctx_length=False`를 설정한다 (FR-1)
     - 검증: 자동 테스트로 설정값을 확인하고, 실제 호출에서 문장 2개의 벡터 차원이 같다
   - [ ] 2.7 Chroma 저장 작성. 코사인 거리를 쓰고, 청크마다 고정 ID를 부여하며, 원문에서 사라진 이전 청크는 지운다 (FR-1)
-    - 검증: `python -m scripts.ingest`를 두 번 실행한 뒤 청크 수가 같다. 두 실행의 청크 수를 출력으로 확인한다
+    - 검증: `uv run python -m scripts.ingest`를 두 번 실행한 뒤 청크 수가 같다. 두 실행의 청크 수를 출력으로 확인한다
 
 - [ ] 3.0 검색 구현과 검증
   - [ ] 3.1 검색 함수(`app/rag/retriever.py`) 작성. 색인과 같은 임베딩 모델, 컬렉션 이름, 거리 설정을 `app/config.py`에서 가져온다 (FR-2)
@@ -91,7 +92,7 @@
   - [ ] 3.3 `[사람]` Q4, Q5의 기대 답변과 근거 위치를 원문과 대조해 PRD 9장에 확정 (PRD O-3)
     - 검증: PRD 9장의 Q4, Q5에서 "원문 확인 필요"가 없어진다
   - [ ] 3.4 `tests/questions.json`과 검색 확인 스크립트(`scripts/check_retrieval.py`) 작성 (FR-2)
-    - 검증: `python -m scripts.check_retrieval`이 Q1~Q5별 검색 순위, 쪽·조문, 거리와 기대 근거 포함 여부를 출력하고 `results/retrieval.json`에 저장한다
+    - 검증: `uv run python -m scripts.check_retrieval`이 Q1~Q5별 검색 순위, 쪽·조문, 거리와 기대 근거 포함 여부를 출력하고 `results/retrieval.json`에 저장한다
   - [ ] 3.5 검색 결과를 보고 청크 크기와 검색할 청크 수 확정 (FR-2, PRD O-4)
     - 검증: Q1은 안내서 22쪽과 법령 제3조, Q2는 안내서 21쪽이 검색 결과에 포함된다. Q4, Q5도 3.3에서 확정한 근거로 확인한다. 정한 값과 이유를 `docs/troubleshooting.md`에 적는다
 

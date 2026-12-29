@@ -107,8 +107,8 @@ README.md            설치·색인·실행 방법
 
 ## 실행 명령
 
-- 서버: `uvicorn app.main:app --reload`
-- 테스트: `python -m pytest`
+- 서버: `uv run uvicorn app.main:app --reload`
+- 테스트: `uv run python -m pytest`
 
 ## 작업
 
