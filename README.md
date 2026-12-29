@@ -51,7 +51,7 @@ cd NPU_RAG_Team2
 git switch docs/3-file-system
 ```
 
-### 3. Python 가상환경과 패키지 (준비 중: 작업 1.2)
+### 3. Python 가상환경과 패키지
 
 ```powershell
 uv sync
@@ -67,7 +67,7 @@ uv run python --version
 
 패키지를 추가할 때는 `pip install` 대신 `uv add 패키지명`을 쓰고, 바뀐 `pyproject.toml`과 `uv.lock`을 함께 커밋합니다.
 
-### 4. 환경 변수 (준비 중: 작업 1.3)
+### 4. 환경 변수
 
 ```powershell
 Copy-Item .env.example .env
@@ -79,7 +79,7 @@ Copy-Item .env.example .env
 | :-- | :-- |
 | `RNGD_BASE_URL` | `https://endpoint.access.furiosa.dev/v1` |
 | `RNGD_API_KEY` | 발급받은 API 키 |
-| `RNGD_MODEL` | `furiosa-ai/Qwen3-30B-A3B-FP8` (작업 1.6에서 사용 가능 여부 확인) |
+| `RNGD_MODEL` | `furiosa-ai/Qwen3-30B-A3B-FP8` |
 
 API 키는 코드, 커밋, 단체 채팅방에 올리지 않습니다.
 
@@ -89,8 +89,8 @@ API 키는 코드, 커밋, 단체 채팅방에 올리지 않습니다.
 
 | 문서 | 기준 |
 | :-- | :-- |
-| 국토교통부 「전세사기 피해예방 종합안내서(체크리스트 포함)」 | 발행일 2025.8.5., 파일 이름 `전세사기_피해예방_종합안내서.pdf` |
-| 주택임대차보호법 전문 (국가법령정보센터) | 시행 2026.1.2., 법률 제21065호. 파일 형식과 이름은 작업 2.1에서 확정 |
+| 국토교통부 「전세사기 피해예방 종합안내서(체크리스트 포함)」 | 발행일 2025.8.5., 파일 이름 `전세사기 피해예방 종합안내서(체크리스트 포함).pdf` |
+| 주택임대차보호법 전문 (국가법령정보센터) | 시행 2026.1.2., 법률 제21065호. 파일 이름 `주택임대차보호법(법률)(제21065호)(20260102).pdf` |
 
 ### 6. 프런트엔드 패키지 (준비 중: 작업 6.1)
 

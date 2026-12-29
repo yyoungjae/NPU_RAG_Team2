@@ -21,3 +21,10 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 프런트엔드
+node_modules/
+frontend/dist/
+
+# 요청별 측정 기록
+results/requests.jsonl
