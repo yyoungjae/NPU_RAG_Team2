@@ -29,9 +29,22 @@
 - `scripts/evaluate.py` - 테스트 질문 실행과 시간 측정
 
 **프런트엔드**
+- `frontend/package.json`, `frontend/package-lock.json` - 실행 명령, 패키지 목록과 정확한 버전
+- `frontend/index.html` - 브라우저가 처음 여는 페이지
+- `frontend/src/main.jsx` - React 시작 파일
 - `frontend/vite.config.js` - 개발 서버와 `/api` 프록시
 - `frontend/src/api.js` - 백엔드 호출
-- `frontend/src/App.jsx` - 질문 화면
+- `frontend/src/mockApi.js` - 백엔드 준비 전에 쓰는 Mock 응답(`npm --prefix frontend run dev:mock`)
+- `frontend/src/App.jsx` - 전체 틀과 화면 전환
+- `frontend/src/hooks/` - 질문 전송과 대화 상태(`useChat.js`), 화면 데이터 조회(`useFeatureData.js`)
+- `frontend/src/views/` - 화면 5개(워크스페이스, 챗봇, 지도, 위험도, 매물 비교)
+- `frontend/src/components/` - 화면을 이루는 부품
+- `frontend/src/utils/source.js` - 근거의 조문·쪽수 표시 문구
+- `frontend/src/features.js` - 문서 업로드, 지도, 위험도, 비교 기능을 켜고 끄는 설정
+- `frontend/src/featureApi.js` - 백엔드가 없는 기능의 창구. 지금은 Mock 데이터를 돌려준다
+- `frontend/src/mocks/` - 화면용 Mock 데이터
+- `frontend/src/styles/` - CSS. 색상은 `tokens.css`
+- `frontend/src/assets/` - 매물 예시 사진
 
 **테스트와 기록**
 - `tests/` - 자동 테스트. NPU API는 모의 객체로 대체한다
@@ -125,14 +138,16 @@
     - 검증: 서버 실행 후 `http://127.0.0.1:8000/docs`에서 Q1을 보내면 답변과 출처가 나오고, `results/requests.jsonl`에 한 줄이 추가된다
 
 - [ ] 6.0 별도 프런트엔드 화면
-  - [ ] 6.1 `frontend/`에 React + Vite 앱을 만들고 `/api`를 FastAPI로 넘기는 프록시 설정 (FR-7)
+  - [x] 6.1 `frontend/`에 React + Vite 앱을 만들고 `/api`를 FastAPI로 넘기는 프록시 설정 (FR-7)
     - 검증: 서버와 화면을 함께 실행하고, 브라우저에서 화면 주소의 `/api/ask`로 보낸 요청이 FastAPI에 도착한다
-  - [ ] 6.2 질문 입력과 로딩 상태 작성. 빈 입력과 로딩 중에는 버튼을 비활성화한다 (FR-7)
+  - [x] 6.2 질문 입력과 로딩 상태 작성. 빈 입력과 로딩 중에는 버튼을 비활성화한다 (FR-7)
     - 검증: 브라우저에서 빈 입력일 때 버튼이 눌리지 않고, 질문을 보내면 진행 표시가 나온다
-  - [ ] 6.3 답변과 근거 표시 작성. 텍스트로만 넣고 `dangerouslySetInnerHTML`은 쓰지 않는다 (FR-3, FR-7)
+  - [x] 6.3 답변과 근거 표시 작성. 텍스트로만 넣고 `dangerouslySetInnerHTML`은 쓰지 않는다 (FR-3, FR-7)
     - 검증: 브라우저에서 Q1의 답변, 인용 번호, 안내서 쪽수, 법령 조문, 원문 일부가 보인다
-  - [ ] 6.4 근거 없음 상태 작성 (FR-4, FR-7)
+    - 확인: 화면은 Mock 응답으로 확인했다. 실제 API 응답은 5.5 이후에 다시 확인한다
+  - [x] 6.4 근거 없음 상태 작성 (FR-4, FR-7)
     - 검증: 브라우저에서 Q3을 보내면 일반 답변과 다른 모양으로 "확인 필요"가 나오고 근거 영역이 없다
+    - 확인: 화면은 Mock 응답으로 확인했다. 실제 API 응답은 5.5 이후에 다시 확인한다
   - [ ] 6.5 오류 상태 작성. 오류 코드별 문구를 보여 주고 입력한 질문은 유지한다. 서버가 꺼진 경우도 안내한다 (FR-5, FR-7)
     - 검증: 색인 폴더 이름을 잠시 바꾼 경우와 서버를 끈 경우에 서로 다른 문구가 나온다. 나머지 오류 코드는 응답을 바꿔 확인한다. 확인 후 폴더 이름을 되돌린다
   - [ ] 6.6 법률 자문이 아니라는 문구를 모든 상태에 표시 (FR-8)

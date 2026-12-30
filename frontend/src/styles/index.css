@@ -1,0 +1,9 @@
+/* 스타일 시작 파일. main.jsx가 이 파일 하나만 불러온다. */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './workspace.css';
+@import './chatbot.css';
+@import './map.css';
+@import './risk.css';
+@import './compare.css';

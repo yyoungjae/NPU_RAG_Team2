@@ -1,0 +1,1629 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전세안심 SaaS 대시보드 — 레퍼런스 스타일</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#003EA8',
+        'purple-accent': '#5A00C6',
+        'on-purple-accent': '#FFFFFF',
+        'purple-tint': '#F7EDFF',
+        'on-purple-tint': '#5A00C6',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#001752',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B2E68',
+        'light-on-primary-container': '#DCE1FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#316BF3',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#27005E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#410092',
+        'light-on-tertiary-container': '#EADDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FB',
+        'light-on-background': '#1B1B1F',
+        'light-surface': '#F5F7FB',
+        'light-surface-dim': '#DBD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F3F9',
+        'light-surface-container': '#E8ECF5',
+        'light-surface-container-high': '#E0E5F0',
+        'light-surface-container-highest': '#D8DEEC',
+        'light-on-surface': '#1B1B1F',
+        'light-surface-variant': '#E2E1ED',
+        'light-on-surface-variant': '#454650',
+        'light-outline': '#757681',
+        'light-outline-variant': '#C5C5D1',
+        'light-inverse-surface': '#1B2E68',
+        'light-inverse-on-surface': '#F2F0F6',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#192C66',
+        'dark-primary-container': '#1B2E68',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#CDD7FF',
+        'dark-tertiary': '#D2BBFF',
+        'dark-on-tertiary': '#3F008E',
+        'dark-tertiary-container': '#410092',
+        'dark-on-tertiary-container': '#EADDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E1E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#39393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1B1B1F',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E3E1E7',
+        'dark-surface-variant': '#454650',
+        'dark-on-surface-variant': '#C5C5D1',
+        'dark-outline': '#8F909B',
+        'dark-outline-variant': '#454650',
+        'dark-inverse-surface': '#E3E1E7',
+        'dark-inverse-on-surface': '#303034',
+        'dark-inverse-primary': '#4A5B98',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Global Purple Bar (Reference Style) -->
+    <header class="bg-purple-accent text-on-purple-accent px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md shrink-0">
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+          <span class="font-headline text-title-lg text-on-purple-accent" data-design-text-token="title-lg">전세안심</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-tertiary-container text-on-purple-accent">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">내 전세계약 워크스페이스</span>
+          <span class="material-symbols-outlined text-[16px]">expand_more</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" aria-label="알림" class="p-gutter-xs rounded-sm text-on-purple-accent hover:bg-light-tertiary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+        <button type="button" aria-label="메시지" class="p-gutter-xs rounded-sm text-on-purple-accent hover:bg-light-tertiary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">mail</span>
+        </button>
+        <button type="button" aria-label="도움말" class="p-gutter-xs rounded-sm text-on-purple-accent hover:bg-light-tertiary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">help</span>
+        </button>
+        <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-light-on-tertiary-container">
+          <span class="font-label text-label-sm text-on-purple-accent" data-design-text-token="label-sm">내 계약 관리</span>
+          <span class="w-7 h-7 rounded-full bg-light-tertiary-container text-on-purple-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]">person</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Body Shell: Icon Rail + Secondary Sidebar + White Main Workspace -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- Far-left Icon Rail -->
+      <aside aria-label="빠른 이동" class="w-14 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col items-center py-gutter-md gap-gutter-md">
+        <button type="button" onclick="navigateTo(&#39;workspace&#39;)" data-rail-view="workspace" aria-current="page" title="AI 전세계약 워크스페이스" class="rail-btn w-9 h-9 rounded-md flex items-center justify-center bg-purple-tint text-on-purple-tint">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        </button>
+        <button type="button" onclick="navigateTo(&#39;chatbot&#39;)" data-rail-view="chatbot" title="AI 전세계약 챗봇" class="rail-btn w-9 h-9 rounded-md flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">forum</span>
+        </button>
+        <button type="button" onclick="navigateTo(&#39;map&#39;)" data-rail-view="map" title="부동산 지도" class="rail-btn w-9 h-9 rounded-md flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">map</span>
+        </button>
+        <button type="button" onclick="navigateTo(&#39;risk&#39;)" data-rail-view="risk" title="전세계약 위험도 상세 분석" class="rail-btn w-9 h-9 rounded-md flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">analytics</span>
+        </button>
+        <button type="button" onclick="navigateTo(&#39;compare&#39;)" data-rail-view="compare" title="저장한 매물 비교·관리" class="rail-btn w-9 h-9 rounded-md flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">compare_arrows</span>
+        </button>
+      </aside>
+
+      <!-- Secondary Menu Sidebar -->
+      <aside aria-label="세부 메뉴" class="w-[220px] shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md hidden lg:flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-light-on-surface px-gutter-sm" data-design-text-token="headline-md">전세안심</h2>
+
+        <nav class="flex flex-col gap-gutter-md">
+          <!-- Group 1 -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm" data-design-text-token="label-sm">AI 법률 · 문서 상담</span>
+            <button type="button" onclick="navigateTo(&#39;workspace&#39;)" data-nav-view="workspace" aria-current="page" class="nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-md text-left">
+              <span>AI 안전 워크스페이스</span>
+              <span class="px-gutter-xs py-0.5 rounded-full border border-light-secondary text-light-secondary font-label text-label-sm">RAG</span>
+            </button>
+            <button type="button" onclick="navigateTo(&#39;chatbot&#39;)" data-nav-view="chatbot" class="nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm text-left">
+              <span>AI 전세계약 챗봇</span>
+            </button>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm" data-design-text-token="label-sm">지도 · 가격 비교</span>
+            <button type="button" onclick="navigateTo(&#39;map&#39;)" data-nav-view="map" class="nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm text-left">
+              <span>주변 안전등급 지도</span>
+            </button>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm" data-design-text-token="label-sm">위험도 분석 · 매물 관리</span>
+            <button type="button" onclick="navigateTo(&#39;risk&#39;)" data-nav-view="risk" class="nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm text-left">
+              <span>전세계약 위험도 분석</span>
+            </button>
+            <button type="button" onclick="navigateTo(&#39;compare&#39;)" data-nav-view="compare" class="nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm text-left">
+              <span>저장한 매물 비교 · 관리</span>
+            </button>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Multi-View Container -->
+      <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- VIEW 1: Workspace (Default) -->
+        <section id="view-workspace" data-view="workspace" class="flex-1 min-w-0 bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Page Header Row (Matches Reference Back Arrow + Title + ON Toggle) -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="navigateTo(&#39;chatbot&#39;)" aria-label="AI 챗봇으로 이동" class="p-gutter-xs rounded-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+              </button>
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">AI 전세계약 안전 워크스페이스</h1>
+            </div>
+
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+            <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">RAG · 내 문서 검색 ON</span>
+            <span class="w-8 h-4 rounded-full bg-purple-accent relative inline-flex items-center justify-end px-0.5">
+              <span class="w-3 h-3 rounded-full bg-on-purple-accent"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Split Card: Left = RAG Chatbot | Right = Document Upload & Search -->
+        <section class="rounded-lg border border-light-outline-variant bg-light-surface-container-low overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- Left: AI RAG Chatbot -->
+          <div class="lg:col-span-8 p-gutter-xl flex flex-col justify-between gap-gutter-lg bg-light-surface-container-low">
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- User Question (Right-aligned) -->
+              <div class="flex flex-col items-end gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">오후 3:10</span>
+                  <span class="font-label text-label-sm text-light-primary">내 질문</span>
+                </div>
+                <div class="max-w-lg bg-light-primary text-light-on-primary rounded-lg rounded-tr-sm px-gutter-md py-gutter-sm">
+                  <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+                    업로드한 등기부등본 기준으로 근저당이 있는데 전세보증보험 가입이 가능한가요?
+                  </p>
+                </div>
+              </div>
+
+              <!-- AI RAG Answer (Left-aligned) -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-8 h-8 rounded-md bg-purple-tint text-on-purple-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-primary">전세안심 AI</span>
+                    <span class="font-label text-label-sm text-purple-accent">내 문서 + 법령 근거</span>
+                  </div>
+
+                  <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md">
+                    <p class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">
+                      업로드하신 <strong>아현동_등기부등본.pdf</strong> 을구 기준 채권최고액(8,400만 원)과 전세보증금 합산액이 시세의 68%로 <strong>70% 안전 기준 이내</strong>이며, HUG 보증보험 가입 요건을 충족합니다.
+                    </p>
+                  </article>
+
+                  <!-- Clean Compact Reference Cards -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+                    <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+                      <div class="flex items-center justify-between gap-gutter-xs">
+                        <span class="font-label text-label-md text-light-on-surface truncate">아현동_등기부등본.pdf</span>
+                        <span class="px-gutter-xs py-0.5 rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums shrink-0">p.3</span>
+                      </div>
+                      <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                        &#34;을구 1번 근저당 채권최고액 8,400만 원&#34;
+                      </p>
+                      <div class="flex justify-end pt-gutter-xs">
+                        <button type="button" onclick="openSourceModal(&#39;아현동_등기부등본.pdf (업로드 문서)&#39;, &#39;p.3&#39;, &#39;사용자 업로드&#39;, &#39;등기사항전부증명서(을구) 순위번호 1번: 근저당권설정 접수 제41203호, 채권최고액 금 84,000,000원. 선순위 채권과 임차보증금 합계가 시세의 70% 이하인지 확인이 완료되었습니다.&#39;)" class="inline-flex items-center gap-gutter-xs text-on-blue-tint hover:text-light-primary font-label text-label-sm">
+                          <span class="material-symbols-outlined text-[14px]">article</span>
+                          <span>원문 확인</span>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+                      <div class="flex items-center justify-between gap-gutter-xs">
+                        <span class="font-label text-label-md text-light-on-surface truncate">HUG 전세보증보험 기준</span>
+                        <span class="px-gutter-xs py-0.5 rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums shrink-0">p.11</span>
+                      </div>
+                      <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                        &#34;선순위 채권 60% 이내·총합 90% 이하 가입 가능&#34;
+                      </p>
+                      <div class="flex justify-end pt-gutter-xs">
+                        <button type="button" onclick="openSourceModal(&#39;HUG 전세보증금반환보증 업무처리지침&#39;, &#39;p.11&#39;, &#39;주택도시보증공사&#39;, &#39;선순위 채권금액이 주택가격의 60% 이내이고, 선순위 채권과 전세보증금의 합계가 주택가격(공시가격 140%)의 90% 이하인 경우 보증보험 가입 심사를 통과할 수 있습니다.&#39;)" class="inline-flex items-center gap-gutter-xs text-on-blue-tint hover:text-light-primary font-label text-label-sm">
+                          <span class="material-symbols-outlined text-[14px]">article</span>
+                          <span>원문 확인</span>
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Chat Input -->
+            <form id="saas-chat-form" class="flex items-center gap-gutter-sm">
+              <input id="saas-chat-input" type="text" placeholder="업로드한 문서나 전세계약 법령에 대해 질문하세요..." class="flex-1 px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm focus:border-purple-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-accent">
+              <button type="submit" class="px-gutter-lg py-gutter-sm rounded-md bg-purple-accent text-on-purple-accent hover:bg-light-primary font-label text-label-md transition-colors duration-state-change shrink-0">질문 전송</button>
+            </form>
+          </div>
+
+          <!-- Right: User File Upload & Document Search Panel -->
+          <div class="lg:col-span-4 p-gutter-xl bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">내 문서 업로드 · 검색</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  등기부등본·계약서(PDF)를 올리면 문서 내용을 근거로 답변합니다.
+                </p>
+              </div>
+
+              <!-- Refined Upload Dropzone -->
+              <label for="doc-file-input" class="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col items-center justify-center gap-gutter-xs cursor-pointer hover:border-purple-accent hover:bg-purple-tint transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-purple-accent text-[24px]">cloud_upload</span>
+                <span class="font-label text-label-md text-light-on-surface">파일 선택 또는 드래그</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">PDF, DOCX, TXT · 최대 20MB</span>
+                <input id="doc-file-input" type="file" class="sr-only" accept=".pdf,.doc,.docx,.txt">
+              </label>
+
+              <!-- Uploaded Documents List -->
+              <div id="uploaded-doc-list" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">연결된 내 문서 (2건)</span>
+                <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="material-symbols-outlined text-purple-accent text-[16px] shrink-0">picture_as_pdf</span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate">아현동_등기부등본.pdf</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-success shrink-0">색인 완료</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="material-symbols-outlined text-light-secondary text-[16px] shrink-0">description</span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate">표준임대차계약서_초안.pdf</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-success shrink-0">색인 완료</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Bottom 3-Column Feature Cards (Clean, Uncluttered Core Actions) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+
+          <!-- Card 1: Map Jeonse vs Wolse Comparison -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">지도 · 시세 비교</h3>
+                <div class="inline-flex rounded-sm border border-light-outline-variant overflow-hidden shrink-0">
+                  <button type="button" onclick="toggleMapProvider(&#39;kakao&#39;)" id="btn-kakao" class="px-gutter-sm py-0.5 bg-purple-tint text-on-purple-tint font-label text-label-sm">카카오맵</button>
+                  <button type="button" onclick="toggleMapProvider(&#39;google&#39;)" id="btn-google" class="px-gutter-sm py-0.5 bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm">구글맵</button>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                <span id="map-provider-label">카카오맵</span> 아현동 85 (84㎡) 기준 전세 평균 <strong>6억 8,000만</strong>(전세가율 64%), 월세 <strong>1억/195만</strong> 시세를 비교합니다.
+              </p>
+            </div>
+
+            <div>
+              <button type="button" onclick="navigateTo(&#39;map&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-purple-accent text-purple-accent hover:bg-purple-tint transition-colors duration-state-change font-label text-label-md">
+                <span>부동산 지도 열기</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Jeonse Contract Risk Analysis -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">계약 위험도 분석</h3>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">주의 1건</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                마포 래미안 푸르지오 104동 등기부등본 권리관계·근저당·HUG 가입 요건을 항목별로 진단합니다.
+              </p>
+            </div>
+
+            <div>
+              <button type="button" onclick="navigateTo(&#39;risk&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-purple-accent text-purple-accent hover:bg-purple-tint transition-colors duration-state-change font-label text-label-md">
+                <span>위험도 리포트 보기</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Saved Property Compare & Manage -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">매물 비교 · 관리</h3>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums shrink-0">저장 3곳</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                마포 래미안(9.2점), 공덕 자이(8.7점), 아현 트라팰리스(6.8점)의 전세가율과 특약을 나란히 비교합니다.
+              </p>
+            </div>
+
+            <div>
+              <button type="button" onclick="navigateTo(&#39;compare&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-purple-accent text-purple-accent hover:bg-purple-tint transition-colors duration-state-change font-label text-label-md">
+                <span>매물 비교함 열기</span>
+              </button>
+            </div>
+          </article>
+
+        </section>
+
+        </section><!-- /#view-workspace -->
+
+        <!-- VIEW 2: AI Chatbot -->
+        <section id="view-chatbot" data-view="chatbot" hidden class="flex-1 flex flex-col min-w-0 bg-light-surface">
+          <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">전세안심 · 전세계약 AI 챗봇</h1>
+                <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-purple-tint text-on-purple-tint">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">RAG 법령·가이드 기반</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                전세계약 관련 궁금한 점을 입력하면 관련 법률과 전세사기 예방 가이드 출처를 근거로 답변해 드립니다.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-blue-tint text-on-blue-tint font-label text-label-md" data-design-text-token="label-md">2026년 최신 법령 반영</span>
+            </div>
+          </header>
+
+          <div class="flex-1 flex flex-col justify-between p-gutter-xl max-w-5xl w-full mx-auto gap-gutter-lg">
+            <div id="chat-thread" class="flex flex-col gap-gutter-xl">
+              <!-- Turn 1: User Question -->
+              <div class="flex flex-col items-end gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs px-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">오후 2:14</span>
+                  <span class="font-label text-label-sm text-light-primary">내 질문</span>
+                  <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px]">person</span>
+                  </span>
+                </div>
+                <div class="max-w-2xl bg-light-primary text-light-on-primary rounded-lg rounded-tr-sm px-gutter-lg py-gutter-md shadow-sm">
+                  <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+                    근저당이 설정된 빌라를 전세로 계약하려고 하는데, 보증금을 안전하게 지킬 수 있는 기준이 있나요?
+                  </p>
+                </div>
+              </div>
+
+              <!-- Turn 1: AI RAG Answer -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-purple-tint text-on-purple-tint flex items-center justify-center shrink-0 border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+                </div>
+
+                <div class="flex-1 flex flex-col gap-gutter-md max-w-3xl">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-label text-label-md text-light-primary">전세안심 AI</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-purple-tint text-on-purple-tint font-label text-label-sm">법령·가이드 근거 답변</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">오후 2:14</span>
+                  </div>
+
+                  <article class="bg-light-surface-container-lowest rounded-lg rounded-tl-sm border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-light-surface-container-low px-gutter-lg py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-md text-purple-accent">AI 법률·안전 분석 요약</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">근거 문서 2건 확인됨</span>
+                    </div>
+                    <div class="p-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface text-pretty">
+                      <p>근저당이 설정된 주택을 계약할 때는 <strong>선순위 채권최고액과 내 전세보증금의 합계</strong>가 주택 시세 대비 안전한 비율인지 반드시 확인해야 합니다.</p>
+                      <ul class="flex flex-col gap-gutter-xs pl-gutter-md list-disc text-light-on-surface">
+                        <li><strong>70% 안전 기준 확인:</strong> 등기부등본 을구의 채권최고액 + 전세보증금이 매매 시세의 70%(다세대·빌라는 60~70%) 이하일 때 경매 시 보증금 회수 가능성이 높습니다.</li>
+                        <li><strong>보증보험 가입 요건 점검:</strong> HUG 전세보증금반환보증은 공시가격의 126% 이내이면서 선순위 채권이 주택가격의 60% 이하일 때 가입 가능합니다.</li>
+                        <li><strong>잔금일 말소 특약 명시:</strong> 계약서에 &#34;임대인은 잔금 지급과 동시에 선순위 근저당권을 전액 상환·말소하며, 미이행 시 계약을 무효로 하고 계약금을 반환한다&#34;는 특약을 꼭 넣으세요.</li>
+                      </ul>
+                    </div>
+                  </article>
+
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-md text-light-on-surface-variant">참고 문서 및 근거 문장</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                      <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                        <div class="flex flex-col gap-gutter-sm">
+                          <header class="flex items-start justify-between gap-gutter-sm">
+                            <div class="flex items-start gap-gutter-xs min-w-0">
+                              <span class="material-symbols-outlined text-light-secondary text-[18px] shrink-0 mt-0.5">description</span>
+                              <h3 class="font-title text-title-md text-light-on-surface text-pretty">전세사기 예방 및 피해지원 가이드라인</h3>
+                            </div>
+                            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums shrink-0">p.14~16</span>
+                          </header>
+                          <blockquote class="p-gutter-sm rounded-md bg-light-surface-container-low font-body text-body-sm text-light-on-surface-variant text-pretty">
+                            &#34;선순위 근저당권의 채권최고액과 임차보증금의 합산액이 주택 시세의 70%를 초과할 경우, 경매 배당 시 보증금 전액 회수가 어려울 수 있으므로 주의해야 한다.&#34;
+                          </blockquote>
+                        </div>
+                        <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+                          <span class="font-label text-label-sm text-light-on-surface-variant">국토교통부 발행</span>
+                          <button type="button" onclick="openSourceModal(&#39;전세사기 예방 및 피해지원 가이드라인&#39;, &#39;p.14~16&#39;, &#39;국토교통부&#39;, &#39;선순위 근저당권의 채권최고액과 임차보증금의 합산액이 주택 시세의 70%를 초과할 경우, 경매 배당 시 보증금 전액 회수가 어려울 수 있으므로 주의해야 한다. 특히 다세대·연립주택(빌라)의 경우 매매 거래 사례가 적어 시세 파악이 어려우므로, 인근 공인중개사 복수 확인 및 HUG 공시가격 126% 기준 충족 여부를 반드시 사전 점검해야 한다.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-blue-tint text-on-blue-tint hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change font-label text-label-sm">
+                            <span class="material-symbols-outlined text-[15px]">article</span>
+                            <span>원문 확인</span>
+                          </button>
+                        </footer>
+                      </article>
+
+                      <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                        <div class="flex flex-col gap-gutter-sm">
+                          <header class="flex items-start justify-between gap-gutter-sm">
+                            <div class="flex items-start gap-gutter-xs min-w-0">
+                              <span class="material-symbols-outlined text-light-secondary text-[18px] shrink-0 mt-0.5">gavel</span>
+                              <h3 class="font-title text-title-md text-light-on-surface text-pretty">주택임대차보호법 실무 해설서</h3>
+                            </div>
+                            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums shrink-0">p.42</span>
+                          </header>
+                          <blockquote class="p-gutter-sm rounded-md bg-light-surface-container-low font-body text-body-sm text-light-on-surface-variant text-pretty">
+                            &#34;임차인이 대항력과 우선변제권을 갖추더라도, 그보다 앞서 설정된 선순위 근저당권보다 후순위가 되므로 잔금일 말소 조건 특약을 명시하는 것이 안전하다.&#34;
+                          </blockquote>
+                        </div>
+                        <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+                          <span class="font-label text-label-sm text-light-on-surface-variant">법무부·대법원 판례</span>
+                          <button type="button" onclick="openSourceModal(&#39;주택임대차보호법 실무 해설서&#39;, &#39;p.42&#39;, &#39;법무부&#39;, &#39;임차인이 주택의 인도와 주민등록(전입신고)을 마치고 확정일자를 받아 대항력과 우선변제권을 갖추더라도, 등기부등본상 그보다 앞서 설정된 선순위 근저당권보다 후순위가 된다. 따라서 계약 체결 시 임대인이 잔금 수령과 동시에 선순위 근저당권을 상환·말소하도록 특약을 명시하고, 미이행 시 계약 해제 및 계약금 반환 조건을 두는 것이 안전하다.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-blue-tint text-on-blue-tint hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change font-label text-label-sm">
+                            <span class="material-symbols-outlined text-[15px]">article</span>
+                            <span>원문 확인</span>
+                          </button>
+                        </footer>
+                      </article>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">관련 추천 질문</span>
+                    <div class="flex flex-wrap gap-gutter-sm">
+                      <button type="button" onclick="sendSuggestedQuestion(this.innerText)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-purple-tint hover:text-on-purple-tint hover:border-purple-accent transition-colors duration-state-change font-body text-body-sm">선순위 근저당 말소 조건 특약 문구는 어떻게 작성하나요?</button>
+                      <button type="button" onclick="sendSuggestedQuestion(this.innerText)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-purple-tint hover:text-on-purple-tint hover:border-purple-accent transition-colors duration-state-change font-body text-body-sm">HUG 보증보험 가입 시 공시가격 126% 기준이란?</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Turn 2: Insufficient Evidence Example -->
+              <div class="flex flex-col items-end gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs px-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">오후 2:16</span>
+                  <span class="font-label text-label-sm text-light-primary">내 질문</span>
+                  <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px]">person</span>
+                  </span>
+                </div>
+                <div class="max-w-2xl bg-light-primary text-light-on-primary rounded-lg rounded-tr-sm px-gutter-lg py-gutter-md shadow-sm">
+                  <p class="font-body text-body-md text-pretty">
+                    집주인이 해외에 거주 중인데, 대리인 위임장 없이 구두 합의만으로 특약을 변경해도 법적 효력이 있나요?
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-purple-tint text-on-purple-tint flex items-center justify-center shrink-0 border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-md max-w-3xl">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-label text-label-md text-light-primary">전세안심 AI</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">근거 확인 필요</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">오후 2:16</span>
+                  </div>
+                  <div role="alert" class="rounded-lg bg-warning-container border border-warning p-gutter-md flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-on-warning-container text-[20px] shrink-0 mt-0.5">warning</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-on-warning-container">신뢰할 수 있는 근거 문서가 부족합니다</span>
+                      <p class="font-body text-body-sm text-on-warning-container text-pretty">
+                        현재 법률 지식베이스에서 해외 거주 임대인과의 구두 합의 특약 효력에 대한 직접적인 판례 및 공식 가이드라인이 충분히 확인되지 않았습니다. 분쟁 예방을 위해 반드시 서면 합의 및 아포스티유·영사확인 위임장을 구비하시고, 대한법률구조공단(132) 또는 전세피해지원센터의 전문 상담을 받으시기 바랍니다.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md flex items-end gap-gutter-md">
+              <label class="flex-1 flex flex-col gap-gutter-xs">
+                <span class="sr-only">전세계약 질문 입력</span>
+                <input id="chat-input" type="text" placeholder="전세계약, 등기부등본, 특약사항, 보증보험에 대해 무엇이든 물어보세요..." class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-secondary focus:bg-light-surface-container-lowest focus:ring-2 focus:ring-blue-tint focus:outline-none">
+              </label>
+              <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span class="font-label text-label-lg">질문 전송</span>
+              </button>
+            </form>
+          </div>
+        </section><!-- /#view-chatbot -->
+
+        <!-- VIEW 3: Property Map -->
+        <section id="view-map" data-view="map" hidden class="flex-1 flex flex-col min-w-0 bg-light-surface">
+          <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">전세안심 · 부동산 지도</h1>
+                <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-purple-tint text-on-purple-tint">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield</span>
+                  <span class="font-label text-label-sm">실거래·안전등급 연동</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                원하는 지역이나 주소를 검색하고 지도 마커를 눌러 주변 매물의 전세 안전도와 상세 정보를 확인하세요.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-blue-tint text-on-blue-tint font-label text-label-md">2026년 최신 법령 반영</span>
+            </div>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm flex-1 min-w-[280px] max-w-md">
+              <label class="relative flex-1 flex items-center">
+                <span class="sr-only">지역 및 주소 검색</span>
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-[20px]">search</span>
+                <input id="map-search" type="search" value="서울시 마포구 아현동" placeholder="구, 동, 지하철역 또는 아파트명 검색" class="w-full pl-11 pr-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-secondary focus:bg-light-surface-container-lowest focus:ring-2 focus:ring-blue-tint focus:outline-none">
+              </label>
+              <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change shrink-0">
+                <span class="font-label text-label-lg">검색</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="매물 유형 필터">
+                <span class="font-label text-label-sm text-light-on-surface-variant mr-gutter-xs">유형</span>
+                <button type="button" data-type-filter="전체" class="type-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">전체</button>
+                <button type="button" data-type-filter="아파트" class="type-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-blue-tint hover:text-on-blue-tint font-label text-label-md transition-colors duration-state-change">아파트</button>
+                <button type="button" data-type-filter="오피스텔" class="type-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-blue-tint hover:text-on-blue-tint font-label text-label-md transition-colors duration-state-change">오피스텔</button>
+                <button type="button" data-type-filter="빌라" class="type-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-blue-tint hover:text-on-blue-tint font-label text-label-md transition-colors duration-state-change">빌라</button>
+              </div>
+              <div class="h-5 w-px bg-light-outline-variant"></div>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="전세 보증금 필터">
+                <span class="font-label text-label-sm text-light-on-surface-variant mr-gutter-xs">보증금</span>
+                <select id="price-filter" class="px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                  <option value="all">전체 금액</option>
+                  <option value="under4">4억 이하</option>
+                  <option value="4to6">4억 ~ 6억</option>
+                  <option value="over6">6억 이상</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[680px]">
+            <div class="lg:col-span-8 relative bg-light-surface-container-low overflow-hidden min-h-[560px]">
+              <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-12 left-10 w-44 h-32 rounded-md bg-light-surface-container opacity-70"></div>
+                <div class="absolute top-16 left-64 w-56 h-36 rounded-md bg-light-surface-container opacity-70"></div>
+                <div class="absolute top-60 left-16 w-52 h-40 rounded-md bg-light-surface-container opacity-70"></div>
+                <div class="absolute top-64 left-80 w-64 h-44 rounded-md bg-light-surface-container opacity-70"></div>
+                <div class="absolute bottom-14 right-20 w-52 h-36 rounded-xl bg-success-container flex items-center justify-center">
+                  <span class="font-label text-label-sm text-on-success-container">효창공원</span>
+                </div>
+                <div class="absolute top-52 inset-x-0 h-3 bg-light-surface-container-lowest border-y border-light-outline-variant"></div>
+                <div class="absolute inset-y-0 left-60 w-3 bg-light-surface-container-lowest border-x border-light-outline-variant"></div>
+                <div class="absolute inset-y-0 right-72 w-2.5 bg-light-surface-container-lowest border-x border-light-outline-variant"></div>
+                <div class="absolute top-8 left-12 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">마포구 아현동</span>
+                </div>
+                <div class="absolute top-[200px] left-[220px] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-secondary shadow-sm">
+                  <span class="w-4 h-4 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm flex items-center justify-center">2</span>
+                  <span class="font-label text-label-sm text-light-on-surface">아현역</span>
+                </div>
+                <div class="absolute top-[200px] right-[260px] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-purple-accent shadow-sm">
+                  <span class="w-4 h-4 rounded-full bg-purple-accent text-on-purple-accent font-mono text-mono-sm flex items-center justify-center">5</span>
+                  <span class="font-label text-label-sm text-light-on-surface">애오개역</span>
+                </div>
+                <div class="absolute bottom-28 left-[216px] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-secondary shadow-sm">
+                  <span class="w-4 h-4 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm flex items-center justify-center">6</span>
+                  <span class="font-label text-label-sm text-light-on-surface">공덕역</span>
+                </div>
+              </div>
+
+              <div class="absolute top-gutter-md right-gutter-md z-10 flex flex-col gap-gutter-sm items-end">
+                <div class="inline-flex rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+                  <button type="button" class="px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary font-label text-label-sm">일반지도</button>
+                  <button type="button" class="px-gutter-md py-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">스카이뷰</button>
+                </div>
+                <div class="flex flex-col rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+                  <button type="button" aria-label="지도 확대" class="w-9 h-9 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low border-b border-light-outline-variant">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                  <button type="button" aria-label="지도 축소" class="w-9 h-9 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[18px]">remove</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="map-markers" class="absolute inset-0 z-10"></div>
+              <div id="property-info-card" class="absolute bottom-gutter-lg left-gutter-lg z-20 w-full max-w-sm"></div>
+            </div>
+
+            <aside class="lg:col-span-4 bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-primary">주변 부동산 목록</h2>
+                  <span id="property-count-badge" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-blue-tint text-on-blue-tint">
+                    <span class="font-mono text-mono-sm tabular-nums">4</span>
+                  </span>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">안전도 순</span>
+              </div>
+              <div id="property-list" class="flex-1 p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto"></div>
+            </aside>
+          </div>
+        </section><!-- /#view-map -->
+
+        <!-- VIEW 4: Risk Report -->
+        <section id="view-risk" data-view="risk" hidden class="flex-1 flex flex-col min-w-0 bg-light-surface">
+          <div class="bg-light-primary text-light-on-primary px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">전세계약 위험도 상세 리포트</h1>
+              <p class="font-body text-body-md text-light-on-primary-container">
+                서울시 마포구 아현동 85 · 마포 래미안 푸르지오 104동 1204호 (전세 6억 8,000만 원)
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="navigateTo(&#39;chatbot&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">forum</span>
+                <span>AI에게 이 리포트 물어보기</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="위험도 항목 필터">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant mr-gutter-xs">
+                <span class="material-symbols-outlined text-[16px]">filter_alt</span>
+                <span>필터</span>
+              </span>
+              <button type="button" onclick="filterRows(&#39;all&#39;, this)" class="risk-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">전체</button>
+              <button type="button" onclick="filterRows(&#39;risk&#39;, this)" class="risk-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">위험 신호</button>
+              <button type="button" onclick="filterRows(&#39;warning&#39;, this)" class="risk-filter-btn px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">주의·특약</button>
+              <button type="button" onclick="filterRows(&#39;obligation&#39;, this)" class="risk-filter-btn px-gutter-md py-gutter-xs rounded-full bg-blue-tint text-on-blue-tint font-label text-label-sm">권리관계</button>
+              <button type="button" onclick="filterRows(&#39;safe&#39;, this)" class="risk-filter-btn px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">안전 확인</button>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">기준일 2026.12.29</span>
+          </div>
+
+          <div class="flex-1 px-gutter-xl py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg max-w-[1400px] w-full mx-auto">
+            <aside class="lg:col-span-3 flex flex-col gap-gutter-md">
+              <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-primary-container">OVERALL RISK</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">warning</span>
+                    <span>주의 필요</span>
+                  </span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-light-primary-container">
+                  <div class="bg-light-error w-[15%]"></div>
+                  <div class="bg-warning w-[25%]"></div>
+                  <div class="bg-success w-[60%]"></div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm tabular-nums">
+                  <span class="text-light-error-container">위험 1건</span>
+                  <span class="text-warning-container">주의 2건</span>
+                  <span class="text-success-container">안전 5건</span>
+                </div>
+                <div class="pt-gutter-sm border-t border-light-primary-container flex items-center gap-gutter-sm">
+                  <span class="w-8 h-8 rounded-md bg-purple-accent text-on-purple-accent flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">apartment</span>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-sm text-light-on-primary-container">분석 대상</span>
+                    <span class="font-body text-body-sm text-light-on-primary truncate">마포 래미안 푸르지오 104동</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs">리포트 섹션 (5)</span>
+                <nav class="flex flex-col gap-gutter-xs" aria-label="리포트 목차">
+                  <button type="button" onclick="selectSection(0)" class="sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low text-left">
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">01</span>
+                      <span class="font-body text-body-sm text-light-on-surface truncate">매물 · 보증금 개요</span>
+                    </div>
+                    <span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+                  </button>
+                  <button type="button" onclick="selectSection(1)" class="sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low text-left">
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">02</span>
+                      <span class="font-body text-body-sm text-light-on-surface truncate">전세가율 · 시세 적정성</span>
+                    </div>
+                    <span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+                  </button>
+                  <button type="button" onclick="selectSection(2)" class="sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low border border-light-error text-left">
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                      <span class="w-2.5 h-2.5 rounded-full bg-light-error shrink-0"></span>
+                      <span class="font-label text-label-md text-light-on-surface truncate">등기부등본 권리관계</span>
+                    </div>
+                    <span class="material-symbols-outlined text-light-error text-[16px]">warning</span>
+                  </button>
+                  <button type="button" onclick="selectSection(3)" class="sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low text-left">
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">04</span>
+                      <span class="font-body text-body-sm text-light-on-surface truncate">임대인 · 세금 체납 여부</span>
+                    </div>
+                    <span class="material-symbols-outlined text-warning text-[16px]">error_outline</span>
+                  </button>
+                  <button type="button" onclick="selectSection(4)" class="sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low text-left">
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">05</span>
+                      <span class="font-body text-body-sm text-light-on-surface truncate">필수 특약 및 보증보험</span>
+                    </div>
+                    <span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+                  </button>
+                </nav>
+              </div>
+            </aside>
+
+            <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+              <div class="rounded-t-lg bg-purple-accent text-on-purple-accent px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-purple-accent" data-design-text-token="headline-md">등기부등본 권리관계 및 임대인 구조</h2>
+                <p class="font-body text-body-sm text-light-on-tertiary-container">
+                  갑구(소유권) 및 을구(근저당·가압류·신탁) 내역과 보증금 회수 순위를 분석한 결과입니다.
+                </p>
+              </div>
+
+              <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-9 h-9 rounded-md bg-light-error-container text-light-on-error-container flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]">warning</span>
+                    </span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">권리관계 및 선순위 채권 분석</h3>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">위험 1건 포함</span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">● 위험 1건</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-tint text-on-blue-tint font-label text-label-sm">● 권리확인 3건</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">● 특약필요 2건</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">● 안전확인 4건</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-md border border-light-outline-variant">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                        <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">구분</th>
+                        <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">항목 / 권리자</th>
+                        <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">상세 분석 및 근거 인용</th>
+                      </tr>
+                    </thead>
+                    <tbody id="risk-table-body" class="divide-y divide-light-outline-variant">
+                      <tr data-category="safe" class="bg-light-surface-container-lowest">
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">소유권 일치</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md align-top font-title text-title-md text-light-on-surface">김OO (임대인 본인)</td>
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <p class="font-body text-body-sm text-light-on-surface text-pretty mb-gutter-xs">등기부등본 갑구 최종 소유자와 건축물대장 소유자 명의가 100% 일치하며, 신탁등기 또는 압류 이력이 없습니다.</p>
+                          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm">출처 2건 · 갑구 p.1</span>
+                        </td>
+                      </tr>
+                      <tr data-category="risk" class="bg-light-surface-container-lowest">
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <span class="px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm whitespace-nowrap">선순위 근저당</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md align-top font-title text-title-md text-light-on-surface">OO은행 (8,400만 원)</td>
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <p class="font-body text-body-sm text-light-on-surface text-pretty mb-gutter-xs">을구 순위번호 1번 근저당권이 설정되어 있습니다. 시세 대비 합산 비율은 68%로 안전 범위이나, 잔금일 말소 또는 감액 특약이 권장됩니다.</p>
+                          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm">출처 3건 · 을구 p.3</span>
+                        </td>
+                      </tr>
+                      <tr data-category="warning" class="bg-light-surface-container-lowest">
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">특약 권장</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md align-top font-title text-title-md text-light-on-surface">대항력 효력 발생일</td>
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <p class="font-body text-body-sm text-light-on-surface text-pretty mb-gutter-xs">전입신고 효력은 익일 0시에 발생하므로, 잔금 지급 당일 및 익일까지 추가 담보 설정 금지 특약과 위약금 조항을 명시하세요.</p>
+                          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm">출처 1건 · 임대차법 제3조</span>
+                        </td>
+                      </tr>
+                      <tr data-category="obligation" class="bg-light-surface-container-lowest">
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-label text-label-sm whitespace-nowrap">보증보험</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md align-top font-title text-title-md text-light-on-surface">HUG 전세보증보험</td>
+                        <td class="px-gutter-md py-gutter-md align-top">
+                          <p class="font-body text-body-sm text-light-on-surface text-pretty mb-gutter-xs">공동주택 공시가격의 126% 기준 및 선순위 채권 60% 이하 요건을 모두 충족하여 보증보험 가입이 가능합니다.</p>
+                          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm">출처 2건 · HUG 지침 p.11</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section><!-- /#view-risk -->
+
+        <!-- VIEW 5: Property Compare -->
+        <section id="view-compare" data-view="compare" hidden class="flex-1 flex flex-col min-w-0 bg-light-surface">
+          <div class="flex-1 px-gutter-xl py-gutter-lg max-w-[1320px] w-full mx-auto flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <button type="button" onclick="navigateTo(&#39;map&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary self-start">
+                  <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                  <span>지도로 돌아가기</span>
+                </button>
+                <h1 class="font-headline text-display-md text-light-on-surface" data-design-text-token="display-md">저장한 매물 비교 및 관리</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  관심 등록한 전세 매물 3곳의 보증금, 전세가율, 권리관계 및 안전 점수를 나란히 비교합니다.
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]">share</span>
+                  <span>공유하기</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]">bookmark_added</span>
+                  <span>비교 리포트 저장</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" id="diff-toggle-btn" onclick="toggleDifferencesOnly()" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]">tune</span>
+                  <span>차이점만 보기</span>
+                  <span id="diff-pill" class="px-gutter-xs py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">OFF</span>
+                </button>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-light-error text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                  <span>관심 매물 강조</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-purple-accent text-[18px]">analytics</span>
+                  <span>AI 매물 인사이트</span>
+                  <span class="px-gutter-xs py-0.5 rounded-sm bg-purple-accent text-on-purple-accent font-label text-label-sm">NEW</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="navigateTo(&#39;map&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-blue-tint font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>매물 추가</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="compare-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <article class="compare-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+                <div class="relative h-44 bg-light-surface-container">
+                  <img src="images/image_1.png" alt="마포 래미안 푸르지오 거실" class="w-full h-full object-cover">
+                  <span class="absolute bottom-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">최고 안전</span>
+                  <button type="button" onclick="removeCard(this)" aria-label="매물 제외" class="absolute top-gutter-sm right-gutter-sm w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-error">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                  </button>
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <span class="font-headline text-headline-md text-light-primary tabular-nums">전세 6억 8,000만</span>
+                      <button type="button" onclick="toggleHeart(this)" aria-label="관심 등록" class="p-gutter-xs rounded-md border border-light-outline-variant text-light-error">
+                        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                      </button>
+                    </div>
+                    <h2 class="font-title text-title-md text-light-on-surface">마포 래미안 푸르지오 104동</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">서울시 마포구 아현동 85 · 방 3 · 욕실 2 · 84㎡</p>
+                  </div>
+                  <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">HUG 가입 가능</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums font-bold">안전점수 9.2/10</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="compare-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+                <div class="relative h-44 bg-light-surface-container">
+                  <img src="images/image_2.png" alt="공덕 자이 주방" class="w-full h-full object-cover">
+                  <span class="absolute bottom-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">입지 우수</span>
+                  <button type="button" onclick="removeCard(this)" aria-label="매물 제외" class="absolute top-gutter-sm right-gutter-sm w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-error">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                  </button>
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <span class="font-headline text-headline-md text-light-primary tabular-nums">전세 5억 4,000만</span>
+                      <button type="button" onclick="toggleHeart(this)" aria-label="관심 등록" class="p-gutter-xs rounded-md border border-light-outline-variant text-light-on-surface-variant">
+                        <span class="material-symbols-outlined text-[18px]">favorite</span>
+                      </button>
+                    </div>
+                    <h2 class="font-title text-title-md text-light-on-surface">공덕 자이 203동</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">서울시 마포구 아현동 329 · 방 2 · 욕실 2 · 59㎡</p>
+                  </div>
+                  <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">선순위 0원</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums font-bold">안전점수 8.7/10</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="compare-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+                <div class="relative h-44 bg-light-surface-container">
+                  <img src="images/image_3.png" alt="아현역 트라팰리스 오피스텔" class="w-full h-full object-cover">
+                  <span class="absolute bottom-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-full bg-purple-accent text-on-purple-accent font-label text-label-sm">특약 확인</span>
+                  <button type="button" onclick="removeCard(this)" aria-label="매물 제외" class="absolute top-gutter-sm right-gutter-sm w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-error">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                  </button>
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <span class="font-headline text-headline-md text-light-primary tabular-nums">전세 3억 2,000만</span>
+                      <button type="button" onclick="toggleHeart(this)" aria-label="관심 등록" class="p-gutter-xs rounded-md border border-light-outline-variant text-light-on-surface-variant">
+                        <span class="material-symbols-outlined text-[18px]">favorite</span>
+                      </button>
+                    </div>
+                    <h2 class="font-title text-title-md text-light-on-surface">아현역 트라팰리스 오피스텔</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">서울시 마포구 마포대로 173 · 방 1 · 욕실 1 · 36㎡</p>
+                  </div>
+                  <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">근저당 8,000만</span>
+                    <span class="font-mono text-mono-md text-on-warning-container tabular-nums font-bold">안전점수 6.8/10</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant w-1/4">비교 항목</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-primary w-1/4">마포 래미안 푸르지오</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-primary w-1/4">공덕 자이 203동</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-primary w-1/4">아현역 트라팰리스</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-matrix-body" class="divide-y divide-light-outline-variant">
+                  <tr data-same="false">
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">전세가율</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-success-container tabular-nums">64% (안전)</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-success-container tabular-nums">61% (안전)</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-warning-container tabular-nums">78% (주의)</td>
+                  </tr>
+                  <tr data-same="false">
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">선순위 근저당</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">없음 (0원)</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">없음 (0원)</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-on-warning-container">8,000만 원 (말소 필요)</td>
+                  </tr>
+                  <tr data-same="true">
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">HUG 보증보험</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-on-success-container">가입 가능</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-on-success-container">가입 가능</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-on-success-container">조건부 가능</td>
+                  </tr>
+                  <tr data-same="false">
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">AI 권장 조치</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">표준 특약으로 계약 진행</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">표준 특약으로 계약 진행</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-purple-accent">근저당 말소 특약 필수</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section><!-- /#view-compare -->
+
+      </div><!-- /Main Multi-View Container -->
+    </div>
+  </div>
+
+  <!-- Source Document Original Text Modal -->
+  <div id="source-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-doc-title" class="w-full max-w-xl bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-lg p-gutter-xl flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="modal-doc-publisher" class="px-gutter-sm py-gutter-xs rounded-sm bg-blue-tint text-on-blue-tint font-label text-label-sm"></span>
+            <span id="modal-doc-page" class="px-gutter-sm py-gutter-xs rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums"></span>
+          </div>
+          <h2 id="modal-doc-title" class="font-headline text-headline-md text-light-primary">문서 원문 확인</h2>
+        </div>
+        <button type="button" onclick="closeSourceModal()" aria-label="원문 창 닫기" class="p-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <p id="modal-doc-content" class="font-body text-body-md text-light-on-surface text-pretty"></p>
+      </div>
+      <footer class="flex justify-end">
+        <button type="button" onclick="closeSourceModal()" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">닫기</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // === Unified View Navigation ===
+    function navigateTo(viewName) {
+      document.querySelectorAll('[data-view]').forEach(el => {
+        if (el.dataset.view === viewName) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+
+      document.querySelectorAll('.rail-btn').forEach(btn => {
+        const isActive = btn.dataset.railView === viewName;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (isActive) {
+          btn.className = 'rail-btn w-9 h-9 rounded-md flex items-center justify-center bg-purple-tint text-on-purple-tint';
+          btn.setAttribute('aria-current', 'page');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.className = 'rail-btn w-9 h-9 rounded-md flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low';
+          btn.removeAttribute('aria-current');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+
+      document.querySelectorAll('.nav-item-btn').forEach(btn => {
+        const isActive = btn.dataset.navView === viewName;
+        if (isActive) {
+          btn.className = 'nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-md text-left';
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.className = 'nav-item-btn w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm text-left';
+          btn.removeAttribute('aria-current');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // === Shared Source Modal ===
+    function openSourceModal(title, page, publisher, content) {
+      document.getElementById('modal-doc-title').textContent = title;
+      document.getElementById('modal-doc-page').textContent = page;
+      document.getElementById('modal-doc-publisher').textContent = publisher;
+      document.getElementById('modal-doc-content').textContent = content;
+      document.getElementById('source-modal').removeAttribute('hidden');
+    }
+
+    function closeSourceModal() {
+      document.getElementById('source-modal').setAttribute('hidden', '');
+    }
+
+    // === Workspace View Interactions ===
+    function toggleMapProvider(provider) {
+      const btnKakao = document.getElementById('btn-kakao');
+      const btnGoogle = document.getElementById('btn-google');
+      const label = document.getElementById('map-provider-label');
+      if (provider === 'kakao') {
+        btnKakao.className = 'px-gutter-sm py-0.5 bg-purple-tint text-on-purple-tint font-label text-label-sm';
+        btnGoogle.className = 'px-gutter-sm py-0.5 bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm';
+        label.textContent = '카카오맵';
+      } else {
+        btnGoogle.className = 'px-gutter-sm py-0.5 bg-purple-tint text-on-purple-tint font-label text-label-sm';
+        btnKakao.className = 'px-gutter-sm py-0.5 bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm';
+        label.textContent = '구글맵';
+      }
+    }
+
+    document.getElementById('doc-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const list = document.getElementById('uploaded-doc-list');
+      const item = document.createElement('div');
+      item.className = 'flex items-center justify-between p-gutter-xs rounded-md bg-purple-tint border border-purple-accent';
+      item.innerHTML = `
+        <div class="flex items-center gap-gutter-xs min-w-0">
+          <span class="material-symbols-outlined text-purple-accent text-[16px] shrink-0">description</span>
+          <span class="font-body text-body-sm text-light-on-surface truncate">${file.name}</span>
+        </div>
+        <span class="font-mono text-mono-sm text-on-purple-tint shrink-0">방금 추가</span>
+      `;
+      list.appendChild(item);
+    });
+
+    document.getElementById('saas-chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('saas-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      navigateTo('chatbot');
+      appendMessage(val);
+    });
+
+    // === AI Chatbot View ===
+    const chatThread = document.getElementById('chat-thread');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+
+    const cannedResponses = {
+      '선순위 근저당 말소 조건 특약 문구는 어떻게 작성하나요?': {
+        sufficient: true,
+        answer: '계약서 특약사항에 말소 기한과 불이행 시 계약 해지 및 위약금 조항을 구체적으로 명시해야 법적 효력이 명확해집니다. "임대인은 잔금 수령과 동시에 채권최고액 OOO원의 근저당권을 전액 상환·말소하며, 당일 말소접수증을 임차인에게 교부한다. 미이행 시 본 계약은 무효로 하고 임대인은 수령한 금원을 즉시 반환한다." 문구를 권장합니다.',
+        docs: [
+          {
+            name: '표준주택임대차계약서 작성 안내서',
+            page: 'p.8',
+            publisher: '법무부',
+            quote: '"선순위 담보권 말소 조건 특약에는 이행 시점(잔금 지급과 동시)과 미이행 시 계약 해제 및 위약벌 조항을 반드시 병기한다."',
+            fullText: '선순위 담보권 말소 조건 특약에는 이행 시점(잔금 지급과 동시)과 미이행 시 계약 해제 및 위약벌 조항을 반드시 병기해야 법적 분쟁 시 임차인이 계약금을 온전히 보호받을 수 있습니다.'
+          },
+          {
+            name: '전세사기 예방 특약 사례집',
+            page: 'p.21~23',
+            publisher: '국토교통부',
+            quote: '"말소접수증 교부 의무와 당일 등기부등본 변동 금지 조항을 함께 두어 이중 저당 설정을 차단해야 한다."',
+            fullText: '말소접수증 교부 의무와 당일 등기부등본 변동 금지 조항을 함께 두어 잔금 지급 직후 임대인이 추가 근저당을 설정하는 이중 저당 위험을 차단해야 합니다.'
+          }
+        ]
+      },
+      'HUG 보증보험 가입 시 공시가격 126% 기준이란?': {
+        sufficient: true,
+        answer: 'HUG 전세보증금반환보증 가입 시 전세보증금이 "주택가격(공동주택 공시가격 × 140%)의 90%" 이내여야 합니다. 즉 140% × 90% = 126%가 최대 보증한도가 되며, 이를 초과하는 고액 전세는 보증보험 가입이 거절될 수 있습니다.',
+        docs: [
+          {
+            name: 'HUG 전세보증금반환보증 업무처리지침',
+            page: 'p.11',
+            publisher: '주택도시보증공사',
+            quote: '"공동주택의 주택가격 산정 시 공시가격의 140%를 적용하고, 전세가율 90% 이하 요건을 곱하여 최종 126% 한도를 산출한다."',
+            fullText: '공동주택의 주택가격 산정 시 공시가격의 140%를 적용하고, 전세가율 90% 이하 요건을 곱하여 최종 126% 한도를 산출합니다. 신축 빌라 등 공시가격이 없는 경우 감정평가액을 우선 적용할 수 있습니다.'
+          }
+        ]
+      }
+    };
+
+    function appendMessage(questionText) {
+      const userDiv = document.createElement('div');
+      userDiv.className = 'flex flex-col items-end gap-gutter-xs';
+      userDiv.innerHTML = `
+        <div class="flex items-center gap-gutter-xs px-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">방금 전</span>
+          <span class="font-label text-label-sm text-light-primary">내 질문</span>
+          <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[14px]">person</span>
+          </span>
+        </div>
+        <div class="max-w-2xl bg-light-primary text-light-on-primary rounded-lg rounded-tr-sm px-gutter-lg py-gutter-md shadow-sm">
+          <p class="font-body text-body-md text-pretty">${questionText}</p>
+        </div>
+      `;
+      chatThread.appendChild(userDiv);
+
+      const data = cannedResponses[questionText] || { sufficient: false };
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'flex items-start gap-gutter-md';
+
+      if (!data.sufficient) {
+        aiDiv.innerHTML = `
+          <div class="w-10 h-10 rounded-md bg-purple-tint text-on-purple-tint flex items-center justify-center shrink-0 border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-md max-w-3xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary">전세안심 AI</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">근거 확인 필요</span>
+            </div>
+            <div role="alert" class="rounded-lg bg-warning-container border border-warning p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-warning-container text-[20px] shrink-0 mt-0.5">warning</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-warning-container">신뢰할 수 있는 근거 문서가 부족합니다</span>
+                <p class="font-body text-body-sm text-on-warning-container text-pretty">
+                  입력하신 질문과 정확히 일치하는 법령 조문이나 공식 가이드라인이 지식베이스에서 충분히 확인되지 않았습니다. 정확한 판단을 위해 대한법률구조공단(132) 또는 전세피해지원센터 상담을 권장합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        aiDiv.innerHTML = `
+          <div class="w-10 h-10 rounded-md bg-purple-tint text-on-purple-tint flex items-center justify-center shrink-0 border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-md max-w-3xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary">전세안심 AI</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-purple-tint text-on-purple-tint font-label text-label-sm">법령·가이드 근거 답변</span>
+            </div>
+            <article class="bg-light-surface-container-lowest rounded-lg rounded-tl-sm border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+              <div class="bg-light-surface-container-low px-gutter-lg py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-purple-accent">AI 법률·안전 분석 요약</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">근거 문서 ${data.docs.length}건 확인됨</span>
+              </div>
+              <div class="p-gutter-lg font-body text-body-md text-light-on-surface text-pretty">
+                <p>${data.answer}</p>
+              </div>
+            </article>
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant">참고 문서 및 근거 문장</span>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                ${data.docs.map(d => `
+                  <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <header class="flex items-start justify-between gap-gutter-sm">
+                        <div class="flex items-start gap-gutter-xs min-w-0">
+                          <span class="material-symbols-outlined text-light-secondary text-[18px] shrink-0 mt-0.5">description</span>
+                          <h3 class="font-title text-title-md text-light-on-surface text-pretty">${d.name}</h3>
+                        </div>
+                        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-purple-tint text-on-purple-tint font-mono text-mono-sm tabular-nums shrink-0">${d.page}</span>
+                      </header>
+                      <blockquote class="p-gutter-sm rounded-md bg-light-surface-container-low font-body text-body-sm text-light-on-surface-variant text-pretty">${d.quote}</blockquote>
+                    </div>
+                    <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+                      <span class="font-label text-label-sm text-light-on-surface-variant">${d.publisher} 발행</span>
+                      <button type="button" onclick="openSourceModal('${d.name}', '${d.page}', '${d.publisher}', '${d.fullText}')" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-blue-tint text-on-blue-tint hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[15px]">article</span>
+                        <span>원문 확인</span>
+                      </button>
+                    </footer>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      chatThread.appendChild(aiDiv);
+      aiDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function sendSuggestedQuestion(text) {
+      appendMessage(text.trim());
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      appendMessage(val);
+      chatInput.value = '';
+    });
+
+    // === Property Map View ===
+    const properties = [
+      {
+        id: 'p1', name: '마포 래미안 푸르지오 104동', address: '서울시 마포구 아현동 85',
+        type: '아파트', area: '84㎡ · 12층', deposit: '6억 8,000만 원', depositNum: 6.8,
+        marketPrice: '10억 6,000만 원', ratio: '64%', status: '안전', statusTone: 'success',
+        checks: ['선순위 근저당 0원', 'HUG 보증보험 가입 가능'], top: '22%', left: '26%'
+      },
+      {
+        id: 'p2', name: '공덕 자이 203동', address: '서울시 마포구 아현동 329',
+        type: '아파트', area: '59㎡ · 8층', deposit: '5억 4,000만 원', depositNum: 5.4,
+        marketPrice: '8억 8,000만 원', ratio: '61%', status: '안전', statusTone: 'success',
+        checks: ['소유자 실거주 이력 확인', 'HUG 보증보험 가입 가능'], top: '56%', left: '44%'
+      },
+      {
+        id: 'p3', name: '아현역 트라팰리스 오피스텔', address: '서울시 마포구 마포대로 173',
+        type: '오피스텔', area: '36㎡ · 6층', deposit: '3억 2,000만 원', depositNum: 3.2,
+        marketPrice: '4억 1,000만 원', ratio: '78%', status: '확인 필요', statusTone: 'warning',
+        checks: ['선순위 근저당 8,000만 원 존재', '잔금일 말소 특약 필수'], top: '30%', left: '60%'
+      },
+      {
+        id: 'p4', name: '염리동 노블레스 빌라', address: '서울시 마포구 염리동 142-8',
+        type: '빌라', area: '42㎡ · 3층', deposit: '2억 9,000만 원', depositNum: 2.9,
+        marketPrice: '3억 2,000만 원', ratio: '91%', status: '위험 신호', statusTone: 'error',
+        checks: ['전세가율 90% 초과 주의', '공시가격 126% 초과 가능성'], top: '68%', left: '22%'
+      }
+    ];
+
+    let selectedId = 'p1';
+    let currentType = '전체';
+    let currentPrice = 'all';
+
+    function getStatusBadgeClasses(tone) {
+      if (tone === 'success') return 'bg-success-container text-on-success-container';
+      if (tone === 'warning') return 'bg-warning-container text-on-warning-container';
+      return 'bg-light-error-container text-light-on-error-container';
+    }
+
+    function getMarkerColorClasses(tone, isSelected) {
+      if (isSelected) return 'bg-light-primary text-light-on-primary ring-4 ring-blue-tint border-light-primary';
+      if (tone === 'success') return 'bg-light-surface-container-lowest text-light-primary border-light-secondary hover:bg-blue-tint';
+      if (tone === 'warning') return 'bg-light-surface-container-lowest text-on-warning-container border-warning hover:bg-warning-container';
+      return 'bg-light-surface-container-lowest text-light-on-error-container border-light-error hover:bg-light-error-container';
+    }
+
+    function getFilteredProperties() {
+      return properties.filter(p => {
+        const typeMatch = currentType === '전체' || p.type === currentType;
+        let priceMatch = true;
+        if (currentPrice === 'under4') priceMatch = p.depositNum <= 4;
+        if (currentPrice === '4to6') priceMatch = p.depositNum > 4 && p.depositNum <= 6;
+        if (currentPrice === 'over6') priceMatch = p.depositNum > 6;
+        return typeMatch && priceMatch;
+      });
+    }
+
+    function renderAll() {
+      const filtered = getFilteredProperties();
+      if (!filtered.some(p => p.id === selectedId) && filtered.length > 0) {
+        selectedId = filtered[0].id;
+      }
+
+      const countBadge = document.getElementById('property-count-badge');
+      countBadge.querySelector('span').textContent = filtered.length;
+
+      const markersEl = document.getElementById('map-markers');
+      markersEl.innerHTML = filtered.map(p => {
+        const isSelected = p.id === selectedId;
+        return `
+          <button type="button" onclick="selectProperty('${p.id}')" style="top: ${p.top}; left: ${p.left};" class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border-2 shadow-md transition-transform duration-state-change hover:scale-105 ${getMarkerColorClasses(p.statusTone, isSelected)}">
+            <span class="font-label text-label-sm">${p.type}</span>
+            <span class="font-mono text-mono-sm tabular-nums font-bold">${p.deposit.split(' ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+
+      const cardEl = document.getElementById('property-info-card');
+      const active = filtered.find(p => p.id === selectedId);
+      if (!active) {
+        cardEl.innerHTML = '';
+      } else {
+        cardEl.innerHTML = `
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${getStatusBadgeClasses(active.statusTone)}">${active.status}</span>
+                  <span class="font-mono text-mono-sm text-purple-accent tabular-nums">전세가율 ${active.ratio}</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface">${active.name}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${active.address} · ${active.type} ${active.area}</p>
+              </div>
+              <button type="button" onclick="closeInfoCard()" aria-label="정보 카드 닫기" class="p-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </header>
+            <div class="grid grid-cols-2 gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface-variant">전세 보증금</span>
+                <span class="font-title text-title-md text-light-primary tabular-nums">${active.deposit}</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface-variant">추정 매매 시세</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums">${active.marketPrice}</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              ${active.checks.map(c => `
+                <div class="flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-light-secondary text-[16px]">check_circle</span>
+                  <span>${c}</span>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" onclick="navigateTo('chatbot')" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">forum</span>
+              <span>AI 챗봇으로 안전성 상담하기</span>
+            </button>
+          </article>
+        `;
+      }
+
+      const listEl = document.getElementById('property-list');
+      listEl.innerHTML = filtered.map(p => {
+        const isSelected = p.id === selectedId;
+        return `
+          <div role="button" tabindex="0" onclick="selectProperty('${p.id}')" class="rounded-lg border p-gutter-md transition-colors duration-state-change cursor-pointer flex flex-col gap-gutter-xs ${isSelected ? 'border-light-secondary bg-blue-tint' : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low'}">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">${p.name}</h3>
+              <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${getStatusBadgeClasses(p.statusTone)}">${p.status}</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant">${p.type} · ${p.area}</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums font-bold">${p.deposit}</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${p.checks[0]}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectProperty(id) {
+      selectedId = id;
+      renderAll();
+    }
+
+    function closeInfoCard() {
+      document.getElementById('property-info-card').innerHTML = '';
+    }
+
+    document.querySelectorAll('.type-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentType = btn.dataset.typeFilter;
+        document.querySelectorAll('.type-filter-btn').forEach(b => {
+          b.className = 'type-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-blue-tint hover:text-on-blue-tint font-label text-label-md transition-colors duration-state-change';
+        });
+        btn.className = 'type-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change';
+        renderAll();
+      });
+    });
+
+    document.getElementById('price-filter').addEventListener('change', (e) => {
+      currentPrice = e.target.value;
+      renderAll();
+    });
+
+    renderAll();
+
+    // === Risk Report View ===
+    function filterRows(category, btn) {
+      document.querySelectorAll('#risk-table-body tr').forEach(tr => {
+        if (category === 'all' || tr.dataset.category === category) {
+          tr.removeAttribute('hidden');
+        } else {
+          tr.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function selectSection(idx) {
+      const buttons = document.querySelectorAll('.sec-nav-btn');
+      buttons.forEach((b, i) => {
+        if (i === idx) {
+          b.className = 'sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low border border-purple-accent text-left';
+        } else {
+          b.className = 'sec-nav-btn flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low text-left';
+        }
+      });
+    }
+
+    // === Property Compare View ===
+    let diffOnly = false;
+    function toggleDifferencesOnly() {
+      diffOnly = !diffOnly;
+      const pill = document.getElementById('diff-pill');
+      pill.textContent = diffOnly ? 'ON' : 'OFF';
+      pill.className = diffOnly
+        ? 'px-gutter-xs py-0.5 rounded-full bg-purple-accent text-on-purple-accent font-label text-label-sm'
+        : 'px-gutter-xs py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+      document.querySelectorAll('#compare-matrix-body tr').forEach(tr => {
+        if (diffOnly && tr.dataset.same === 'true') {
+          tr.setAttribute('hidden', '');
+        } else {
+          tr.removeAttribute('hidden');
+        }
+      });
+    }
+
+    function toggleHeart(btn) {
+      const icon = btn.querySelector('span');
+      const isFilled = icon.style.fontVariationSettings.includes('1');
+      if (isFilled) {
+        icon.style.fontVariationSettings = "'FILL' 0";
+        btn.className = 'p-gutter-xs rounded-md border border-light-outline-variant text-light-on-surface-variant';
+      } else {
+        icon.style.fontVariationSettings = "'FILL' 1";
+        btn.className = 'p-gutter-xs rounded-md border border-light-outline-variant text-light-error';
+      }
+    }
+
+    function removeCard(btn) {
+      const card = btn.closest('.compare-card');
+      if (card) card.remove();
+    }
+  </script>
+
+
+</body></html>
