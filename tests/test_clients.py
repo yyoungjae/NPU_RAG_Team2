@@ -59,6 +59,8 @@ def fake_npu():
 
         def do_POST(self):
             type(self).requests += 1
+            # 본문을 읽지 않고 닫으면 Windows에서 응답 전에 연결이 끊기기도 한다.
+            self.rfile.read(int(self.headers["Content-Length"]))
             time.sleep(self.delay)
             body = f'{{"error": {{"message": "{SETTINGS.api_key}"}}}}'.encode()
             try:

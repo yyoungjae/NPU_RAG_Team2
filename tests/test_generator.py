@@ -293,3 +293,11 @@ def test_move_in_report_uses_checked_sentence():
 def test_wrong_move_in_deadline_is_dropped_without_guide():
     step = "1. 전입신고를 한 날부터 14일 이내에 주민센터에서 하세요. [2]"
     assert answer_with_steps(step).next_steps == []
+
+
+def test_topic_is_read_only_from_easylaw():
+    text = "2.3.1. 대항력 및 우선변제권 취득\n대항력은 다음 날부터 생깁니다."
+    easylaw = RetrievedChunk("1", text, GUIDE | {"type": "easylaw"}, 0.1)
+    guide = RetrievedChunk("2", text, GUIDE, 0.1)
+    _, sources = link_sources("답 [1][2]", [easylaw, guide])
+    assert [source.topic for source in sources] == ["2.3.1", None]

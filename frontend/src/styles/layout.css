@@ -166,7 +166,7 @@
   color: var(--on-blue-tint);
 }
 
-/* 원문 확인 창 */
+/* 근거 자세히 보기 창 */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -208,18 +208,36 @@
   color: var(--on-blue-tint);
 }
 .modal-title { color: var(--primary); }
+/* 내용이 길면 제목과 닫기 버튼은 두고 가운데만 스크롤한다. */
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding-right: 8px;
+  overflow-y: auto;
+}
 .modal-content {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 4px;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface-low);
-  min-height: 0;
+  /* 조문이 길어도 아래의 쉬운 설명이 보이게 한다. */
+  max-height: 45vh;
   overflow-y: auto;
 }
 .article-text { white-space: pre-line; }
 .article-text mark { background: var(--warning-container); color: inherit; }
 .article-note { margin-top: 16px; }
-.modal-footer { display: flex; justify-content: flex-end; }
+.modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; }
+.modal-link { display: inline-flex; align-items: center; gap: 4px; margin-right: auto; color: var(--on-blue-tint); }
+.source-explanation { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.source-explanation-body { display: flex; flex-direction: column; gap: 8px; }
+.source-explanation-list { display: flex; flex-direction: column; gap: 4px; padding-left: 20px; list-style: disc; }
 .modal-close {
   padding: 8px 24px;
   border-radius: var(--radius-md);

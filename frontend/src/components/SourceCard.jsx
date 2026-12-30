@@ -26,7 +26,7 @@ export default function SourceCard({ source, showNumber, onOpen }) {
         </span>
         <button type="button" className="source-card-button type-label-sm" onClick={onOpen}>
           <Icon name="article" size={15} />
-          <span>{hasFullArticle(source) ? '조문 전체 보기' : '근거 보기'}</span>
+          <span>{hasFullArticle(source) ? '조문 전체 보기' : '근거 자세히 보기'}</span>
         </button>
       </footer>
     </article>

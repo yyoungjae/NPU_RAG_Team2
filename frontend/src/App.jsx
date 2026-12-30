@@ -16,7 +16,7 @@ import WorkspaceView from './views/WorkspaceView.jsx'
 
 // 전체 틀. 현재 화면, 대화, 원문 창처럼 여러 화면이 함께 쓰는 상태만 여기에 둔다.
 export default function App() {
-  const [currentView, setCurrentView] = useState('workspace')
+  const [currentView, setCurrentView] = useState('chatbot')
   const [openedSource, setOpenedSource] = useState(null)
   const chat = useChat(isEnabled('sampleConversation') ? SAMPLE_CONVERSATION : [])
 
@@ -41,13 +41,15 @@ export default function App() {
         <IconRail currentView={currentView} onNavigate={navigateTo} />
         <SideMenu currentView={currentView} onNavigate={navigateTo} />
         <div className="app-main">
-          <WorkspaceView
-            hidden={currentView !== 'workspace'}
-            isLoading={chat.isLoading}
-            onAsk={askFromWorkspace}
-            onNavigate={navigateTo}
-            onOpenSource={setOpenedSource}
-          />
+          {isEnabled('workspace') && (
+            <WorkspaceView
+              hidden={currentView !== 'workspace'}
+              isLoading={chat.isLoading}
+              onAsk={askFromWorkspace}
+              onNavigate={navigateTo}
+              onOpenSource={setOpenedSource}
+            />
+          )}
           <ChatbotView
             hidden={currentView !== 'chatbot'}
             chat={chat}

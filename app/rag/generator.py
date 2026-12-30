@@ -140,6 +140,8 @@ class Source:
     # 근거를 넓혀 보여 줄 때 쓰는 인용한 청크의 본문. 응답에는 넣지 않는다.
     chunk_text: str = field(default="", repr=False)
     chunk_id: str = ""
+    # 생활법령의 주제 번호(예: "2.3.1"). 다른 자료는 None.
+    topic: str | None = None
 
 
 def find_known_difference(chunk: RetrievedChunk) -> str:
@@ -224,6 +226,12 @@ def make_excerpt(text: str, answer: str) -> str:
     return prefix + excerpt + suffix
 
 
+def find_topic(chunk: RetrievedChunk) -> str | None:
+    """생활법령 청크의 첫 줄("2.3.1. 대항력 및 우선변제권 취득")에서 주제 번호를 읽는다."""
+    match = re.match(r"\d\.\d\.\d(?=\. )", chunk.text)
+    return match[0] if match and chunk.metadata["type"] == "easylaw" else None
+
+
 def link_sources(answer: str, chunks: list[RetrievedChunk]) -> tuple[str, list[Source]]:
     """인용 번호를 나온 순서대로 1부터 다시 매기고 출처 목록을 만든다.
 
@@ -256,6 +264,7 @@ def link_sources(answer: str, chunks: list[RetrievedChunk]) -> tuple[str, list[S
                 excerpt=make_excerpt(chunk.text, linked),
                 chunk_text=chunk.text,
                 chunk_id=chunk.id,
+                topic=find_topic(chunk),
             )
         )
     return linked, sources

@@ -137,7 +137,7 @@ def ask(question: str, question_id: str | None = None) -> AskResponse:
         **metrics.model_dump(),
         success=True,
         grounded=answer.grounded,
-        sources=[source.model_dump(exclude={"excerpt"}) for source in sources],
+        sources=[source.model_dump(exclude={"excerpt", "topic"}) for source in sources],
     )
     return AskResponse(
         answer=answer.text,

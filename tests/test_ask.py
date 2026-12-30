@@ -70,6 +70,7 @@ def test_grounded_response(use, request_log):
                 "article": None,
                 "page": 22,
                 "excerpt": "안내서 본문",
+                "topic": None,
             },
             {
                 "id": 2,
@@ -78,6 +79,7 @@ def test_grounded_response(use, request_log):
                 "article": "제3조",
                 "page": None,
                 "excerpt": "법령 본문",
+                "topic": None,
             },
         ],
     }

@@ -21,6 +21,20 @@ export async function askQuestion(question) {
   return requestAnswer(question)
 }
 
+// 근거 하나의 쉬운 설명을 AI에게 묻는다. 전용 API가 없어 질문 API(/api/ask)를 그대로 쓴다.
+// 답변이 그 문서를 근거로 하지 않았으면 다른 문서의 설명일 수 있으므로 NO_EXPLANATION 오류로 바꾼다.
+export async function askSourceExplanation({ title, article, page, excerpt }) {
+  // "전세 계약"이 없으면 백엔드가 일상 대화로 볼 수 있고, 발췌문이 있어야 그 문서를 잘 찾는다.
+  const name = [title, article, page && `${page}쪽`].filter(Boolean).join(' ')
+  const question = `전세 계약을 하는 세입자에게 ${name}의 내용을 쉬운 말로 설명해 주세요. 원문의 일부: ${excerpt}`
+  const { answer, grounded, sources } = await askQuestion(question.slice(0, 500))
+  const isCited = sources.some(
+    (source) => source.title === title && source.article === article && source.page === page,
+  )
+  if (!grounded || !isCited) throw new ApiError('NO_EXPLANATION')
+  return answer.replace(/\s*\[\d+\]/g, '') // 근거 카드가 없는 창이므로 [1] 같은 인용 번호를 뺀다.
+}
+
 // 실제 통신: POST /api/ask
 function requestAnswer(question) {
   return requestJson('/api/ask', {

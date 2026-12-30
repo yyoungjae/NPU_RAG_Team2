@@ -20,6 +20,8 @@ class SourceItem(BaseModel):
     article: str | None
     page: int | None
     excerpt: str
+    # 생활법령의 주제 번호(예: "2.3.1"). 공식 사이트의 해당 주제로 연결할 때 쓴다.
+    topic: str | None = None
 
 
 class TermItem(BaseModel):

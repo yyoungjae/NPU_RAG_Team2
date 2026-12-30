@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { fetchArticle } from '../api.js'
 import Icon from './Icon.jsx'
+import SourceExplanation from './SourceExplanation.jsx'
 import {
   findExcerpt,
   getFullText,
@@ -8,10 +9,13 @@ import {
   getPublisher,
   hasFullArticle,
 } from '../utils/source.js'
+import { getOriginalLink } from '../utils/originalLink.js'
 
-// "조문 전체 보기"나 "근거 보기"를 누르면 뜨는 창
+// "조문 전체 보기"나 "근거 자세히 보기"를 누르면 뜨는 창.
+// 법령은 조문 전체를, 다른 자료는 발췌한 문장을 보여 주고 그 아래에 쉬운 설명을 붙인다.
 export default function SourceModal({ source, onClose }) {
   const location = getLocation(source)
+  const originalLink = getOriginalLink(source)
   return (
     <div className="modal-backdrop">
       <div role="dialog" aria-modal="true" aria-labelledby="modal-title" className="modal">
@@ -25,18 +29,35 @@ export default function SourceModal({ source, onClose }) {
               {source.modalTitle ?? source.title}
             </h2>
           </div>
-          <button type="button" aria-label="원문 창 닫기" className="ghost-button" onClick={onClose}>
+          <button type="button" aria-label="근거 창 닫기" className="ghost-button" onClick={onClose}>
             <Icon name="close" size={20} />
           </button>
         </header>
-        <div className="modal-content">
-          {hasFullArticle(source) ? (
-            <FullArticle source={source} />
-          ) : (
-            <p className="type-body-md">{getFullText(source)}</p>
-          )}
+        <div className="modal-body">
+          <div className="modal-content">
+            {hasFullArticle(source) ? (
+              <FullArticle source={source} />
+            ) : (
+              <>
+                <span className="type-label-sm muted">문서에서 발췌한 내용</span>
+                <p className="type-body-md">{getFullText(source)}</p>
+              </>
+            )}
+          </div>
+          <SourceExplanation source={source} />
         </div>
         <footer className="modal-footer">
+          {originalLink && (
+            <a
+              href={originalLink.url}
+              target="_blank"
+              rel="noreferrer"
+              className="modal-link type-label-lg"
+            >
+              {originalLink.label}
+              <Icon name="open_in_new" size={16} />
+            </a>
+          )}
           <button type="button" className="modal-close type-label-lg" onClick={onClose}>
             닫기
           </button>
@@ -64,7 +85,12 @@ function FullArticle({ source }) {
   }, [source.title, source.article])
 
   useEffect(() => {
-    markRef.current?.scrollIntoView({ block: 'center' })
+    // scrollIntoView는 창 전체까지 움직이므로 조문 상자만 스크롤한다.
+    const mark = markRef.current
+    const box = mark?.closest('.modal-content')
+    if (!box) return
+    const top = mark.getBoundingClientRect().top - box.getBoundingClientRect().top
+    box.scrollTop += top - Math.max(16, (box.clientHeight - mark.offsetHeight) / 2)
   }, [state])
 
   if (state.status === 'loading') {

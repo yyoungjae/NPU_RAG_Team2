@@ -1,6 +1,7 @@
 import AnswerText from './AnswerText.jsx'
 import Badge from './Badge.jsx'
 import Icon from './Icon.jsx'
+import LoadingStatus from './LoadingStatus.jsx'
 import SourceCard from './SourceCard.jsx'
 import { getErrorMessage } from '../utils/errors.js'
 
@@ -26,9 +27,7 @@ export default function AiMessage({ message, isChatLoading, onAsk, onOpenSource 
           {time && <span className="type-mono-sm muted">{time}</span>}
         </div>
 
-        {status === 'loading' && (
-          <p className="ai-message-status type-body-md">답변을 준비하고 있습니다...</p>
-        )}
+        {status === 'loading' && <LoadingStatus />}
         {status === 'error' && (
           <p role="alert" className="ai-message-status type-body-md">
             {getErrorMessage(message.errorCode)}
@@ -119,7 +118,7 @@ function GroundedAnswer({ message, isChatLoading, onAsk, onOpenSource }) {
 
       {suggestions.length > 0 && (
         <div className="suggestions">
-          <span className="type-label-sm muted">관련 추천 질문</span>
+          <span className="type-label-sm muted">이어서 물어볼 만한 질문</span>
           <div className="suggestions-list">
             {suggestions.map((question) => (
               <button
