@@ -13,6 +13,8 @@ EMBEDDING_MODEL = "furiosa-ai/Qwen3-Embedding-8B"
 CHROMA_DIR = PROJECT_ROOT / "chroma_db"
 COLLECTION_NAME = "jeonse_docs"
 DISTANCE_METRIC = "cosine"
+# 답변의 기준이 되는 법령. 색인할 때 붙인 이름으로 검색에서 따로 고른다.
+LAW_TITLE = "주택임대차보호법"
 
 REQUIRED_VARIABLES = ("RNGD_BASE_URL", "RNGD_API_KEY", "RNGD_MODEL")
 

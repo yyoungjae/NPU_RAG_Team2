@@ -14,11 +14,11 @@
 - `.python-version` - uv가 사용할 Python 버전(3.13)
 - `.env.example` - 환경 변수 이름만 기록
 - `app/main.py` - FastAPI 앱, 라우터 등록, 오류 형식 변환
-- `app/config.py` - 환경 변수와 공통 설정(컬렉션 이름, 거리 설정)
+- `app/config.py` - 환경 변수와 공통 설정(컬렉션 이름, 거리 설정, 기준 법령 이름)
 - `app/schemas.py` - 요청·응답 모델
 - `app/routers/ask.py` - 질의 API
 - `app/rag/clients.py` - 임베딩·LLM 클라이언트
-- `app/rag/retriever.py` - 색인 준비 여부 확인, Chroma 검색
+- `app/rag/retriever.py` - 색인 준비 여부 확인, 자료별 벡터·키워드 검색, 해설을 단서로 한 안내서 검색
 - `app/rag/generator.py` - 프롬프트, 답변 생성, 출처 정리
 - `app/metrics.py` - 측정 기록 저장
 
@@ -101,16 +101,16 @@
     - 검증: `tests/test_extra_sources.py`에서 종류별 분할과 메타데이터, 겹치지 않는 ID, 중복·미지원 파일 처리를 확인한다. `uv run python -m scripts.ingest --dry-run`이 문서별 청크 수를 출력한다
     - 실행하지 못함: 추가 자료를 포함한 실제 RNGD 색인. 작업한 PC에 API 키가 없어 모의 임베딩으로 저장만 확인했다
 
-- [ ] 3.0 검색 구현과 검증
-  - [ ] 3.1 검색 함수(`app/rag/retriever.py`) 작성. 색인과 같은 임베딩 모델, 컬렉션 이름, 거리 설정을 `app/config.py`에서 가져온다 (FR-2)
+- [x] 3.0 검색 구현과 검증
+  - [x] 3.1 검색 함수(`app/rag/retriever.py`) 작성. 색인과 같은 임베딩 모델, 컬렉션 이름, 거리 설정을 `app/config.py`에서 가져온다. 기준 법령·안내서·그 밖의 법령·판례와 생활법령에서 따로 뽑고, 벡터 순위와 키워드 순위를 합친다 (FR-2)
     - 검증: 질문 하나를 검색하면 청크 본문, 메타데이터, 거리가 반환된다
-  - [ ] 3.2 색인이 없거나 비어 있을 때 전용 오류 발생 (FR-5)
+  - [x] 3.2 색인이 없거나 비어 있을 때 전용 오류 발생 (FR-5)
     - 검증: 자동 테스트에서 빈 Chroma 폴더로 검색하면 색인 누락 오류가 발생한다
-  - [ ] 3.3 `[사람]` Q4, Q5의 기대 답변과 근거 위치를 원문과 대조해 PRD 9장에 확정 (PRD O-3)
+  - [x] 3.3 `[사람]` Q4, Q5의 기대 답변과 근거 위치를 원문과 대조해 PRD 9장에 확정 (PRD O-3)
     - 검증: PRD 9장의 Q4, Q5에서 "원문 확인 필요"가 없어진다
-  - [ ] 3.4 `tests/questions.json`과 검색 확인 스크립트(`scripts/check_retrieval.py`) 작성 (FR-2)
+  - [x] 3.4 `tests/questions.json`과 검색 확인 스크립트(`scripts/check_retrieval.py`) 작성 (FR-2)
     - 검증: `uv run python -m scripts.check_retrieval`이 Q1~Q5별 검색 순위, 쪽·조문, 거리와 기대 근거 포함 여부를 출력하고 `results/retrieval.json`에 저장한다
-  - [ ] 3.5 검색 결과를 보고 청크 크기와 검색할 청크 수 확정 (FR-2, PRD O-4)
+  - [x] 3.5 검색 결과를 보고 청크 크기와 검색할 청크 수 확정 (FR-2, PRD O-4)
     - 검증: Q1은 안내서 22쪽과 법령 제3조, Q2는 안내서 21쪽이 검색 결과에 포함된다. Q4, Q5도 3.3에서 확정한 근거로 확인한다. 정한 값과 이유를 `docs/troubleshooting.md`에 적는다
 
 - [ ] 4.0 답변 생성과 근거 표시

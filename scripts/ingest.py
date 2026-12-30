@@ -29,7 +29,7 @@ CHECKLIST_PDF_PAGES = (1, 2)
 CHECKLIST_TITLE = f"{GUIDE_TITLE} (앞부분 체크리스트)"
 
 LAW_PDF = DATA_DIR / "주택임대차보호법(법률)(제21065호)(20260102).pdf"
-LAW_TITLE = "주택임대차보호법"
+LAW_TITLE = config.LAW_TITLE
 
 # 선택 사항. 이 폴더의 PDF는 내용을 보고 법령·판례·생활법령으로 나눠 함께 색인한다.
 EXTRA_DIR = DATA_DIR / "extra"
@@ -43,7 +43,7 @@ EFFECTIVE_DATE = r"\[시행 (\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.\]"
 EASYLAW_FOOTER = r"\s*찾기 쉬운 생활법령\s*\n(\d+)\s*/\s*\d+\s*$"
 EASYLAW_TOC = r"(?m)^(.*?)[ \t]*(?:\. ){5,}\.?[ \t]*\d+[ \t]*$"
 
-# 임시값(글자 수). 작업 3.5에서 검색 결과를 보고 확정한다.
+# 글자 수. 정한 이유는 docs/troubleshooting.md에 있다. 바꾸면 색인을 다시 만들어야 한다.
 CHUNK_SIZE = 600
 CHUNK_OVERLAP = 100
 

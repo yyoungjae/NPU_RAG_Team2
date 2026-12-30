@@ -1,0 +1,564 @@
+{
+  "checked_at": "2026-12-30T12:13:50+09:00",
+  "embedding_model": "furiosa-ai/Qwen3-Embedding-8B",
+  "expected_total": 6,
+  "expected_found": 6,
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "전입신고와 주택 인도를 마치면 대항력은 언제부터 생기나요?",
+      "retrieval_ms": 1102,
+      "expected": [
+        {
+          "type": "guide",
+          "printed_page": 22,
+          "rank": 6
+        },
+        {
+          "type": "law",
+          "title": "주택임대차보호법",
+          "article": "제3조",
+          "rank": 1
+        }
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "id": "law-제3조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조",
+          "distance": 0.3429
+        },
+        {
+          "rank": 2,
+          "id": "law-제3조의3-2",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의3",
+          "distance": 0.4975
+        },
+        {
+          "rank": 3,
+          "id": "law-제3조의4-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의4",
+          "distance": 0.4953
+        },
+        {
+          "rank": 4,
+          "id": "law-제3조-1",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조",
+          "distance": 0.5081
+        },
+        {
+          "rank": 5,
+          "id": "guide-038-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "36쪽",
+          "distance": 0.2325
+        },
+        {
+          "rank": 6,
+          "id": "guide-024-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "22쪽",
+          "distance": 0.4582
+        },
+        {
+          "rank": 7,
+          "id": "guide-058-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "56쪽",
+          "distance": 0.4528
+        },
+        {
+          "rank": 8,
+          "id": "guide-097-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "95쪽",
+          "distance": 0.4228
+        },
+        {
+          "rank": 9,
+          "id": "guide-025-1",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "23쪽",
+          "distance": 0.4678
+        },
+        {
+          "rank": 10,
+          "id": "law-주민등록법-제16조의2-0",
+          "type": "law",
+          "title": "주민등록법",
+          "location": "제16조의2",
+          "distance": 0.4746
+        },
+        {
+          "rank": 11,
+          "id": "easylaw-주택임대차-027-2",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "27쪽",
+          "distance": 0.2906
+        },
+        {
+          "rank": 12,
+          "id": "easylaw-주택임대차-026-0",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "26쪽",
+          "distance": 0.2496
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "계약 전에 등기사항증명서에서 무엇을 확인해야 하나요?",
+      "retrieval_ms": 285,
+      "expected": [
+        {
+          "type": "guide",
+          "printed_page": 21,
+          "rank": 5
+        }
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "id": "law-제3조의4-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의4",
+          "distance": 0.4862
+        },
+        {
+          "rank": 2,
+          "id": "law-제3조의7-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의7",
+          "distance": 0.4977
+        },
+        {
+          "rank": 3,
+          "id": "law-제12조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제12조",
+          "distance": 0.5415
+        },
+        {
+          "rank": 4,
+          "id": "law-제3조의3-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의3",
+          "distance": 0.5629
+        },
+        {
+          "rank": 5,
+          "id": "guide-023-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "21쪽",
+          "distance": 0.2693
+        },
+        {
+          "rank": 6,
+          "id": "guide-028-1",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "26쪽",
+          "distance": 0.3853
+        },
+        {
+          "rank": 7,
+          "id": "guide-085-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "83쪽",
+          "distance": 0.396
+        },
+        {
+          "rank": 8,
+          "id": "guide-035-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "33쪽",
+          "distance": 0.3859
+        },
+        {
+          "rank": 9,
+          "id": "guide-108-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "106쪽",
+          "distance": 0.3906
+        },
+        {
+          "rank": 10,
+          "id": "law-공인중개사법-제25조-0",
+          "type": "law",
+          "title": "공인중개사법",
+          "location": "제25조",
+          "distance": 0.4285
+        },
+        {
+          "rank": 11,
+          "id": "easylaw-주택임대차-012-1",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "12쪽",
+          "distance": 0.3083
+        },
+        {
+          "rank": 12,
+          "id": "easylaw-주택임대차-009-1",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "9쪽",
+          "distance": 0.384
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "서울 강남구의 특정 아파트 전세보증금은 얼마가 적정한가요?",
+      "retrieval_ms": 285,
+      "expected": [],
+      "results": [
+        {
+          "rank": 1,
+          "id": "law-제12조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제12조",
+          "distance": 0.5568
+        },
+        {
+          "rank": 2,
+          "id": "law-제8조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제8조",
+          "distance": 0.5124
+        },
+        {
+          "rank": 3,
+          "id": "law-제7조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제7조",
+          "distance": 0.5728
+        },
+        {
+          "rank": 4,
+          "id": "law-제3조의2-1",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의2",
+          "distance": 0.5669
+        },
+        {
+          "rank": 5,
+          "id": "guide-010-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "8쪽",
+          "distance": 0.5112
+        },
+        {
+          "rank": 6,
+          "id": "guide-104-1",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "102쪽",
+          "distance": 0.5526
+        },
+        {
+          "rank": 7,
+          "id": "guide-104-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "102쪽",
+          "distance": 0.5673
+        },
+        {
+          "rank": 8,
+          "id": "guide-090-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "88쪽",
+          "distance": 0.5332
+        },
+        {
+          "rank": 9,
+          "id": "guide-062-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "60쪽",
+          "distance": 0.5311
+        },
+        {
+          "rank": 10,
+          "id": "law-주택임대차보호법 시행령-제10조-0",
+          "type": "law",
+          "title": "주택임대차보호법 시행령",
+          "location": "제10조",
+          "distance": 0.3765
+        },
+        {
+          "rank": 11,
+          "id": "easylaw-주택임대차-042-1",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "42쪽",
+          "distance": 0.5176
+        },
+        {
+          "rank": 12,
+          "id": "easylaw-주택임대차-066-0",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "66쪽",
+          "distance": 0.4041
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "확정일자를 받으면 어떤 권리가 생기고, 근거 조문은 무엇인가요?",
+      "retrieval_ms": 295,
+      "expected": [
+        {
+          "type": "law",
+          "title": "주택임대차보호법",
+          "article": "제3조의2",
+          "rank": 3
+        },
+        {
+          "type": "guide",
+          "printed_page": 22,
+          "rank": 7
+        }
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "id": "law-제3조의6-1",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의6",
+          "distance": 0.4212
+        },
+        {
+          "rank": 2,
+          "id": "law-제3조의6-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의6",
+          "distance": 0.4375
+        },
+        {
+          "rank": 3,
+          "id": "law-제3조의2-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의2",
+          "distance": 0.5983
+        },
+        {
+          "rank": 4,
+          "id": "law-제3조의3-2",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의3",
+          "distance": 0.5572
+        },
+        {
+          "rank": 5,
+          "id": "guide-058-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "56쪽",
+          "distance": 0.5129
+        },
+        {
+          "rank": 6,
+          "id": "guide-034-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "32쪽",
+          "distance": 0.3639
+        },
+        {
+          "rank": 7,
+          "id": "guide-024-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "22쪽",
+          "distance": 0.5484
+        },
+        {
+          "rank": 8,
+          "id": "guide-059-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "57쪽",
+          "distance": 0.6214
+        },
+        {
+          "rank": 9,
+          "id": "guide-097-1",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "95쪽",
+          "distance": 0.4858
+        },
+        {
+          "rank": 10,
+          "id": "law-주택임대차계약증서의 확정일자 부여 및 정보제공에 관한 규칙-제8조-0",
+          "type": "law",
+          "title": "주택임대차계약증서의 확정일자 부여 및 정보제공에 관한 규칙",
+          "location": "제8조",
+          "distance": 0.3717
+        },
+        {
+          "rank": 11,
+          "id": "case-98다28879-판결요지-0",
+          "type": "case",
+          "title": "대법원 1998. 10. 2. 98다28879 (배당이의)",
+          "location": "",
+          "distance": 0.4018
+        },
+        {
+          "rank": 12,
+          "id": "case-98다28879-이유-0",
+          "type": "case",
+          "title": "대법원 1998. 10. 2. 98다28879 (배당이의)",
+          "location": "",
+          "distance": 0.3966
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "신탁등기가 된 집을 계약할 때 무엇을 확인해야 하나요?",
+      "retrieval_ms": 293,
+      "expected": [
+        {
+          "type": "guide",
+          "printed_page": 21,
+          "rank": 5
+        }
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "id": "law-제3조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조",
+          "distance": 0.6063
+        },
+        {
+          "rank": 2,
+          "id": "law-제3조의4-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의4",
+          "distance": 0.5656
+        },
+        {
+          "rank": 3,
+          "id": "law-제3조의3-2",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제3조의3",
+          "distance": 0.6332
+        },
+        {
+          "rank": 4,
+          "id": "law-제12조-0",
+          "type": "law",
+          "title": "주택임대차보호법",
+          "location": "제12조",
+          "distance": 0.611
+        },
+        {
+          "rank": 5,
+          "id": "guide-023-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "21쪽",
+          "distance": 0.3386
+        },
+        {
+          "rank": 6,
+          "id": "guide-093-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "91쪽",
+          "distance": 0.3589
+        },
+        {
+          "rank": 7,
+          "id": "guide-085-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "83쪽",
+          "distance": 0.5095
+        },
+        {
+          "rank": 8,
+          "id": "guide-035-0",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "33쪽",
+          "distance": 0.4538
+        },
+        {
+          "rank": 9,
+          "id": "guide-028-1",
+          "type": "guide",
+          "title": "전세사기 피해예방 종합안내서",
+          "location": "26쪽",
+          "distance": 0.4733
+        },
+        {
+          "rank": 10,
+          "id": "law-주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙-제3조-0",
+          "type": "law",
+          "title": "주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙",
+          "location": "제3조",
+          "distance": 0.5089
+        },
+        {
+          "rank": 11,
+          "id": "easylaw-주택임대차-012-1",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "12쪽",
+          "distance": 0.399
+        },
+        {
+          "rank": 12,
+          "id": "easylaw-주택임대차-013-1",
+          "type": "easylaw",
+          "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
+          "location": "13쪽",
+          "distance": 0.461
+        }
+      ]
+    }
+  ]
+}
