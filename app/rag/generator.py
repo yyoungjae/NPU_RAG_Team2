@@ -137,6 +137,8 @@ class Source:
     article: str | None
     page: int | None
     excerpt: str
+    # 근거를 넓혀 보여 줄 때 쓰는 인용한 청크의 본문. 응답에는 넣지 않는다.
+    chunk_text: str = field(default="", repr=False)
 
 
 def find_known_difference(chunk: RetrievedChunk) -> str:
@@ -251,6 +253,7 @@ def link_sources(answer: str, chunks: list[RetrievedChunk]) -> tuple[str, list[S
                 article=chunk.metadata.get("article"),
                 page=chunk.metadata.get("printed_page"),
                 excerpt=make_excerpt(chunk.text, linked),
+                chunk_text=chunk.text,
             )
         )
     return linked, sources

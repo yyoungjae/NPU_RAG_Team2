@@ -6,7 +6,7 @@
 import re
 from dataclasses import dataclass
 
-from app.rag.retriever import open_collection
+from app.rag.retriever import open_collection, tokenize
 
 # "제3조의2(보증금의 회수)". 괄호 안에 「민법」 같은 말과 괄호가 또 들어가기도 한다.
 HEADING = re.compile(r"제\d+조(?:의\d+)?\((?:[^()]|\([^()]*\))*\)")
@@ -14,6 +14,9 @@ HEADING = re.compile(r"제\d+조(?:의\d+)?\((?:[^()]|\([^()]*\))*\)")
 ITEM_START = re.compile(r"[①-⑳]|\d{1,2}(?:의\d+)?\.\s|\[")
 SUBITEM_START = re.compile(r"([가-하])\.\s")
 SUBITEMS = "가나다라마바사아자차카타파하"
+
+
+SCORE_LENGTH = 200
 
 
 class ArticleNotFoundError(Exception):
@@ -104,3 +107,31 @@ def get_article(title: str, article: str) -> Article:
     bodies = [text[HEADING.search(text).end() :].strip("\n") for _, text, _ in parts]
     body = join_lines(merge_parts(bodies), WordList(found["documents"]))
     return Article(title, article, parts[0][2], f"{heading[0]}\n{body}")
+
+
+def split_paragraphs(text: str) -> list[str]:
+    """조문을 항(①, ②)마다 나눈다. 항이 없으면 조문 전체가 하나다."""
+    body = text.removeprefix(HEADING.match(text)[0]).strip()
+    # 맨 끝의 "[전문개정 2008. 3. 21.]"은 근거가 아니므로 뺀다.
+    body = re.sub(r"(?:\n\[[^\n]*\])+$", "", body)
+    return [part.strip() for part in re.split(r"\n(?=[①-⑳])", body) if part.strip()]
+
+
+def find_paragraph(article: Article, chunk_text: str, answer: str) -> str | None:
+    """인용한 조각에 든 항 가운데 답변과 가장 관련 있는 항 전체. 못 찾으면 None."""
+    chunk = re.sub(r"\s", "", chunk_text)
+    words = set(tokenize(answer))
+    best, best_score = None, -1
+    for paragraph in split_paragraphs(article.text):
+        # 긴 항은 조각에 일부만 들어 있을 수 있다.
+        compact = re.sub(r"\s", "", paragraph)
+        size = 30
+        pieces = [compact[i : i + size] for i in range(0, max(1, len(compact) - size), size)]
+        included = [piece for piece in pieces if piece in chunk]
+        if not included:
+            continue
+        # 긴 항이 단어가 많다는 이유만으로 뽑히지 않게 앞부분만 비교한다.
+        score = len(words & set(tokenize(paragraph[:SCORE_LENGTH])))
+        if score > best_score:
+            best, best_score = paragraph, score
+    return best

@@ -76,3 +76,22 @@ def test_article_api_without_index(monkeypatch):
     monkeypatch.setattr(articles, "open_collection", fail)
     response = TestClient(app).get("/api/articles", params={"title": "법", "article": "제1조"})
     assert (response.status_code, response.json()["error"]["code"]) == (503, "INDEX_NOT_READY")
+
+
+LONG = "② 둘째 항은 확정일자를 갖춘 임차인이 " + "보증금을 우선하여 " * 40 + "받는다."
+ARTICLE = articles.Article(
+    config.LAW_TITLE, "제3조", "2026-01-02", f"{HEAD}\n① 첫째 항은 인도와 주민등록이다.\n{LONG}\n[전문개정 2008. 3. 21.]"
+)
+
+
+def test_paragraph_is_complete_even_when_chunk_is_cut():
+    chunk = f"{HEAD}\n① 첫째 항은 인도와 주민등록이다.\n{LONG[:150]}"
+    assert articles.find_paragraph(ARTICLE, chunk, "확정일자를 갖추면 보증금을 받습니다.") == LONG
+    first = articles.find_paragraph(ARTICLE, chunk, "인도와 주민등록을 마치면 됩니다.")
+    assert first == "① 첫째 항은 인도와 주민등록이다."
+
+
+def test_paragraph_must_be_in_cited_chunk():
+    chunk = f"{HEAD}\n① 첫째 항은 인도와 주민등록이다."
+    assert articles.find_paragraph(ARTICLE, chunk, "확정일자를 갖춘 보증금 항").startswith("①")
+    assert articles.find_paragraph(ARTICLE, "관계없는 본문", "확정일자") is None

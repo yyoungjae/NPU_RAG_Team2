@@ -1,7 +1,8 @@
 """질문 하나를 검색부터 답변까지 처리하고 시간을 기록한다."""
 
+import logging
 import time
-from dataclasses import asdict
+from dataclasses import asdict, fields
 from functools import lru_cache
 
 from langchain_core.embeddings import Embeddings
@@ -10,15 +11,18 @@ from langchain_core.language_models import BaseChatModel
 from app.config import load_settings
 from app.errors import describe_error
 from app.metrics import record_request
+from app.rag.articles import find_paragraph, get_article
 from app.rag.clients import (
     convert_npu_errors,
     create_llm,
     create_query_embeddings,
     create_steps_llm,
 )
-from app.rag.generator import answer_question
+from app.rag.generator import Source, answer_question
 from app.rag.retriever import search
 from app.schemas import AskResponse, Metrics, SourceItem, TermItem
+
+logger = logging.getLogger(__name__)
 
 
 @lru_cache(maxsize=1)
@@ -43,6 +47,21 @@ def clarify_question(question: str) -> str:
     if is_moving and not is_leaving:
         return f"{question} (새 전셋집에 입주하는 이사. 잔금 지급, 전입신고, 확정일자)"
     return question
+
+
+def make_source_item(source: Source, answer: str) -> SourceItem:
+    """화면에 보낼 출처. 법령은 200자에서 자르지 않고 근거가 된 항 전체를 보여 준다."""
+    values = {f.name: getattr(source, f.name) for f in fields(source) if f.name != "chunk_text"}
+    if source.type == "law" and source.article:
+        try:
+            article = get_article(source.title, source.article)
+            values["excerpt"] = (
+                find_paragraph(article, source.chunk_text, answer) or source.excerpt
+            )
+        except Exception as error:
+            # 조문을 못 읽어도 짧은 근거와 답변은 보여 준다.
+            logger.warning("조문을 읽지 못했습니다: %s", type(error).__name__)
+    return SourceItem(**values)
 
 
 def elapsed_ms(started: float) -> int:
@@ -91,7 +110,7 @@ def ask(question: str, question_id: str | None = None) -> AskResponse:
         generation_ms=generation_ms,
         total_ms=elapsed_ms(started),
     )
-    sources = [SourceItem(**asdict(source)) for source in answer.sources]
+    sources = [make_source_item(source, answer.text) for source in answer.sources]
     record_request(
         question_id=question_id,
         **metrics.model_dump(),

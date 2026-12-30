@@ -153,6 +153,10 @@
 .source-card-title { display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
 .source-card-title .material-symbols-outlined { margin-top: 2px; color: var(--blue); }
 .source-card-quote {
+  /* 법령은 항 전체를 보여 주므로 아주 길면 카드 안에서 스크롤한다. */
+  max-height: 320px;
+  overflow-y: auto;
+  white-space: pre-line;
   padding: 8px;
   border-radius: var(--radius-md);
   background: var(--surface-low);
