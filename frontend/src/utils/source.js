@@ -19,6 +19,33 @@ export function getPublisher(source) {
   return source.publisher ?? TYPE_LABELS[source.type]
 }
 
+// 조문 전체를 볼 수 있는 근거인지. Stitch 예시 데이터는 fullText를 그대로 보여 준다.
+export function hasFullArticle(source) {
+  return source.type === 'law' && Boolean(source.article) && !source.fullText
+}
+
+// 조문에서 근거로 쓴 부분의 [시작, 끝]. 띄어쓰기가 달라도 찾고, 없으면 null.
+export function findExcerpt(text, source) {
+  const positions = []
+  let compact = ''
+  for (let i = 0; i < text.length; i += 1) {
+    if (/\s/.test(text[i])) continue
+    compact += text[i]
+    positions.push(i)
+  }
+  const normalize = (value) => value.replace(/\s/g, '')
+  let quote = normalize(source.excerpt).replace(/^…|…$/g, '')
+  // 주택임대차보호법이 아닌 법령의 근거에는 조문 앞에 법령명이 붙어 있다.
+  const title = normalize(source.title)
+  if (quote.startsWith(`${title}제`)) quote = quote.slice(title.length)
+  // 조문 중간을 인용해도 근거 앞에 "제3조(대항력 등)" 같은 제목이 붙어 있다.
+  const heading = normalize(text.split('\n')[0])
+  if (quote.startsWith(heading)) quote = quote.slice(heading.length)
+  const start = quote === '' ? -1 : compact.indexOf(quote)
+  if (start === -1) return null
+  return [positions[start], positions[start + quote.length - 1] + 1]
+}
+
 export function getFullText(source) {
   return source.fullText ?? source.excerpt
 }

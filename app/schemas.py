@@ -45,6 +45,13 @@ class AskResponse(BaseModel):
     metrics: Metrics
 
 
+class ArticleResponse(BaseModel):
+    title: str
+    article: str
+    effective_date: str
+    text: str
+
+
 class ErrorDetail(BaseModel):
     code: str
     message: str

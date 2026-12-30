@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.config import ConfigError
+from app.rag.articles import ArticleNotFoundError
 from app.rag.clients import NpuError, NpuTimeoutError
 from app.rag.retriever import IndexNotReadyError
 
@@ -35,6 +36,10 @@ API_ERRORS = (
             "INDEX_NOT_READY",
             "문서 색인이 없습니다. 색인 스크립트를 먼저 실행해 주세요.",
         ),
+    ),
+    (
+        ArticleNotFoundError,
+        ApiError(404, "ARTICLE_NOT_FOUND", "요청한 법령 조문을 찾지 못했습니다."),
     ),
     (
         NpuTimeoutError,

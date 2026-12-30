@@ -174,7 +174,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  /* 위에 고정된 법률 자문 아님 문구가 창을 가리지 않게 한다. */
+  padding: 48px 24px 24px;
   background: rgb(27 27 31 / 0.4);
 }
 .modal {
@@ -182,7 +183,8 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
-  max-width: 576px;
+  max-width: 720px;
+  max-height: 100%;
   padding: 32px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -211,7 +213,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface-low);
+  min-height: 0;
+  overflow-y: auto;
 }
+.article-text { white-space: pre-line; }
+.article-text mark { background: var(--warning-container); color: inherit; }
+.article-note { margin-top: 16px; }
 .modal-footer { display: flex; justify-content: flex-end; }
 .modal-close {
   padding: 8px 24px;

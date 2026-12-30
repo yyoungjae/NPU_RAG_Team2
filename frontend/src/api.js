@@ -22,14 +22,23 @@ export async function askQuestion(question) {
 }
 
 // 실제 통신: POST /api/ask
-async function requestAnswer(question) {
+function requestAnswer(question) {
+  return requestJson('/api/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+  })
+}
+
+// 법령 조문 전체 { title, article, effective_date, text }를 가져온다.
+export function fetchArticle(title, article) {
+  return requestJson(`/api/articles?${new URLSearchParams({ title, article })}`)
+}
+
+async function requestJson(url, options) {
   let response
   try {
-    response = await fetch('/api/ask', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question }),
-    })
+    response = await fetch(url, options)
   } catch {
     throw new ApiError('SERVER_DOWN')
   }
