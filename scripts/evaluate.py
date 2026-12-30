@@ -43,7 +43,8 @@ def search_again(question: str) -> list[RetrievedChunk] | None:
     embeddings = pipeline.get_clients()[1]
     try:
         with convert_npu_errors():
-            return pipeline.search(pipeline.clarify_question(question), embeddings)
+            query = pipeline.search_text(pipeline.clarify_question(question))
+            return pipeline.search(query, embeddings)
     except (NpuError, NpuTimeoutError):
         return None
 

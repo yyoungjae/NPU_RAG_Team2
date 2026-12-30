@@ -1,4 +1,6 @@
-from app.rag.conversation import search_text, small_talk_reply
+import pytest
+
+from app.rag.conversation import fixed_reply, is_chat, search_text, small_talk_reply
 from app.rag.pipeline import ask
 
 
@@ -40,3 +42,44 @@ def test_search_text_adds_everyday_terms():
     text = search_text("집주인이 보증금을 안 돌려주면 어떻게 하나요?")
     assert "임차권등기명령" in text
     assert search_text("대항력은 언제 생기나요?") == "대항력은 언제 생기나요?"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "우선변제권이 뭐예요?", "묵시적 갱신이 뭐예요?", "특약에 뭘 넣어야 해요?", "특약에 뭐가 들어가면 되나요?",
+        "대리인이 나오면 뭐해야 해요?", "깡통주택이 뭐예요?", "압류가 있으면 위험한가요?", "강아지 키워도 되나요?",
+        "하이마트 옆 빌라 괜찮아요?", "하이마트 근처는 괜찮아요?", "안녕하세요 우선변제권이 뭐예요?",
+        "안녕하세요, 갑구가 뭐예요?", "감사합니다. 그럼 을구는 뭐예요?", "명의자 이름이 다르면 어떻게 해요?",
+        "보일러가 고장 났어요", "내용증명 어떻게 써요?", "수선 의무는 누구에게 있나요?", "수탁자가 누구예요?",
+        "최우선변제금은 얼마예요?", "갑자기 나가라고 해요", "돈을 못 받아서 힘들어요",
+    ],
+)
+def test_possible_lease_question_is_always_searched(question):
+    assert fixed_reply(question) is None
+    assert is_chat(question) is False
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "안녕하세요", "안녕하세요?", "안녕하십니까", "ㅎㅇ요", "하이", "hi", "방가방가", "안녕 반가워요", "감사합니다",
+        "정말 고마워요!", "감사합니다 이해했어요", "ㄱㅅ", "잘가요", "ㅋㅋㅋㅋㅋ", "심심해", "뭐해?", "너 뭐 할 수 있어?",
+        "사용법 알려줘", "여기서 뭘 물어볼 수 있어?",
+    ],
+)
+def test_clear_greetings_get_fixed_reply(question):
+    assert fixed_reply(question) is not None
+
+
+@pytest.mark.parametrize(
+    "question", ["오늘 뭐 먹지", "오늘 날씨 어때?", "너 이름이 뭐야?", "ㅇㅇ", "네", "알겠습니다", "농담 해줘"]
+)
+def test_clear_chat_is_not_searched(question):
+    assert is_chat(question) is True
+
+
+def test_search_text_keeps_question_about_articles():
+    question = "확정일자를 받으면 어떤 권리가 생기고, 근거 조문은 무엇인가요?"
+    assert search_text(question) == question
+    assert "우선변제권" in search_text("확정일자는 꼭 받아야 하나요?")
