@@ -1,0 +1,150 @@
+/* 화면 5: 매물 비교 */
+.compare {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+}
+.compare-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+.compare-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.compare-heading { display: flex; flex-direction: column; gap: 4px; }
+.compare-heading p { text-wrap: wrap; }
+.compare-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  color: var(--text-muted);
+}
+.compare-back:hover { color: var(--primary); }
+.compare-actions { display: flex; align-items: center; gap: 8px; }
+.compare-share,
+.compare-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+}
+.compare-share { border: 1px solid var(--border); background: var(--white); }
+.compare-share:hover { background: var(--surface-low); }
+.compare-save { background: var(--primary); color: var(--white); transition: background-color 120ms ease-out; }
+.compare-save:hover { background: var(--blue); }
+
+/* 보기 도구 */
+.compare-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.compare-tools-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+button.tool-chip:not(.is-link) { gap: 8px; }
+.tool-chip.is-link:hover { background: var(--blue-tint); }
+.diff-pill {
+  padding: 2px 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container);
+  color: var(--text-muted);
+}
+.diff-pill.is-on { background: var(--accent); color: var(--white); }
+.new-tag { padding: 2px 4px; border-radius: var(--radius-sm); background: var(--accent); color: var(--white); }
+
+/* 매물 카드 */
+.compare-cards { display: grid; gap: 24px; }
+@media (min-width: 768px) {
+  .compare-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.compare-card-photo { position: relative; height: 176px; background: var(--surface-container); }
+.compare-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.compare-card-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  color: var(--white);
+}
+.tag-blue { background: var(--blue); }
+.tag-green { background: var(--success); }
+.tag-purple { background: var(--accent); }
+.compare-card-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--white);
+}
+.compare-card-remove:hover { background: var(--error); }
+.compare-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+}
+.compare-card-info { display: flex; flex-direction: column; gap: 4px; }
+.compare-card-info p { text-wrap: wrap; }
+.compare-card-price { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.compare-card-price > span { font-variant-numeric: tabular-nums; }
+.favorite-button {
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+.favorite-button.is-on { color: var(--error); }
+.compare-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.compare-card-score { color: var(--primary); font-weight: 700; }
+.compare-card-score.score-warning { color: var(--on-warning-container); }
+
+/* 비교표 */
+.compare-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.compare-table th { width: 25%; padding: 8px 24px; }
+.compare-table th:first-child { color: var(--text-muted); }
+.compare-table td { padding: 16px 24px; }
+.cell-success { color: var(--on-success-container); }
+.cell-warning { color: var(--on-warning-container); }
+.cell-accent { color: var(--accent); }

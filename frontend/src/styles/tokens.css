@@ -1,0 +1,41 @@
+/* Stitch 디자인의 색상과 모서리 값. 색을 바꾸려면 이 파일만 고친다. */
+:root {
+  --accent: #5a00c6;
+  --accent-tint: #f7edff;
+  --accent-dark: #410092;
+  --accent-soft: #eaddff;
+
+  --primary: #001752;
+  --primary-container: #1b2e68;
+  --on-primary-container: #dce1ff;
+  --blue: #0051d5;
+  --blue-tint: #eef0ff;
+  --on-blue-tint: #003ea8;
+
+  --success: #0f766e;
+  --success-container: #ccfbf1;
+  --on-success-container: #115e59;
+  --warning: #b45309;
+  --warning-container: #fef3c7;
+  --on-warning-container: #92400e;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  --white: #ffffff;
+  --surface: #f5f7fb;
+  --surface-low: #f0f3f9;
+  --surface-container: #e8ecf5;
+  --text: #1b1b1f;
+  --text-muted: #454650;
+  --border: #c5c5d1;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}

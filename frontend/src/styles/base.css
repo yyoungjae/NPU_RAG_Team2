@@ -1,0 +1,165 @@
+/* 1. 브라우저 기본 모양 초기화 */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--border);
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+button,
+input,
+select {
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+strong {
+  font-weight: 700;
+}
+
+p,
+blockquote,
+.source-card h3 {
+  text-wrap: pretty;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  direction: ltr;
+  line-height: 1 !important;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* 2. 글자 모양. 이름은 Stitch 디자인의 글자 단계와 같다. */
+.type-display-md { font-size: 28px; line-height: 36px; letter-spacing: -0.5px; font-weight: 700; }
+.type-headline-lg { font-size: 22px; line-height: 30px; letter-spacing: -0.3px; font-weight: 700; }
+.type-headline-md { font-size: 18px; line-height: 26px; letter-spacing: -0.2px; font-weight: 700; }
+.type-title-lg { font-size: 16px; line-height: 24px; letter-spacing: -0.1px; font-weight: 600; }
+.type-title-md { font-size: 15px; line-height: 22px; letter-spacing: 0; font-weight: 600; }
+.type-body-md { font-size: 14px; line-height: 22px; letter-spacing: 0; font-weight: 400; }
+.type-body-sm { font-size: 13px; line-height: 20px; letter-spacing: 0; font-weight: 400; }
+.type-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0; font-weight: 600; }
+.type-label-md { font-size: 12px; line-height: 16px; letter-spacing: 0.1px; font-weight: 600; }
+.type-label-sm { font-size: 12px; line-height: 14px; letter-spacing: 0.2px; font-weight: 500; }
+.type-mono-md,
+.type-mono-sm {
+  font-family: 'Red Hat Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.type-mono-md { font-size: 13px; line-height: 18px; }
+.type-mono-sm { font-size: 12px; line-height: 16px; }
+
+/* 3. 글자 색 */
+.muted { color: var(--text-muted); }
+.primary { color: var(--primary); }
+.accent { color: var(--accent); }
+.icon-success { color: var(--success); }
+.icon-warning { color: var(--warning); }
+.icon-error { color: var(--error); }
+
+/* 4. 여러 화면이 함께 쓰는 작은 요소 */
+.tone-success { background: var(--success-container); color: var(--on-success-container); }
+.tone-warning { background: var(--warning-container); color: var(--on-warning-container); }
+.tone-error { background: var(--error-container); color: var(--on-error-container); }
+.tone-info { background: var(--blue-tint); color: var(--on-blue-tint); }
+.tone-purple { background: var(--accent-tint); color: var(--accent); }
+.tone-primary { background: var(--primary); color: var(--white); }
+
+.badge {
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.badge-sm { padding: 2px 8px; }
+.badge-md { padding: 4px 8px; }
+
+.page-tag {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.page-tag-compact { padding: 2px 4px; }
+
+.ghost-button {
+  padding: 4px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+.ghost-button:hover { background: var(--surface-low); }
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  transition: background-color 120ms ease-out;
+}
+.outline-button:hover { background: var(--accent-tint); }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.table thead tr {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-low);
+}
+.table th { font-weight: inherit; }
+.table tbody tr + tr { border-top: 1px solid var(--border); }

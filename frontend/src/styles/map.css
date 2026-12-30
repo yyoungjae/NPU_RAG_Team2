@@ -1,0 +1,303 @@
+/* 화면 3: 부동산 지도 */
+.map-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+}
+
+/* 검색과 필터 */
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.map-search { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 280px; max-width: 448px; }
+.map-search-field { position: relative; display: flex; flex: 1; align-items: center; }
+.map-search-icon { position: absolute; left: 16px; color: var(--text-muted); }
+.map-search-field input {
+  width: 100%;
+  padding: 8px 16px 8px 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
+}
+.map-search-field input::placeholder { color: var(--text-muted); }
+.map-search-field input:focus {
+  border-color: var(--blue);
+  outline: none;
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--blue-tint);
+}
+.map-search-button {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  background: var(--blue);
+  color: var(--white);
+  line-height: 24px;
+  transition: background-color 120ms ease-out;
+}
+.map-search-button:hover { background: var(--primary); }
+.map-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.map-filter { display: flex; align-items: center; gap: 4px; }
+.map-filter-label { margin-right: 4px; color: var(--text-muted); }
+.map-filter-divider { width: 1px; height: 20px; background: var(--border); }
+.type-filter {
+  padding: 4px 16px;
+  border-radius: var(--radius-full);
+  background: var(--surface-low);
+  color: var(--text-muted);
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.type-filter:hover { background: var(--blue-tint); color: var(--on-blue-tint); }
+.type-filter.is-active { background: var(--primary); color: var(--white); }
+.price-filter {
+  appearance: none;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") right 8px center / 1.5em 1.5em no-repeat;
+}
+.price-filter:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 2px var(--blue); }
+
+/* 지도와 목록 */
+.map-layout { display: grid; flex: 1; min-height: 680px; }
+@media (min-width: 1024px) {
+  .map-layout { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .map-canvas { grid-column: span 8; }
+  .property-panel { grid-column: span 4; }
+}
+.map-canvas {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--surface-low);
+}
+
+/* 지도 그림 */
+.map-drawing { position: absolute; inset: 0; pointer-events: none; }
+.map-block {
+  position: absolute;
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+  opacity: 0.7;
+}
+.map-block-1 { top: 48px; left: 40px; width: 176px; height: 128px; }
+.map-block-2 { top: 64px; left: 256px; width: 224px; height: 144px; }
+.map-block-3 { top: 240px; left: 64px; width: 208px; height: 160px; }
+.map-block-4 { top: 256px; left: 320px; width: 256px; height: 176px; }
+.map-park {
+  position: absolute;
+  right: 80px;
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 208px;
+  height: 144px;
+  border-radius: 20px;
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+.map-road { position: absolute; border: 0 solid var(--border); background: var(--white); }
+.map-road-1 { top: 208px; right: 0; left: 0; height: 12px; border-width: 1px 0; }
+.map-road-2 { top: 0; bottom: 0; left: 240px; width: 12px; border-width: 0 1px; }
+.map-road-3 { top: 0; right: 288px; bottom: 0; width: 10px; border-width: 0 1px; }
+.map-district {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-muted);
+  line-height: 24px;
+}
+.map-station {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.map-station-1 { top: 200px; left: 220px; }
+.map-station-2 { top: 200px; right: 260px; border-color: var(--accent); }
+.map-station-3 { bottom: 112px; left: 216px; }
+.map-station-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--blue);
+  color: var(--white);
+}
+.map-station-2 .map-station-line { background: var(--accent); }
+
+.map-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.map-kind,
+.map-zoom {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.map-kind button { padding: 4px 16px; color: var(--text-muted); }
+.map-kind button.is-active { background: var(--primary); color: var(--white); }
+.map-zoom { flex-direction: column; }
+.map-zoom button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+.map-zoom button:first-child { border-bottom: 1px solid var(--border); }
+.map-kind button:not(.is-active):hover,
+.map-zoom button:hover { background: var(--surface-low); }
+
+/* 마커 */
+.map-marker {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 16px;
+  border: 2px solid;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+  transform: translate(-50%, -50%);
+  transition: transform 120ms ease-out;
+}
+.map-marker:hover { transform: translate(-50%, -50%) scale(1.05); }
+.map-marker-price { font-weight: 700; }
+.marker-success { border-color: var(--blue); color: var(--primary); }
+.marker-success:hover { background: var(--blue-tint); }
+.marker-warning { border-color: var(--warning); color: var(--on-warning-container); }
+.marker-warning:hover { background: var(--warning-container); }
+.marker-error { border-color: var(--error); color: var(--on-error-container); }
+.marker-error:hover { background: var(--error-container); }
+.map-marker.is-selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--blue-tint), var(--shadow-md);
+  color: var(--white);
+}
+
+/* 선택한 매물 카드 */
+.property-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 384px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+.property-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.property-card-heading { display: flex; flex-direction: column; gap: 4px; }
+.property-card-heading p { text-wrap: wrap; }
+.property-card-status { display: flex; align-items: center; gap: 8px; }
+.property-card-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
+}
+.property-card-prices div { display: flex; flex-direction: column; }
+.property-card-checks { display: flex; flex-direction: column; gap: 4px; }
+.property-card-checks div { display: flex; align-items: center; gap: 4px; }
+.property-card-checks .material-symbols-outlined { color: var(--blue); }
+.property-card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  background: var(--blue);
+  color: var(--white);
+  transition: background-color 120ms ease-out;
+}
+.property-card-button:hover { background: var(--primary); }
+
+/* 오른쪽 매물 목록 */
+.property-panel {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--white);
+}
+.property-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.property-panel-title { display: flex; align-items: center; gap: 8px; }
+.property-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-full);
+  background: var(--blue-tint);
+  color: var(--on-blue-tint);
+}
+.property-list { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 16px; overflow-y: auto; }
+.property-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  text-align: left;
+  transition: background-color 120ms ease-out;
+}
+.property-item:hover { background: var(--surface-low); }
+.property-item.is-selected { border-color: var(--blue); background: var(--blue-tint); }
+.property-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.property-item-row.is-top { align-items: flex-start; }
+.property-item-price { color: var(--primary); font-weight: 700; }

@@ -1,0 +1,214 @@
+/* 화면 2: AI 챗봇 */
+.chatbot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+}
+.chatbot-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 32px;
+}
+.chat-thread { display: flex; flex-direction: column; gap: 32px; }
+
+/* 내 질문 */
+.user-message { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.user-message-meta { display: flex; align-items: center; gap: 4px; padding: 0 4px; }
+.user-message-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--white);
+}
+.user-message-bubble {
+  max-width: 672px;
+  padding: 16px 24px;
+  border-radius: var(--radius-lg) var(--radius-sm) var(--radius-lg) var(--radius-lg);
+  background: var(--primary);
+  box-shadow: var(--shadow-sm);
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+/* AI 답변 */
+.ai-message { display: flex; align-items: flex-start; gap: 16px; }
+.ai-message-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.ai-message-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 768px;
+  overflow-wrap: anywhere;
+}
+.ai-message-meta { display: flex; align-items: center; gap: 8px; }
+
+/* 로딩과 오류. 디자인에 없는 상태라 답변 카드와 같은 모양을 쓴다. */
+.ai-message-status {
+  padding: 16px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.answer-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.answer-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-low);
+}
+.answer-card-body { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+.answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 16px;
+  list-style: disc;
+  text-wrap: pretty;
+}
+
+.ungrounded {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-lg);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.ungrounded-icon { margin-top: 2px; }
+.ungrounded-text { display: flex; flex-direction: column; gap: 4px; }
+
+/* 근거 문서 카드 */
+.answer-sources { display: flex; flex-direction: column; gap: 8px; }
+.answer-sources-grid { display: grid; gap: 16px; }
+@media (min-width: 768px) {
+  .answer-sources-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.source-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.source-card-main { display: flex; flex-direction: column; gap: 8px; }
+.source-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.source-card-title { display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
+.source-card-title .material-symbols-outlined { margin-top: 2px; color: var(--blue); }
+.source-card-quote {
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
+  color: var(--text-muted);
+}
+.source-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.source-card-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  background: var(--blue-tint);
+  color: var(--on-blue-tint);
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.source-card-button:hover { background: var(--blue); color: var(--white); }
+
+/* 추천 질문 */
+.suggestions { display: flex; flex-direction: column; gap: 4px; }
+.suggestions-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggestion {
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--primary);
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.suggestion:hover:enabled { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); }
+
+/* 질문 입력 */
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.chat-form-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
+}
+.chat-form-input::placeholder { color: var(--text-muted); }
+.chat-form-input:focus {
+  border-color: var(--blue);
+  outline: none;
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--blue-tint);
+}
+.chat-form-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 24px;
+  border-radius: var(--radius-md);
+  background: var(--blue);
+  color: var(--white);
+  transition: background-color 120ms ease-out;
+}
+.chat-form-button:hover:enabled { background: var(--primary); }
