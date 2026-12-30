@@ -165,3 +165,12 @@ def test_truncated_answer_is_error():
     message = AIMessage("중간에 잘린 [1]", response_metadata={"finish_reason": "length"})
     with pytest.raises(NpuError):
         answer_question("질문", CHUNKS, GenericFakeChatModel(messages=iter([message])))
+
+
+def test_source_list_written_by_model_is_removed():
+    answer, sources = link_sources(
+        "다음 날부터 생깁니다 [2].\n\n[1] (법령) 주택임대차보호법 제3조  \n- [2] (안내서) 안내서 22쪽",
+        CHUNKS,
+    )
+    assert answer == "다음 날부터 생깁니다 [1]."
+    assert [source.page for source in sources] == [22]

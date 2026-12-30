@@ -16,6 +16,9 @@ DISTANCE_METRIC = "cosine"
 # 답변의 기준이 되는 법령. 색인할 때 붙인 이름으로 검색에서 따로 고른다.
 LAW_TITLE = "주택임대차보호법"
 
+# 요청별 측정 기록. Git에 올리지 않는다.
+REQUEST_LOG = PROJECT_ROOT / "results" / "requests.jsonl"
+
 REQUIRED_VARIABLES = ("RNGD_BASE_URL", "RNGD_API_KEY", "RNGD_MODEL")
 
 

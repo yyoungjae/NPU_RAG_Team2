@@ -9,6 +9,8 @@ from openai import APIStatusError, APITimeoutError, OpenAIError
 from app.config import EMBEDDING_MODEL, Settings
 
 EMBEDDING_TIMEOUT_SECONDS = 60
+# 질문 하나의 임베딩은 보통 0.1초 안에 끝난다.
+QUERY_EMBEDDING_TIMEOUT_SECONDS = 10
 # 생성은 보통 5초 안팎이지만 동시에 6개를 보내면 24초까지 걸렸다(2026-12-30 실측).
 GENERATION_TIMEOUT_SECONDS = 60
 # 사고 과정에 쓰는 토큰도 포함한다.
@@ -40,17 +42,25 @@ def convert_npu_errors() -> Iterator[None]:
         raise NpuError(f"NPU API 오류: {type(error).__name__}") from None
 
 
-def create_embeddings(settings: Settings) -> OpenAIEmbeddings:
+def create_embeddings(
+    settings: Settings, timeout: float = EMBEDDING_TIMEOUT_SECONDS, max_retries: int = 2
+) -> OpenAIEmbeddings:
     """색인과 검색이 함께 쓰는 임베딩 클라이언트."""
     return OpenAIEmbeddings(
         model=EMBEDDING_MODEL,
         base_url=settings.base_url,
         api_key=settings.api_key,
-        timeout=EMBEDDING_TIMEOUT_SECONDS,
+        timeout=timeout,
+        max_retries=max_retries,
         # 기본값(True)은 문장을 OpenAI 토큰 번호로 바꿔 보낸다. 이 모델은 토큰 체계가
         # 달라 오류 없이 틀린 벡터가 나오므로 원문 그대로 보낸다.
         check_embedding_ctx_length=False,
     )
+
+
+def create_query_embeddings(settings: Settings) -> OpenAIEmbeddings:
+    """질문용 임베딩 클라이언트. 사용자가 기다리므로 짧게 기다리고 다시 시도하지 않는다."""
+    return create_embeddings(settings, QUERY_EMBEDDING_TIMEOUT_SECONDS, max_retries=0)
 
 
 def create_llm(settings: Settings) -> ChatOpenAI:

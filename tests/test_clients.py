@@ -9,12 +9,14 @@ from app.config import EMBEDDING_MODEL, Settings
 from app.rag import clients
 from app.rag.clients import (
     EMBEDDING_TIMEOUT_SECONDS,
+    QUERY_EMBEDDING_TIMEOUT_SECONDS,
     GENERATION_TIMEOUT_SECONDS,
     NpuError,
     NpuTimeoutError,
     convert_npu_errors,
     create_embeddings,
     create_llm,
+    create_query_embeddings,
 )
 
 SETTINGS = Settings("https://example.test/v1", "secret-test-key", "test-model")
@@ -27,6 +29,14 @@ def test_embedding_settings():
     assert embeddings.openai_api_base == SETTINGS.base_url
     assert embeddings.request_timeout == EMBEDDING_TIMEOUT_SECONDS
     assert SETTINGS.api_key not in repr(embeddings)
+
+
+def test_query_embeddings_fail_fast():
+    embeddings = create_query_embeddings(SETTINGS)
+    assert embeddings.model == EMBEDDING_MODEL
+    assert embeddings.check_embedding_ctx_length is False
+    assert embeddings.request_timeout == QUERY_EMBEDDING_TIMEOUT_SECONDS
+    assert embeddings.max_retries == 0
 
 
 def test_llm_settings():

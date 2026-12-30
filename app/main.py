@@ -1,16 +1,15 @@
 """FastAPI 앱."""
 
 from fastapi import FastAPI
-from pydantic import BaseModel
 
+from app.errors import register_error_handlers
 from app.rag.retriever import is_index_ready
+from app.routers import ask
+from app.schemas import HealthResponse
 
 app = FastAPI(title="전세 계약 전 확인 AI 도우미")
-
-
-class HealthResponse(BaseModel):
-    status: str
-    index_ready: bool
+app.include_router(ask.router)
+register_error_handlers(app)
 
 
 @app.get("/health")

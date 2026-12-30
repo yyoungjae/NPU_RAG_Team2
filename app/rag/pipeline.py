@@ -1,0 +1,81 @@
+"""질문 하나를 검색부터 답변까지 처리하고 시간을 기록한다."""
+
+import time
+from dataclasses import asdict
+from functools import lru_cache
+
+from langchain_core.embeddings import Embeddings
+from langchain_core.language_models import BaseChatModel
+
+from app.config import load_settings
+from app.errors import describe_error
+from app.metrics import record_request
+from app.rag.clients import convert_npu_errors, create_llm, create_query_embeddings
+from app.rag.generator import answer_question
+from app.rag.retriever import search
+from app.schemas import AskResponse, Metrics, SourceItem
+
+
+@lru_cache(maxsize=1)
+def get_clients() -> tuple[str, Embeddings, BaseChatModel]:
+    """(모델 ID, 임베딩, LLM). 요청마다 새로 연결하지 않도록 한 번만 만든다."""
+    settings = load_settings()
+    return settings.model, create_query_embeddings(settings), create_llm(settings)
+
+
+def elapsed_ms(started: float) -> int:
+    return round((time.perf_counter() - started) * 1000)
+
+
+def ask(question: str, question_id: str | None = None) -> AskResponse:
+    """답변을 반환한다. 성공과 실패를 모두 기록하고, 오류는 그대로 다시 낸다.
+
+    question_id는 테스트 질문의 번호(Q1~Q5)이다. 일반 질문은 비워 둔다.
+    """
+    model = retrieval_ms = generation_ms = None
+    started = time.perf_counter()
+    try:
+        model, embeddings, llm = get_clients()
+
+        retrieval_started = time.perf_counter()
+        try:
+            with convert_npu_errors():
+                chunks = search(question, embeddings)
+        finally:
+            retrieval_ms = elapsed_ms(retrieval_started)
+
+        generation_started = time.perf_counter()
+        try:
+            answer = answer_question(question, chunks, llm)
+        finally:
+            # 검색 결과가 없으면 생성 모델을 호출하지 않는다.
+            generation_ms = elapsed_ms(generation_started) if chunks else None
+    except Exception as error:
+        record_request(
+            question_id=question_id,
+            model=model,
+            retrieval_ms=retrieval_ms,
+            generation_ms=generation_ms,
+            total_ms=elapsed_ms(started),
+            success=False,
+            error_code=describe_error(error).code,
+        )
+        raise
+
+    metrics = Metrics(
+        model=model,
+        retrieval_ms=retrieval_ms,
+        generation_ms=generation_ms,
+        total_ms=elapsed_ms(started),
+    )
+    sources = [SourceItem(**asdict(source)) for source in answer.sources]
+    record_request(
+        question_id=question_id,
+        **metrics.model_dump(),
+        success=True,
+        grounded=answer.grounded,
+        sources=[source.model_dump(exclude={"excerpt"}) for source in sources],
+    )
+    return AskResponse(
+        answer=answer.text, grounded=answer.grounded, sources=sources, metrics=metrics
+    )

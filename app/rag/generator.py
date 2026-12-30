@@ -11,6 +11,8 @@ from app.rag.retriever import RetrievedChunk, format_location, tokenize
 
 # "[1]"과 "[1, 2]"를 모두 읽는다.
 CITATION = re.compile(r"([ \t]*)\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]")
+# 모델이 답변 끝에 직접 적은 "[1] (법령) 주택임대차보호법 제3조" 같은 줄
+SOURCE_LINE = re.compile(r"(?m)^[ \t]*[-*]?[ \t]*\[\d+\][ \t]*\((?:법령|안내서|판례|해설)\).*$")
 # 원문을 재배포하지 않도록 근거 확인에 필요한 만큼만 보여 준다.
 EXCERPT_LENGTH = 200
 
@@ -142,6 +144,8 @@ def link_sources(answer: str, chunks: list[RetrievedChunk]) -> tuple[str, list[S
 
     검색 결과에 없는 번호는 답변에서도 지운다.
     """
+    # 출처는 청크의 메타데이터로 따로 보여 주므로 모델이 적은 목록은 지운다.
+    answer = SOURCE_LINE.sub("", answer)
     new_ids: dict[int, int] = {}
 
     def renumber(match: re.Match) -> str:
