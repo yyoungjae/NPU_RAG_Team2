@@ -11,7 +11,8 @@ from app.config import load_settings
 from app.errors import describe_error
 from app.metrics import record_request
 from app.rag.clients import convert_npu_errors, create_llm, create_query_embeddings
-from app.rag.generator import answer_question
+from app.rag.conversation import CHAT_PROMPT, fixed_reply, is_chat, search_text
+from app.rag.generator import Answer, answer_question
 from app.rag.retriever import search
 from app.schemas import AskResponse, Metrics, SourceItem
 
@@ -36,20 +37,37 @@ def ask(question: str, question_id: str | None = None) -> AskResponse:
     started = time.perf_counter()
     try:
         model, embeddings, llm = get_clients()
+        reply = fixed_reply(question)
+        if is_chat(question):
+            retrieval_ms = 0
+            generation_started = time.perf_counter()
+            try:
+                with convert_npu_errors():
+                    response = llm.invoke([("system", CHAT_PROMPT), ("human", question)])
+                reply = response.text.strip() or (
+                    "편하게 말씀해 주세요. 전세 계약에서 궁금한 점이 있으면 그걸 물어보셔도 됩니다."
+                )
+            finally:
+                generation_ms = elapsed_ms(generation_started)
+            answer = Answer(reply, grounded=True, sources=[])
+        elif reply is None:
+            retrieval_started = time.perf_counter()
+            try:
+                with convert_npu_errors():
+                    chunks = search(search_text(question), embeddings)
+            finally:
+                retrieval_ms = elapsed_ms(retrieval_started)
 
-        retrieval_started = time.perf_counter()
-        try:
-            with convert_npu_errors():
-                chunks = search(question, embeddings)
-        finally:
-            retrieval_ms = elapsed_ms(retrieval_started)
-
-        generation_started = time.perf_counter()
-        try:
-            answer = answer_question(question, chunks, llm)
-        finally:
-            # 검색 결과가 없으면 생성 모델을 호출하지 않는다.
-            generation_ms = elapsed_ms(generation_started) if chunks else None
+            generation_started = time.perf_counter()
+            try:
+                answer = answer_question(question, chunks, llm)
+            finally:
+                # 검색 결과가 없으면 생성 모델을 호출하지 않는다.
+                generation_ms = elapsed_ms(generation_started) if chunks else None
+        else:
+            # 인사와 잡담은 자료를 찾지 않고 정해 둔 말로 답한다.
+            retrieval_ms = 0
+            answer = Answer(reply, grounded=True, sources=[])
     except Exception as error:
         record_request(
             question_id=question_id,
