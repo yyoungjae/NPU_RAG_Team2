@@ -1,4 +1,5 @@
 import { USE_MOCK } from '../api.js'
+import { isEnabled } from '../features.js'
 
 const NOTICES = {
   workspace: '이 화면의 대화, 문서, 매물 정보는 예시이며 실제 분석 결과가 아닙니다.',
@@ -8,11 +9,20 @@ const NOTICES = {
   compare: '매물 정보와 안전점수는 예시이며 실제 분석 결과가 아닙니다.',
 }
 
+// 워크스페이스에는 다른 기능의 예시 카드와 문서가 함께 나온다.
+const HAS_EXAMPLES = {
+  workspace: ['documentUpload', 'map', 'risk', 'compare'].some(isEnabled),
+  chatbot: isEnabled('sampleConversation'),
+}
+
 // 실제 데이터가 아닌 내용을 알리는 줄. 화면이 실제 API와 연결되면 해당 문구를 지운다.
 export default function DemoNotice({ currentView }) {
+  const hasExamples = HAS_EXAMPLES[currentView] ?? true
+  if (!hasExamples && !USE_MOCK) return null
+
   return (
     <p className="demo-notice type-label-sm">
-      <strong>개발 중:</strong> {NOTICES[currentView]}
+      <strong>개발 중:</strong> {hasExamples && NOTICES[currentView]}
       {USE_MOCK && ' Mock 모드이므로 새 질문에도 고정된 예시 응답이 나옵니다.'}
     </p>
   )

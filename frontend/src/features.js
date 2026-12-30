@@ -1,10 +1,12 @@
 // 팀 논의에 따라 켜고 끄는 기능 목록. false로 바꾸면 메뉴, 화면, 바로가기 카드가 함께 사라진다.
+// 발표에서 실제 기능으로 오해하지 않도록 예시 데이터를 쓰는 기능은 모두 꺼 두었다.
 // 워크스페이스와 챗봇은 기본 기능이라 여기에 없다.
 export const FEATURES = {
-  documentUpload: true, // 내 문서 업로드. 백엔드 없음, 파일을 전송하지 않는 UI
-  map: true, // 부동산 지도. 백엔드 없음, 예시 데이터
-  risk: true, // 위험도 리포트. 백엔드 없음, 예시 데이터
-  compare: true, // 매물 비교. 백엔드 없음, 예시 데이터
+  documentUpload: false, // 내 문서 업로드. 백엔드 없음, 파일을 전송하지 않는 UI
+  map: false, // 부동산 지도. 백엔드 없음, 예시 데이터
+  risk: false, // 위험도 리포트. 백엔드 없음, 예시 데이터
+  compare: false, // 매물 비교. 백엔드 없음, 예시 데이터
+  sampleConversation: false, // 챗봇에 처음 보이는 예시 대화. 실제 AI 답변 아님
 }
 
 // 목록에 없는 이름(workspace, chatbot)은 항상 켜진 것으로 본다.

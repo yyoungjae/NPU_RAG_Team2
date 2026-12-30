@@ -44,7 +44,7 @@
 - `frontend/src/components/` - 화면을 이루는 부품
 - `frontend/src/utils/errors.js` - 오류 코드별 안내 문구
 - `frontend/src/utils/source.js` - 근거의 조문·쪽수 표시 문구
-- `frontend/src/features.js` - 문서 업로드, 지도, 위험도, 비교 기능을 켜고 끄는 설정
+- `frontend/src/features.js` - 문서 업로드, 지도, 위험도, 비교, 샘플 대화를 켜고 끄는 설정(현재 모두 꺼짐)
 - `frontend/src/featureApi.js` - 백엔드가 없는 기능의 창구. 지금은 Mock 데이터를 돌려준다
 - `frontend/src/mocks/` - 화면용 Mock 데이터
 - `frontend/src/styles/` - CSS. 색상은 `tokens.css`

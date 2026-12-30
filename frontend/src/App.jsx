@@ -18,8 +18,7 @@ import WorkspaceView from './views/WorkspaceView.jsx'
 export default function App() {
   const [currentView, setCurrentView] = useState('workspace')
   const [openedSource, setOpenedSource] = useState(null)
-  // 예시 대화 없이 시작하려면 SAMPLE_CONVERSATION을 []로 바꾼다.
-  const chat = useChat(SAMPLE_CONVERSATION)
+  const chat = useChat(isEnabled('sampleConversation') ? SAMPLE_CONVERSATION : [])
 
   function navigateTo(view) {
     setCurrentView(view)
