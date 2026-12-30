@@ -1,4 +1,5 @@
 import Icon from './Icon.jsx'
+import { isEnabled } from '../features.js'
 
 // 맨 위 보라색 줄. 버튼은 아직 기능이 없어 비활성화했다.
 export default function TopBar() {
@@ -9,10 +10,12 @@ export default function TopBar() {
           <Icon name="verified_user" size={22} filled />
           <span className="type-title-lg">전세안심</span>
         </div>
-        <div className="top-bar-workspace">
-          <span className="type-label-sm">내 전세계약 워크스페이스</span>
-          <Icon name="expand_more" size={16} />
-        </div>
+        {isEnabled('workspace') && (
+          <div className="top-bar-workspace">
+            <span className="type-label-sm">내 전세계약 워크스페이스</span>
+            <Icon name="expand_more" size={16} />
+          </div>
+        )}
       </div>
 
       <div className="top-bar-right">

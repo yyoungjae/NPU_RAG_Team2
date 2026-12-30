@@ -2,8 +2,10 @@ import { useState } from 'react'
 import AnswerText from '../components/AnswerText.jsx'
 import Badge from '../components/Badge.jsx'
 import DocumentPanel from '../components/DocumentPanel.jsx'
+import ExampleQuestions from '../components/ExampleQuestions.jsx'
 import FeatureCard from '../components/FeatureCard.jsx'
 import Icon from '../components/Icon.jsx'
+import { EXAMPLE_QUESTIONS } from '../exampleQuestions.js'
 import { isEnabled } from '../features.js'
 import { fetchWorkspaceSummary } from '../featureApi.js'
 import { MAX_QUESTION_LENGTH } from '../hooks/useChat.js'
@@ -42,6 +44,17 @@ export default function WorkspaceView({ hidden, isLoading, onAsk, onNavigate, on
 
       <section className={`hero ${hasDocuments ? 'has-documents' : ''}`}>
         <div className="hero-chat">
+          <div className="hero-intro">
+            <p className="type-title-lg primary">
+              전세계약 전에 궁금한 점을 물어보면, 안내서와 법령에서 근거를 찾아 답해 드립니다.
+            </p>
+            <ExampleQuestions
+              title="추천 질문을 누르면 챗봇이 바로 답변합니다"
+              questions={EXAMPLE_QUESTIONS}
+              disabled={isLoading}
+              onAsk={onAsk}
+            />
+          </div>
           {hasDocuments && summary && (
             <SampleConversation
               conversation={summary.conversation}
@@ -103,7 +116,7 @@ function SampleConversation({ conversation, onOpenSource }) {
                     onClick={() => onOpenSource(source)}
                   >
                     <Icon name="article" size={14} />
-                    <span>원문 확인</span>
+                    <span>근거 자세히 보기</span>
                   </button>
                 </div>
               </article>

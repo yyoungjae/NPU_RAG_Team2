@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import AiMessage from '../components/AiMessage.jsx'
+import ExampleQuestions from '../components/ExampleQuestions.jsx'
 import Icon from '../components/Icon.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import UserMessage from '../components/UserMessage.jsx'
+import { EXAMPLE_QUESTIONS } from '../exampleQuestions.js'
 import { MAX_QUESTION_LENGTH } from '../hooks/useChat.js'
 
 // 화면 2: AI 챗봇. 대화 상태는 App의 useChat()이 관리하고 여기서는 보여 주기만 한다.
@@ -36,6 +38,20 @@ export default function ChatbotView({ hidden, chat, onOpenSource }) {
       />
 
       <div className="chatbot-body">
+        {messages.length === 0 && (
+          <div className="chat-welcome">
+            <h2 className="type-headline-md primary">안녕하세요, 전세계약에서 무엇이 궁금하세요?</h2>
+            <p className="type-body-md muted">
+              직접 질문을 입력하거나, 아래 추천 질문을 눌러 바로 물어보세요.
+            </p>
+            <ExampleQuestions
+              title="추천 질문"
+              questions={EXAMPLE_QUESTIONS}
+              disabled={isLoading}
+              onAsk={sendQuestion}
+            />
+          </div>
+        )}
         <div ref={threadRef} className="chat-thread" aria-live="polite">
           {messages.map((message) =>
             message.role === 'user' ? (

@@ -23,7 +23,7 @@ export default function SourceCard({ source, showNumber, onOpen }) {
         <span className="type-label-sm muted">{getIssuer(source)}</span>
         <button type="button" className="source-card-button type-label-sm" onClick={onOpen}>
           <Icon name="article" size={15} />
-          <span>원문 확인</span>
+          <span>근거 자세히 보기</span>
         </button>
       </footer>
     </article>

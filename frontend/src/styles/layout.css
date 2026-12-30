@@ -166,7 +166,7 @@
   color: var(--on-blue-tint);
 }
 
-/* 원문 확인 창 */
+/* 근거 자세히 보기 창 */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -183,6 +183,8 @@
   gap: 16px;
   width: 100%;
   max-width: 576px;
+  max-height: 100%; /* 설명이 길면 창 안에서 스크롤한다. */
+  overflow-y: auto;
   padding: 32px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -207,12 +209,19 @@
 }
 .modal-title { color: var(--primary); }
 .modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface-low);
 }
-.modal-footer { display: flex; justify-content: flex-end; }
+.modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; }
+.modal-link { display: inline-flex; align-items: center; gap: 4px; margin-right: auto; color: var(--on-blue-tint); }
+.source-explanation { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.source-explanation-body { display: flex; flex-direction: column; gap: 8px; }
+.source-explanation-list { display: flex; flex-direction: column; gap: 4px; padding-left: 20px; list-style: disc; }
 .modal-close {
   padding: 8px 24px;
   border-radius: var(--radius-md);

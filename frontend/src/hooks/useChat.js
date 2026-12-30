@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { askQuestion } from '../api.js'
+import { findFollowUpQuestions } from '../followUpQuestions.js'
 
 export const MAX_QUESTION_LENGTH = 500 // PRD 6장: 공백 제거 후 1~500자
 
@@ -32,7 +33,10 @@ export function useChat(initialMessages) {
 
     try {
       const { answer, grounded, sources, next_steps, terms } = await askQuestion(question)
-      finish({ status: 'done', answer, grounded, sources, nextSteps: next_steps, terms })
+      // messages는 이 질문을 보내기 전의 대화이다.
+      const asked = [...messages.map((message) => message.text), question]
+      const suggestions = findFollowUpQuestions(question, answer, asked)
+      finish({ status: 'done', answer, grounded, sources, nextSteps: next_steps, terms, suggestions })
     } catch (error) {
       finish({ status: 'error', errorCode: error.code })
       // 다시 시도할 수 있게 질문을 입력창에 되돌린다. 새로 입력한 내용은 덮어쓰지 않는다.
