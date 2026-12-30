@@ -13,6 +13,7 @@
 - `uv.lock` - 설치할 패키지의 정확한 버전. 직접 고치지 않고 Git에 올린다
 - `.python-version` - uv가 사용할 Python 버전(3.13)
 - `.env.example` - 환경 변수 이름만 기록
+- `README.md` - 설치, 색인, 실행, 테스트 방법
 - `app/main.py` - FastAPI 앱, 라우터 등록, 오류 형식 변환
 - `app/config.py` - 환경 변수와 공통 설정(컬렉션 이름, 거리 설정, 기준 법령 이름)
 - `app/schemas.py` - 요청·응답 모델
@@ -28,7 +29,7 @@
 - `scripts/check_npu.py` - 모델 목록과 실제 호출 확인
 - `scripts/ingest.py` - 문서 추출·분할·색인
 - `scripts/check_retrieval.py` - 검색 결과만 확인
-- `scripts/evaluate.py` - 테스트 질문 실행과 시간 측정
+- `scripts/evaluate.py` - 테스트 질문 반복 실행, 결과와 판정표 저장
 
 **프런트엔드**
 - `frontend/package.json`, `frontend/package-lock.json` - 실행 명령, 패키지 목록과 정확한 버전
@@ -52,7 +53,7 @@
 **테스트와 기록**
 - `tests/` - 자동 테스트. NPU API는 모의 객체로 대체한다
 - `tests/questions.json` - 테스트 질문 Q1~Q5와 기대 근거
-- `results/` - 검색 확인, 평가 결과, 측정 기록
+- `results/` - 검색 확인, 평가 결과(`evaluation-*.json`)와 판정표(`evaluation-*.md`), 측정 기록
 - `docs/troubleshooting.md` - 문제·원인·시도한 방법·개선 결과
 
 ## 실행 명령
@@ -160,13 +161,13 @@
     - 검증: `npm --prefix frontend run build`가 성공하고, `frontend/src`와 `frontend/dist`에서 `RNGD_API_KEY`가 검색되지 않는다
 
 - [ ] 7.0 평가와 README
-  - [ ] 7.1 평가 스크립트(`scripts/evaluate.py`) 작성. 질문별 반복 횟수를 옵션으로 받는다 (FR-6)
+  - [x] 7.1 평가 스크립트(`scripts/evaluate.py`) 작성. 질문별 반복 횟수를 옵션으로 받는다 (FR-6)
     - 검증: 자동 테스트에서 모의 응답으로 질문 번호, 답변, 출처, 시간, 성공 여부, 반복 횟수가 저장된다. 모의 결과는 `results/`에 남기지 않는다
-  - [ ] 7.2 실제 NPU로 Q1~Q5를 각각 3회 실행 (FR-6)
+  - [x] 7.2 실제 NPU로 Q1~Q5를 각각 3회 실행 (FR-6)
     - 검증: `results/`의 평가 파일에 15건이 있고, 실패한 호출도 포함된다. 근거가 있는 답변의 출처는 모두 검색 결과에 들어 있다
   - [ ] 7.3 `[사람]` 답변을 원문과 대조해 정답 여부 판정 (PRD 9장)
     - 검증: 평가 결과에 질문별 판정과 판정자가 적혀 있다. 5개 중 4개 이상이 맞고 Q3은 반드시 통과한다. 미달이면 검색 결과부터 확인한다
-  - [ ] 7.4 README에 준비물, 설치, `.env` 설정, 문서 준비, 색인, 서버와 화면 실행 순서 작성 (FR-1, FR-7)
+  - [x] 7.4 README에 준비물, 설치, `.env` 설정, 문서 준비, 색인, 서버와 화면 실행 순서 작성 (FR-1, FR-7)
     - 검증: 적힌 명령을 순서대로 실행해 화면에서 Q1 답변을 확인한다
   - [ ] 7.5 `[사람]` 작업에 참여하지 않은 팀원이 자신의 PC에서 README대로 실행
     - 검증: 추가 설명 없이 Q1 답변까지 확인한다. 막힌 부분은 README에 반영한다

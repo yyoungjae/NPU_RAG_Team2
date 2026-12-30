@@ -16,11 +16,11 @@
 
 **질문 처리 흐름:** 화면(React) → FastAPI → Chroma에서 근거 검색 → RNGD에서 답변 생성 → 답변과 출처 표시
 
-프런트엔드는 `frontend/`, 백엔드는 `app/`, 색인·평가 스크립트는 `scripts/`에 만들 예정입니다. 자세한 내용은 [PRD](tasks/prd-jeonse-rag.md)와 [작업 목록](tasks/tasks-prd-jeonse-rag.md)을 참고하세요.
+프런트엔드는 `frontend/`, 백엔드는 `app/`, 색인·평가 스크립트는 `scripts/`에 있습니다. 자세한 내용은 [PRD](tasks/prd-jeonse-rag.md)와 [작업 목록](tasks/tasks-prd-jeonse-rag.md)을 참고하세요.
 
 ## 환경 세팅
 
-Windows PowerShell 기준입니다. **(준비 중)** 표시가 있는 단계는 필요한 파일이 아직 저장소에 없으므로, 해당 작업이 끝난 뒤 진행하세요.
+Windows PowerShell 기준이며, 모든 명령은 저장소 폴더에서 실행합니다. 처음이라면 1번부터 8번까지 순서대로 진행하세요.
 
 ### 1. 프로그램 설치
 
@@ -28,7 +28,7 @@ Windows PowerShell 기준입니다. **(준비 중)** 표시가 있는 단계는 
 | :-- | :-- | :-- |
 | Git | 최신 버전 | `git --version` |
 | uv | 최신 버전 | `uv --version` |
-| Node.js (npm 포함) | 최신 LTS | `node --version` |
+| Node.js (npm 포함) | 최신 LTS (22.12 이상) | `node --version` |
 
 uv가 없으면 아래 명령으로 설치하고 터미널을 다시 엽니다. Python은 따로 설치하지 않아도 됩니다.
 
@@ -45,10 +45,10 @@ git clone https://github.com/yyoungjae/NPU_RAG_Team2
 cd NPU_RAG_Team2
 ```
 
-규칙 문서(`rules/`)와 `.gitignore`가 `main`에 합쳐지기 전이라면 다음 브랜치로 이동합니다.
+질의 API와 화면 연결이 `main`에 합쳐지기 전이라면 다음 브랜치로 이동합니다.
 
 ```powershell
-git switch docs/3-file-system
+git switch feature/jeonse-rag
 ```
 
 ### 3. Python 가상환경과 패키지
@@ -58,6 +58,13 @@ uv sync
 ```
 
 `.venv` 가상환경을 만들고 `uv.lock`에 적힌 버전으로 패키지를 설치합니다. Python 3.13이 없으면 uv가 내려받습니다. `git pull` 후 `pyproject.toml`이나 `uv.lock`이 바뀌었으면 다시 실행합니다.
+
+`failed to hardlink file` 오류로 설치가 실패하면 저장소나 uv 캐시가 OneDrive와 엮인 것입니다. 같은 터미널에서 아래처럼 복사 방식으로 설치합니다. 이후 `uv run`에서 같은 오류가 나올 때도 첫 줄을 먼저 실행합니다.
+
+```powershell
+$env:UV_LINK_MODE = "copy"
+uv sync
+```
 
 가상환경을 직접 켤 필요 없이 명령 앞에 `uv run`을 붙여 실행합니다.
 
@@ -112,12 +119,64 @@ API 키 없이 문서가 제대로 읽히는지만 확인하려면 다음 명령
 uv run python -m scripts.ingest --dry-run
 ```
 
-### 6. 프런트엔드 패키지 (준비 중: 작업 6.1)
+### 6. 색인
+
+문서를 나누어 벡터 DB(`chroma_db/`)에 저장합니다. 임베딩에 NPU를 쓰므로 4번의 `.env`가 필요합니다. 문서나 분할 설정이 바뀌었을 때만 다시 실행합니다.
 
 ```powershell
-npm --prefix frontend install
+uv run python -m scripts.ingest
 ```
 
-### 7. 확인
+> **주의:** 색인은 지금 `data/`에 있는 문서에 맞춰집니다. 추가 자료가 든 `chroma_db/`를 팀원에게 받았는데 내 PC에 `data/extra/`가 없다면 이 명령을 실행하지 마세요. 추가 자료가 색인에서 지워집니다.
 
-`.env`와 `data/`를 추가한 뒤 `git status`를 실행해, 두 항목이 목록에 **나오지 않는지** 확인합니다.
+팀원에게 `chroma_db/` 폴더를 받았다면 프로젝트 루트에 넣고 이 단계를 건너뜁니다. `chroma_db/chroma.sqlite3` 파일이 바로 보여야 합니다.
+
+### 7. 프런트엔드 패키지
+
+```powershell
+npm --prefix frontend ci
+```
+
+### 8. 확인
+
+`.env`와 `data/`, `chroma_db/`를 추가한 뒤 `git status`를 실행해, 이 항목들이 목록에 **나오지 않는지** 확인합니다.
+
+## 실행
+
+터미널을 두 개 열고 각각 저장소 폴더에서 실행합니다. 끝낼 때는 각 터미널에서 `Ctrl+C`를 누릅니다.
+
+**터미널 1: 백엔드**
+
+```powershell
+uv run uvicorn app.main:app
+```
+
+브라우저에서 http://127.0.0.1:8000/health 를 열어 `"index_ready":true`가 나오는지 확인합니다. `false`면 6번 색인을 확인하세요.
+
+**터미널 2: 화면**
+
+```powershell
+npm --prefix frontend run dev
+```
+
+http://localhost:5173 을 열고 "전입신고와 주택 인도를 마치면 대항력은 언제부터 생기나요?"를 입력합니다. 답변과 함께 주택임대차보호법 제3조 같은 출처가 나오면 정상입니다.
+
+지도, 위험도, 매물 비교, 문서 업로드는 예시 데이터로 만든 화면이며 실제 분석 기능이 아닙니다.
+
+### 문제가 생기면
+
+| 증상 | 확인할 것 |
+| :-- | :-- |
+| 화면에 서버에 연결할 수 없다고 나옴 | 터미널 1의 백엔드가 켜져 있는지, 8000번 포트를 쓰는지 |
+| 검색할 문서가 준비되지 않았다고 나옴 | 프로젝트 루트에 `chroma_db/`가 있는지. 없으면 6번 실행 |
+| AI 서버와 통신하지 못했다고 나옴 | `uv run python -m scripts.check_npu`로 `.env` 값과 모델 연결 확인 |
+
+## 테스트와 평가
+
+| 목적 | 명령 | NPU 사용 |
+| :-- | :-- | :-- |
+| 자동 테스트 | `uv run python -m pytest` | 아니요 |
+| 검색 결과 확인 | `uv run python -m scripts.check_retrieval` | 예 |
+| 테스트 질문을 3회씩 실행 | `uv run python -m scripts.evaluate --repeat 3` | 예 |
+
+평가를 실행하면 `results/`에 답변·출처·시간을 담은 `evaluation-날짜-시각.json`과, 사람이 정답 여부를 적는 같은 이름의 `.md`가 생깁니다.
