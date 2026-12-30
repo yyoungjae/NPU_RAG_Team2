@@ -29,6 +29,11 @@ BM25_K1 = 1.2
 BM25_B = 0.75
 RRF_K = 60
 
+# 안내서 82~93쪽은 전세사기를 "2-1 임대인 관련 사기"부터 "2-8 기타"까지 나누어 설명한다.
+FRAUD_TYPE_PAGES = range(82, 94)
+FRAUD_TYPE_HEADING = re.compile(r"(?m)^2-\d ")
+FRAUD_TYPE_WORDS = ("종류", "유형", "수법", "사례")
+
 # 여러 요청이 동시에 Chroma를 처음 열면 오류가 나므로 하나씩 연다.
 CLIENT_LOCK = threading.Lock()
 
@@ -152,6 +157,27 @@ def query_group(
     return [RetrievedChunk(*row) for row in zip(*columns)]
 
 
+def asks_fraud_types(question: str) -> bool:
+    """전세사기의 종류를 묻는지. 예방, 신고, 지원을 묻는 질문은 평소처럼 검색한다."""
+    other = ("예방", "피하", "막", "대처", "신고", "신청", "지원")
+    return (
+        "사기" in question
+        and any(word in question for word in FRAUD_TYPE_WORDS)
+        and not any(word in question for word in other)
+    )
+
+
+def find_fraud_types(chunks: list[RetrievedChunk]) -> list[RetrievedChunk]:
+    """전세사기 유형이 하나씩 시작되는 안내서 청크를 쪽 순서로 반환한다."""
+    found = [
+        chunk
+        for chunk in chunks
+        if chunk.metadata.get("printed_page") in FRAUD_TYPE_PAGES
+        and FRAUD_TYPE_HEADING.search(chunk.text)
+    ]
+    return sorted(found, key=lambda chunk: (chunk.metadata["printed_page"], chunk.id))
+
+
 def search(question: str, embeddings: Embeddings) -> list[RetrievedChunk]:
     """자료별로 관련 청크를 뽑아 기준 법령, 안내서, 그 밖의 법령, 해설 순으로 반환한다."""
     # 색인이 없으면 NPU를 호출하기 전에 멈춘다.
@@ -164,6 +190,11 @@ def search(question: str, embeddings: Embeddings) -> list[RetrievedChunk]:
     results = []
     for where, limit in SOURCE_GROUPS:
         chunks = query_group(collection, vector, where)
+        if where == GUIDE_FILTER and asks_fraud_types(question):
+            # 유형이 여러 쪽에 흩어져 있어 몇 개만 뽑으면 답할 때마다 빠지는 유형이 달라진다.
+            if fraud_types := find_fraud_types(chunks):
+                results += fraud_types
+                continue
         # "확정일자"로 물어도 해설에 함께 나오는 "우선변제권"으로 안내서를 찾을 수 있다.
         # 법령은 이렇게 해도 나아지지 않아 질문만으로 찾는다.
         use_hint = references and where == GUIDE_FILTER

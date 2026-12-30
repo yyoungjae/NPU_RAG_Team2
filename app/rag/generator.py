@@ -15,6 +15,10 @@ logger = logging.getLogger(__name__)
 
 # "[1]"과 "[1, 2]"를 모두 읽는다.
 CITATION = re.compile(r"([ \t]*)\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]")
+# 모델이 정해진 형식 대신 가끔 쓰는 "(자료 7)", "[자료 5, 7]", "(문서 5)"
+LOOSE_CITATION = re.compile(
+    r"[(\[]\s*(?:자료|문서)\s*(\d+(?:\s*,\s*(?:자료|문서)?\s*\d+)*)\s*[)\]]"
+)
 # 모델이 답변 끝에 직접 적은 "[1] (법령) 주택임대차보호법 제3조" 같은 줄
 SOURCE_LINE = re.compile(r"(?m)^[ \t]*[-*]?[ \t]*\[\d+\][ \t]*\((?:법령|안내서|판례|해설)\).*$")
 # 원문을 재배포하지 않도록 근거 확인에 필요한 만큼만 보여 준다.
@@ -38,7 +42,7 @@ SYSTEM_PROMPT = f"""\
 
 2단계. 답할 수 있으면 다음 규칙에 따라 답합니다.
 - 질문에서 물은 것에 모두 답한다. 첫 문장에 결론을 쓰고, 보통 2~4문장으로 끝낸다.
-- 확인할 것을 물으면 자료에 있는 확인 항목과 주의할 점을 빠뜨리지 않는다. "만약 ~가 있다면"처럼 특정한 경우에 확인할 것도 쓴다.
+- 확인할 것을 물으면 자료에 있는 확인 항목과 주의할 점을 빠뜨리지 않는다. "만약 ~가 있다면"처럼 특정한 경우에 확인할 것도 쓴다. 특히 자료에 신탁등기가 있을 때 확인할 것이 있으면 꼭 쓴다.
 - "권한 있는 자"처럼 자료가 누구인지 밝히지 않은 사람을 짐작해서 적지 않는다.
 - 문장마다 그 내용이 직접 적힌 자료의 번호를 끝에 [1]처럼 붙인다.
 - 법령의 권리나 근거 조문을 말할 때는 (법령) 자료의 번호를 붙인다. 조문 번호는 (법령) 자료를 보고 제○조의○제○항처럼 항까지 쓴다.
@@ -53,6 +57,11 @@ SYSTEM_PROMPT = f"""\
 - 대항력: 주택의 인도와 전입신고로 생긴다. 확정일자와 관계없다.
 - 우선변제권: 주택의 인도, 전입신고, 확정일자를 모두 갖추면 생긴다. 우선변제권을 설명할 때는 이사(주택의 인도)와 전입신고도 필요하다고 함께 쓴다. 근거는 {config.LAW_TITLE} 제3조의2제2항이다.
 - 확정일자를 받아서 생기는 권리는 우선변제권뿐이다. 확정일자는 이사하기 전에도 계약서만 있으면 받을 수 있다."""
+
+CITATION_REMINDER = (
+    "\n\n답변에 자료 번호가 없으면 쓸 수 없습니다. 문장마다 그 내용이 적힌 자료의 번호를 "
+    f"[1]처럼 대괄호와 숫자로만 붙이세요. 자료에 답이 없으면 {NO_EVIDENCE}만 쓰세요."
+)
 
 STEPS_PROMPT = """\
 당신은 전세 계약을 처음 하는 세입자에게 다음에 할 일을 알려 주는 도우미입니다. [질문]과 [답변]을 읽고, 세입자가 실제로 할 일을 [자료]에서 골라 순서대로 2~5줄 적습니다.
@@ -174,6 +183,29 @@ def add_known_difference(
     return answer
 
 
+def add_missing_condition(
+    question: str, answer: str, chunks: list[RetrievedChunk]
+) -> str:
+    """확정일자만 받으면 우선변제권이 생긴다고 오해할 답변이면 나머지 조건을 덧붙인다."""
+    if "확정일자" not in question or not re.search(r"(?<!최)우선변제권", answer):
+        return answer
+    if "전입신고" in answer or "주민등록" in answer:
+        return answer
+    for number, chunk in enumerate(chunks, start=1):
+        text = re.sub(r"\s", "", chunk.text)
+        # 세 조건이 우선변제권의 조건으로 함께 적힌 자료만 근거로 쓴다.
+        if (
+            "우선변제권" in text
+            and re.search(r"전입신고|주민등록", text)
+            and re.search(r"(?:대항력|대항요건)[^.]{0,60}확정일자", text)
+        ):
+            return (
+                f"{answer}\n\n다만 확정일자만으로는 부족하고, "
+                f"이사(주택의 인도)와 전입신고도 마쳐야 우선변제권이 생깁니다. [{number}]"
+            )
+    return answer
+
+
 def format_context(chunks: list[RetrievedChunk]) -> str:
     """청크마다 1부터 번호를 붙인다. 이 번호가 답변의 인용 번호가 된다."""
     parts = []
@@ -192,7 +224,12 @@ def generate_answer(
 ) -> str:
     """인용 번호가 붙은 답변을 반환한다. 호출에 실패하면 NpuError."""
     human = f"[자료]\n{format_context(chunks)}\n\n[질문]\n{question}"
-    return call_llm(SYSTEM_PROMPT, human, llm)
+    raw = call_llm(SYSTEM_PROMPT, human, llm)
+    if NO_EVIDENCE in raw or link_sources(raw, chunks)[1]:
+        return raw
+    # 답은 했는데 쓸 수 있는 자료 번호가 없으면 버리기 전에 한 번만 다시 만든다.
+    logger.warning("답변에 자료 번호가 없어 다시 만듭니다.")
+    return call_llm(SYSTEM_PROMPT, human + CITATION_REMINDER, llm)
 
 
 def call_llm(system: str, human: str, llm: BaseChatModel) -> str:
@@ -201,7 +238,14 @@ def call_llm(system: str, human: str, llm: BaseChatModel) -> str:
         response = llm.invoke(messages)
     if response.response_metadata.get("finish_reason") == "length":
         raise NpuError("답변이 길이 제한에 걸려 중간에 잘렸습니다.")
-    return response.text.strip()
+    return normalize_citations(response.text.strip())
+
+
+def normalize_citations(text: str) -> str:
+    """"(자료 7)"을 "[7]"로 바꾼다. 검색 결과에 있는 번호인지는 link_sources가 확인한다."""
+    return LOOSE_CITATION.sub(
+        lambda match: f"[{', '.join(re.findall(r'[0-9]+', match[1]))}]", text
+    )
 
 
 def make_excerpt(text: str, answer: str) -> str:
@@ -355,6 +399,7 @@ def answer_question(
     # 인용이 하나도 없는 답변은 확인할 수 없으므로 보여 주지 않는다.
     if NO_EVIDENCE in raw or not sources:
         return no_evidence
+    raw = add_missing_condition(question, raw, chunks)
     raw = add_known_difference(question, raw, chunks)
     text, sources = link_sources(raw, chunks)
     # 근거 번호를 다시 매기기 전의 답변을 넘겨야 자료 번호와 맞는다.

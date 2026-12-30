@@ -301,3 +301,47 @@ def test_topic_is_read_only_from_easylaw():
     guide = RetrievedChunk("2", text, GUIDE, 0.1)
     _, sources = link_sources("답 [1][2]", [easylaw, guide])
     assert [source.topic for source in sources] == ["2.3.1", None]
+
+
+@pytest.mark.parametrize("citation", ["(자료 2)", "[자료 2]", "(자료 2, 자료 1)", "(문서 2)"])
+def test_loose_citation_format_is_accepted(citation):
+    llm = RecordingLLM(responses=[f"다음 날부터 생깁니다 {citation}."], seen=[])
+    result = answer_question("질문", CHUNKS, llm)
+    assert result.grounded is True
+    assert result.sources[0].page == 22
+    assert "자료" not in result.text
+    assert len(llm.seen) == 1
+
+
+def test_answer_without_citation_is_retried_once():
+    llm = RecordingLLM(responses=["다음 날부터 생깁니다.", "다음 날부터 생깁니다 [2]."], seen=[])
+    result = answer_question("질문", CHUNKS, llm)
+    assert (result.grounded, result.text) == (True, "다음 날부터 생깁니다 [1].")
+    assert len(llm.seen) == 2
+
+    llm = RecordingLLM(responses=["생깁니다.", "생깁니다 [99].", "생깁니다 [2]."], seen=[])
+    assert answer_question("질문", CHUNKS, llm).grounded is False
+    assert len(llm.seen) == 2
+
+
+def test_no_evidence_is_not_retried():
+    llm = RecordingLLM(responses=[NO_EVIDENCE, "생깁니다 [2]."], seen=[])
+    assert answer_question("질문", CHUNKS, llm).grounded is False
+    assert len(llm.seen) == 1
+
+
+def test_missing_condition_of_priority_right_is_added():
+    text = "우선변제권은 대항력(전입신고+주택의 점유)에 확정일자를 갖추게 되면 효력이 발생합니다."
+    chunks = [CHUNKS[0], RetrievedChunk("2", text, GUIDE, 0.1)]
+
+    def ask(question, response, found=chunks):
+        return answer_question(question, found, FakeListChatModel(responses=[response])).text
+
+    short = "우선변제권이 생깁니다 [1]."
+    question = "확정일자를 받으면 어떤 권리가 생기나요?"
+    assert ask(question, short).endswith("전입신고도 마쳐야 우선변제권이 생깁니다. [2]")
+    complete = "이사와 전입신고도 마치면 우선변제권이 생깁니다 [1]."
+    assert ask(question, complete) == complete
+    # 근거 자료가 없거나 확정일자를 묻지 않았으면 덧붙이지 않는다.
+    assert ask(question, short, CHUNKS) == short
+    assert ask("질문", short) == short

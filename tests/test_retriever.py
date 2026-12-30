@@ -170,3 +170,22 @@ def test_chroma_is_opened_one_at_a_time(add_chunks, monkeypatch):
         found = list(pool.map(lambda _: search("대항력", FakeEmbeddings()), range(4)))
     assert [len(chunks) for chunks in found] == [1] * 4
     assert overlaps == []
+
+
+def test_fraud_types_are_found_in_page_order():
+    from app.rag.retriever import RetrievedChunk, asks_fraud_types, find_fraud_types
+
+    def chunk(name, text, page):
+        return RetrievedChunk(name, text, {"type": "guide", "printed_page": page}, 0.1)
+
+    chunks = [
+        chunk("c", "앞 내용\n2-6 신탁사기\n본문", 91),
+        chunk("a", "2-1 임대인 관련 사기\n본문", 82),
+        chunk("b", "이어지는 본문", 83),
+        chunk("d", "2-1 전세계약의 성립\n본문", 49),
+    ]
+    assert [item.id for item in find_fraud_types(chunks)] == ["a", "c"]
+    for question in ("전세사기 종류", "전세사기 유형에는 어떤 것이 있나요?", "전세 사기 수법 알려줘"):
+        assert asks_fraud_types(question)
+    for question in ("전세사기 예방 방법", "전세사기 피해 지원 종류", "전세사기 확인 방법", "주택의 종류", "전세사기를 당했어요"):
+        assert not asks_fraud_types(question)
