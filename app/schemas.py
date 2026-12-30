@@ -22,6 +22,11 @@ class SourceItem(BaseModel):
     excerpt: str
 
 
+class TermItem(BaseModel):
+    term: str
+    description: str
+
+
 class Metrics(BaseModel):
     model: str
     retrieval_ms: int
@@ -34,6 +39,9 @@ class AskResponse(BaseModel):
     answer: str
     grounded: bool
     sources: list[SourceItem]
+    # 할 일 순서와 쉬운 용어 풀이. 근거가 없는 답변에는 비어 있다.
+    next_steps: list[str]
+    terms: list[TermItem]
     metrics: Metrics
 
 

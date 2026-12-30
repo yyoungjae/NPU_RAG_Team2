@@ -10,17 +10,39 @@ from langchain_core.language_models import BaseChatModel
 from app.config import load_settings
 from app.errors import describe_error
 from app.metrics import record_request
-from app.rag.clients import convert_npu_errors, create_llm, create_query_embeddings
+from app.rag.clients import (
+    convert_npu_errors,
+    create_llm,
+    create_query_embeddings,
+    create_steps_llm,
+)
 from app.rag.generator import answer_question
 from app.rag.retriever import search
-from app.schemas import AskResponse, Metrics, SourceItem
+from app.schemas import AskResponse, Metrics, SourceItem, TermItem
 
 
 @lru_cache(maxsize=1)
-def get_clients() -> tuple[str, Embeddings, BaseChatModel]:
-    """(모델 ID, 임베딩, LLM). 요청마다 새로 연결하지 않도록 한 번만 만든다."""
+def get_clients() -> tuple[str, Embeddings, BaseChatModel, BaseChatModel]:
+    """(모델 ID, 임베딩, 답변용 LLM, 할 일용 LLM). 요청마다 새로 연결하지 않도록 한 번만 만든다."""
     settings = load_settings()
-    return settings.model, create_query_embeddings(settings), create_llm(settings)
+    return (
+        settings.model,
+        create_query_embeddings(settings),
+        create_llm(settings),
+        create_steps_llm(settings),
+    )
+
+
+def clarify_question(question: str) -> str:
+    """"이사하는 날"은 들어가는 이사로 밝혀 준다. 밝히지 않으면 나가는 이사로 답한다."""
+    is_moving = any(word in question for word in ("이사", "입주"))
+    is_leaving = any(
+        word in question
+        for word in ("나가", "나갈", "나와", "퇴거", "끝", "종료", "만료", "반환", "돌려", "못 받")
+    )
+    if is_moving and not is_leaving:
+        return f"{question} (새 전셋집에 입주하는 이사. 잔금 지급, 전입신고, 확정일자)"
+    return question
 
 
 def elapsed_ms(started: float) -> int:
@@ -34,8 +56,9 @@ def ask(question: str, question_id: str | None = None) -> AskResponse:
     """
     model = retrieval_ms = generation_ms = None
     started = time.perf_counter()
+    question = clarify_question(question)
     try:
-        model, embeddings, llm = get_clients()
+        model, embeddings, llm, steps_llm = get_clients()
 
         retrieval_started = time.perf_counter()
         try:
@@ -46,7 +69,7 @@ def ask(question: str, question_id: str | None = None) -> AskResponse:
 
         generation_started = time.perf_counter()
         try:
-            answer = answer_question(question, chunks, llm)
+            answer = answer_question(question, chunks, llm, steps_llm)
         finally:
             # 검색 결과가 없으면 생성 모델을 호출하지 않는다.
             generation_ms = elapsed_ms(generation_started) if chunks else None
@@ -77,5 +100,10 @@ def ask(question: str, question_id: str | None = None) -> AskResponse:
         sources=[source.model_dump(exclude={"excerpt"}) for source in sources],
     )
     return AskResponse(
-        answer=answer.text, grounded=answer.grounded, sources=sources, metrics=metrics
+        answer=answer.text,
+        grounded=answer.grounded,
+        sources=sources,
+        next_steps=answer.next_steps,
+        terms=[TermItem(**asdict(term)) for term in answer.terms],
+        metrics=metrics,
     )

@@ -20,7 +20,8 @@ CHUNKS = [
 @pytest.fixture(autouse=True)
 def fake_npu(monkeypatch):
     llm = FakeListChatModel(responses=["다음 날부터 생깁니다. [2][1]"])
-    monkeypatch.setattr(pipeline, "get_clients", lambda: ("test-model", None, llm))
+    steps_llm = FakeListChatModel(responses=["1. 비밀 본문을 보세요. [1]"])
+    monkeypatch.setattr(pipeline, "get_clients", lambda: ("test-model", None, llm, steps_llm))
     monkeypatch.setattr(pipeline, "search", lambda question, embeddings: CHUNKS)
 
 
@@ -40,12 +41,15 @@ def test_saves_every_run(tmp_path, request_log):
     assert first["answer"] == "다음 날부터 생깁니다. [1][2]"
     assert [(s["page"], s["article"]) for s in first["sources"]] == [(22, None), (None, "제3조")]
     assert all(s["in_search_results"] for s in first["sources"])
+    assert first["next_steps"] == ["비밀 본문을 보세요. [2]"]
     assert all(first[name] >= 0 for name in ("retrieval_ms", "generation_ms", "total_ms"))
     assert report["summary"]["sources_in_search_results"] == 20
 
     sheet = path.with_suffix(".md").read_text(encoding="utf-8")
     assert "| Q3 | | | |" in sheet and "[1] 안내서 22쪽" in sheet
-    assert "비밀 본문" not in sheet + path.read_text(encoding="utf-8")
+    assert "1. 비밀 본문을 보세요. [2]" in sheet
+    # 모델이 쓴 할 일 말고 자료의 본문은 저장하지 않는다.
+    assert "excerpt" not in sheet + path.read_text(encoding="utf-8")
     # 측정 기록에도 질문 번호가 남는다.
     assert '"question_id": "Q1"' in request_log.read_text(encoding="utf-8")
 

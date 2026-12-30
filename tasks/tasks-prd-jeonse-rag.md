@@ -22,7 +22,8 @@
 - `app/rag/clients.py` - 임베딩·LLM 클라이언트, NPU 오류 변환
 - `app/rag/retriever.py` - 색인 준비 여부 확인, 출처 위치 표시, 자료별 벡터·키워드 검색, 해설을 단서로 한 안내서 검색
 - `app/rag/pipeline.py` - 검색부터 답변까지의 순서, 시간 측정과 기록
-- `app/rag/generator.py` - 프롬프트, 답변 생성, 출처 정리, 근거 없음 처리
+- `app/rag/generator.py` - 프롬프트, 답변과 할 일 생성, 출처 정리, 근거 없음 처리
+- `app/rag/glossary.py` - 어려운 용어의 쉬운 설명
 - `app/metrics.py` - 측정 기록 저장
 
 **스크립트**
@@ -159,6 +160,10 @@
     - 검증: 질문 전, 답변 후, 근거 없음, 오류 화면에서 모두 PRD FR-8의 문구가 보인다
   - [x] 6.7 빌드와 키 노출 확인 (FR-7)
     - 검증: `npm --prefix frontend run build`가 성공하고, `frontend/src`와 `frontend/dist`에서 `RNGD_API_KEY`가 검색되지 않는다
+
+- [x] 6.8 할 일 안내와 용어 풀이 (6.0 완료 후 추가)
+  - 검증: 근거가 맞지 않거나 행동이 아닌 할 일은 빠지고, 할 일 생성이 실패해도 답변은 나온다. 실제 NPU로 Q1~Q5를 3회씩 실행해 기존 답변이 나빠지지 않는지 확인한다
+  - 확인: 용어 설명 문구(`app/rag/glossary.py`)는 `[사람]`이 원문과 대조해야 한다
 
 - [ ] 7.0 평가와 README
   - [x] 7.1 평가 스크립트(`scripts/evaluate.py`) 작성. 질문별 반복 횟수를 옵션으로 받는다 (FR-6)
