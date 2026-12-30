@@ -18,7 +18,10 @@ export default function AiMessage({ message, isChatLoading, onAsk, onOpenSource 
         <div className="ai-message-meta">
           <span className="type-label-md primary">전세안심 AI</span>
           {message.isSample && <Badge tone="warning">예시</Badge>}
-          {isDone && grounded && <Badge tone="purple">법령·가이드 근거 답변</Badge>}
+          {isDone && grounded && message.sources?.length > 0 && (
+            <Badge tone="purple">법령·가이드 근거 답변</Badge>
+          )}
+          {isDone && grounded && !message.sources?.length && <Badge tone="info">안내</Badge>}
           {isDone && !grounded && <Badge tone="warning">근거 확인 필요</Badge>}
           {time && <span className="type-mono-sm muted">{time}</span>}
         </div>
@@ -32,7 +35,10 @@ export default function AiMessage({ message, isChatLoading, onAsk, onOpenSource 
           </p>
         )}
         {isDone && !grounded && <UngroundedAnswer text={message.answer} />}
-        {isDone && grounded && (
+        {isDone && grounded && !message.sources?.length && (
+          <p className="ai-message-status type-body-md">{message.answer}</p>
+        )}
+        {isDone && grounded && message.sources?.length > 0 && (
           <GroundedAnswer
             message={message}
             isChatLoading={isChatLoading}
