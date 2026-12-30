@@ -37,7 +37,7 @@ def use(monkeypatch):
 
     def setup(response="답 [1]", chunks=CHUNKS):
         llm = FakeListChatModel(responses=[response])
-        monkeypatch.setattr(pipeline, "get_clients", lambda: ("test-model", None, llm))
+        monkeypatch.setattr(pipeline, "get_clients", lambda: ("test-model", None, llm, None))
         monkeypatch.setattr(pipeline, "search", lambda question, embeddings: chunks)
 
     return setup
@@ -60,6 +60,8 @@ def test_grounded_response(use, request_log):
     assert body == {
         "answer": "다음 날부터 생깁니다. [1][2]",
         "grounded": True,
+        "next_steps": [],
+        "terms": [],
         "sources": [
             {
                 "id": 1,
@@ -172,7 +174,7 @@ def test_generation_timeout_is_recorded(use, monkeypatch, request_log):
             raise APITimeoutError(REQUEST)
 
     llm = TimeoutLLM(responses=[""])
-    monkeypatch.setattr(pipeline, "get_clients", lambda: ("test-model", None, llm))
+    monkeypatch.setattr(pipeline, "get_clients", lambda: ("test-model", None, llm, None))
     response = post({"question": QUESTION})
     assert (response.status_code, response.json()["error"]["code"]) == (504, "NPU_TIMEOUT")
     [record] = read_log(request_log)
@@ -199,3 +201,19 @@ def test_unknown_address_uses_common_format():
     response = TestClient(app).get("/api/nothing")
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "HTTP_ERROR"
+
+
+@pytest.mark.parametrize(
+    ("question", "is_clarified"),
+    [
+        ("이사하는 날 뭘 해야 하나요?", True),
+        ("입주할 때 확인할 것은?", True),
+        ("계약이 끝나고 이사 나갈 때 뭘 해야 하나요?", False),
+        ("보증금을 못 받았는데 이사해도 되나요?", False),
+        ("대항력은 언제 생기나요?", False),
+    ],
+)
+def test_moving_in_is_clarified(question, is_clarified):
+    clarified = pipeline.clarify_question(question)
+    assert clarified.startswith(question)
+    assert (clarified != question) == is_clarified

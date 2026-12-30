@@ -17,7 +17,7 @@ def test_other_chat_uses_model_without_search(monkeypatch):
     monkeypatch.setattr("app.rag.pipeline.search", lambda *args: (_ for _ in ()).throw(AssertionError))
     monkeypatch.setattr(
         "app.rag.pipeline.get_clients",
-        lambda: ("test-model", None, FakeListChatModel(responses=["심심하시면 전세 질문도 해 보세요."])),
+        lambda: ("test-model", None, FakeListChatModel(responses=["심심하시면 전세 질문도 해 보세요."]), None),
     )
     response = ask("오늘 뭐 먹지")
     assert response.sources == []

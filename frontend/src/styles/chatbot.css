@@ -93,6 +93,22 @@
   background: var(--surface-low);
 }
 .answer-card-body { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+.answer-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+.next-steps { display: flex; flex-direction: column; gap: 4px; padding-left: 24px; list-style: decimal; }
+.terms { display: flex; flex-direction: column; gap: 4px; }
+.terms > div { display: flex; gap: 8px; }
+.terms dt { flex: 0 0 112px; font-weight: 700; }
+.terms dd { margin: 0; }
+@media (max-width: 640px) {
+  .terms > div { flex-direction: column; gap: 0; }
+  .terms dt { flex-basis: auto; }
+}
 .answer-list {
   display: flex;
   flex-direction: column;

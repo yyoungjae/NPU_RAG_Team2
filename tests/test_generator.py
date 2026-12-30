@@ -7,6 +7,7 @@ from app import config
 from app.rag.clients import NpuError
 from app.rag.generator import (
     EXCERPT_LENGTH,
+    MOVE_IN_REPORT_STEP,
     NO_EVIDENCE,
     answer_question,
     format_context,
@@ -174,3 +175,121 @@ def test_source_list_written_by_model_is_removed():
     )
     assert answer == "다음 날부터 생깁니다 [1]."
     assert [source.page for source in sources] == [22]
+
+
+STEP_CHUNKS = [
+    RetrievedChunk("1", "본문", LAW, 0.1),
+    RetrievedChunk("2", "이사 후 주민센터에서 전입신고를 한다.", GUIDE, 0.1),
+    RetrievedChunk("3", "등기사항증명서를 발급받아 근저당권을 확인한다.", CHECKLIST, 0.1),
+]
+
+
+def answer_with_steps(steps, answer="전입신고를 하면 대항력이 생깁니다. [2]"):
+    llm = FakeListChatModel(responses=[answer])
+    return answer_question("질문", STEP_CHUNKS, llm, FakeListChatModel(responses=[steps]))
+
+
+def test_next_steps_share_citation_numbers_with_answer():
+    result = answer_with_steps(
+        "1. 등기사항증명서를 발급받아 확인하세요. [3]\n2. 주민센터에서 전입신고를 하세요. [2]"
+    )
+    assert result.text == "전입신고를 하면 대항력이 생깁니다. [1]"
+    assert result.next_steps == [
+        "등기사항증명서를 발급받아 확인하세요. [2]",
+        "주민센터에서 전입신고를 하세요. [1]",
+    ]
+    assert [source.id for source in result.sources] == [1, 2]
+    assert [term.term for term in result.terms] == ["전입신고", "대항력", "등기사항증명서"]
+
+
+@pytest.mark.parametrize(
+    "step",
+    [
+        "1. 주민센터에서 전입신고를 하세요.",
+        "1. 주민센터에서 전입신고를 하세요. [9]",
+        "1. 주민센터에서 전입신고를 하세요. [3]",
+        "1. 이사 후 주민센터에서 전입신고가 됩니다. [2]",
+        "1. 이사한 날 전입신고를 할 수 있음을 확인하세요. [2]",
+        "1. 주민센터에서 전입신고가 가능함을 확인하세요. [2]",
+        "1. 주민센터에서 전입신고를 한 날을 확인하세요. [2]",
+        "없음",
+        "",
+    ],
+)
+def test_steps_without_evidence_or_action_are_dropped(step):
+    result = answer_with_steps(step)
+    assert result.grounded is True
+    assert result.next_steps == []
+    assert [source.id for source in result.sources] == [1]
+
+
+def test_answer_survives_failed_steps():
+    llm = FakeListChatModel(responses=["다음 날부터 생깁니다. [2]"])
+    result = answer_question("질문", STEP_CHUNKS, llm, FailingLLM(responses=[""]))
+    assert (result.text, result.next_steps) == ("다음 날부터 생깁니다. [1]", [])
+
+
+def test_ungrounded_answer_skips_steps():
+    steps_llm = RecordingLLM(responses=["1. 하세요. [1]"], seen=[])
+    llm = FakeListChatModel(responses=[NO_EVIDENCE])
+    result = answer_question("질문", STEP_CHUNKS, llm, steps_llm)
+    assert (result.next_steps, result.terms, steps_llm.seen) == ([], [], [])
+
+
+def test_legal_wording_is_replaced():
+    llm = FakeListChatModel(responses=["익일부터 우선 변제받을 우선변제권이 생깁니다. [1]"])
+    result = answer_question("질문", CHUNKS, llm)
+    assert result.text == "다음 날부터 우선 돌려받을 우선변제권이 생깁니다. [1]"
+
+
+@pytest.mark.parametrize(
+    ("question", "answer", "is_added"),
+    [
+        ("근거 조문은 무엇인가요?", "제3조의2제2항입니다. [1]", True),
+        ("근거 조문은 무엇인가요?", "제3조의2제2항입니다. 안내서는 제3조제2항입니다. [1]", False),
+        ("근거 조문은 무엇인가요?", "제3조제1항입니다. [1]", False),
+        ("어떤 권리가 생기나요?", "제3조의2제2항에 따라 생깁니다. [1]", False),
+    ],
+)
+def test_known_difference_is_added_when_answer_misses_it(question, answer, is_added):
+    guide = RetrievedChunk("2", "효력이 발생합니다(제3조 제2항).", GUIDE, 0.1)
+    llm = FakeListChatModel(responses=[answer])
+    result = answer_question(question, [CHUNKS[0], guide], llm)
+    assert ("안내서 22쪽은 근거를 제3조 제2항으로" in result.text) == is_added
+    assert [source.page for source in result.sources] == ([None, 22] if is_added else [None])
+
+
+@pytest.mark.parametrize(
+    "steps",
+    [
+        "1. 전입신고: 주민센터에서 하세요. [2]",
+        "1. **전입신고**: 주민센터에서 하세요. [2]  \n",
+        "1. 할 일: 전입신고:\n   방법: 주민센터에서 하세요. [2]",
+        "1. 전입신고:\n   - 방법: 주민센터에서 하세요. [2]",
+        "1. 전입신고: 주민센터(시와 군과 구의 출장소를 모두 포함한다)에서 하세요. [2]",
+    ],
+)
+def test_step_formats_are_normalized(steps):
+    assert answer_with_steps(steps).next_steps == ["전입신고: 주민센터에서 하세요. [1]"]
+
+
+def test_move_in_report_uses_checked_sentence():
+    guide = RetrievedChunk("2", "이사한 날부터 14일 이내\n에 전입신고와 주민등록, 확정일자 신청", GUIDE, 0.1)
+    steps_llm = FakeListChatModel(
+        responses=[
+            "1. 전입신고를 하세요. [2]\n"
+            "2. 전입신고를 한 날부터 14일 이내에 주민등록을 마치세요. [2]\n"
+            "3. 전입신고와 함께 확정일자를 신청하세요. [2]"
+        ]
+    )
+    llm = FakeListChatModel(responses=["생깁니다. [1]"])
+    result = answer_question("질문", [CHUNKS[0], guide], llm, steps_llm)
+    assert result.next_steps == [
+        f"{MOVE_IN_REPORT_STEP} [2]",
+        "전입신고와 함께 확정일자를 신청하세요. [2]",
+    ]
+
+
+def test_wrong_move_in_deadline_is_dropped_without_guide():
+    step = "1. 전입신고를 한 날부터 14일 이내에 주민센터에서 하세요. [2]"
+    assert answer_with_steps(step).next_steps == []

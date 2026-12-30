@@ -116,3 +116,12 @@ def test_connection_failure_is_not_timeout():
     with pytest.raises(NpuError) as caught:
         call_llm(f"http://127.0.0.1:{port}/v1")
     assert type(caught.value) is NpuError
+
+
+def test_steps_llm_is_faster_and_waits_less():
+    answer, steps = create_llm(SETTINGS), clients.create_steps_llm(SETTINGS)
+    assert steps.request_timeout < answer.request_timeout
+    thinking = [
+        llm.extra_body["chat_template_kwargs"]["enable_thinking"] for llm in (answer, steps)
+    ]
+    assert thinking == [True, False]

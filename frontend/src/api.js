@@ -12,7 +12,7 @@ export class ApiError extends Error {
   }
 }
 
-// 질문을 보내고 PRD 6장 형식의 응답 { answer, grounded, sources, metrics }를 돌려준다.
+// 질문을 보내고 PRD 6장 형식의 응답 { answer, grounded, sources, next_steps, terms, metrics }를 돌려준다.
 export async function askQuestion(question) {
   if (USE_MOCK) {
     const { mockAskQuestion } = await import('./mockApi.js')

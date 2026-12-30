@@ -13,6 +13,8 @@ EMBEDDING_TIMEOUT_SECONDS = 60
 QUERY_EMBEDDING_TIMEOUT_SECONDS = 10
 # 생성은 보통 5초 안팎이지만 동시에 6개를 보내면 24초까지 걸렸다(2026-12-30 실측).
 GENERATION_TIMEOUT_SECONDS = 60
+# 할 일은 없어도 답변은 보여 줄 수 있으므로 오래 기다리지 않는다.
+STEPS_TIMEOUT_SECONDS = 20
 # 사고 과정에 쓰는 토큰도 포함한다.
 MAX_ANSWER_TOKENS = 4096
 
@@ -63,13 +65,17 @@ def create_query_embeddings(settings: Settings) -> OpenAIEmbeddings:
     return create_embeddings(settings, QUERY_EMBEDDING_TIMEOUT_SECONDS, max_retries=0)
 
 
-def create_llm(settings: Settings) -> ChatOpenAI:
+def create_llm(
+    settings: Settings,
+    timeout: float | None = None,
+    enable_thinking: bool = True,
+) -> ChatOpenAI:
     """답변 생성 클라이언트. 호출은 convert_npu_errors() 안에서 한다."""
     return ChatOpenAI(
         model=settings.model,
         base_url=settings.base_url,
         api_key=settings.api_key,
-        timeout=GENERATION_TIMEOUT_SECONDS,
+        timeout=timeout or GENERATION_TIMEOUT_SECONDS,
         # 다시 시도하면 사용자가 시간 제한의 몇 배를 기다리게 된다.
         max_retries=0,
         # 같은 질문에는 되도록 같은 답을 하게 한다.
@@ -77,5 +83,10 @@ def create_llm(settings: Settings) -> ChatOpenAI:
         max_tokens=MAX_ANSWER_TOKENS,
         # 끄면 3초쯤 빠르지만 권리와 조문을 자주 틀린다. 비교 결과는
         # docs/troubleshooting.md에 있다. 사고 과정은 답변과 따로 오므로 섞이지 않는다.
-        extra_body={"chat_template_kwargs": {"enable_thinking": True}},
+        extra_body={"chat_template_kwargs": {"enable_thinking": enable_thinking}},
     )
+
+
+def create_steps_llm(settings: Settings) -> ChatOpenAI:
+    """할 일 생성 클라이언트. 답변을 보고 고르기만 하므로 사고 과정을 꺼서 빠르게 한다."""
+    return create_llm(settings, STEPS_TIMEOUT_SECONDS, enable_thinking=False)

@@ -40,10 +40,10 @@ def is_retrieved(source: SourceItem, chunks: list[RetrievedChunk]) -> bool:
 
 def search_again(question: str) -> list[RetrievedChunk] | None:
     """출처를 대조할 검색 결과. NPU 오류로 검색하지 못하면 None."""
-    _, embeddings, _ = pipeline.get_clients()
+    embeddings = pipeline.get_clients()[1]
     try:
         with convert_npu_errors():
-            return pipeline.search(question, embeddings)
+            return pipeline.search(pipeline.clarify_question(question), embeddings)
     except (NpuError, NpuTimeoutError):
         return None
 
@@ -68,6 +68,8 @@ def run_once(item: dict, attempt: int, chunks: list[RetrievedChunk] | None) -> d
         "error_code": None,
         "grounded": response.grounded,
         "answer": response.answer,
+        "next_steps": response.next_steps,
+        "terms": [term.term for term in response.terms],
         # 안내서 원문을 재배포하지 않도록 발췌문은 저장하지 않는다.
         "sources": [
             {
@@ -153,7 +155,13 @@ def make_review_sheet(report: dict, questions: list[dict]) -> str:
                 lines.append(f"호출 실패: {run['error_code']}")
                 continue
             sources = ", ".join(map(describe_source, run["sources"])) or "없음"
-            lines += [run["answer"], "", f"출처: {sources} ({run['total_ms'] / 1000:.1f}초)"]
+            lines += [run["answer"], ""]
+            if run["next_steps"]:
+                steps = enumerate(run["next_steps"], start=1)
+                lines += ["할 일", "", *(f"{n}. {step}" for n, step in steps), ""]
+            if run["terms"]:
+                lines += [f"용어 풀이: {', '.join(run['terms'])}", ""]
+            lines += [f"출처: {sources} ({run['total_ms'] / 1000:.1f}초)"]
     return "\n".join(lines) + "\n"
 
 

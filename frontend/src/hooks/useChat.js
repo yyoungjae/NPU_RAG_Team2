@@ -31,8 +31,8 @@ export function useChat(initialMessages) {
     }
 
     try {
-      const { answer, grounded, sources } = await askQuestion(question)
-      finish({ status: 'done', answer, grounded, sources })
+      const { answer, grounded, sources, next_steps, terms } = await askQuestion(question)
+      finish({ status: 'done', answer, grounded, sources, nextSteps: next_steps, terms })
     } catch (error) {
       finish({ status: 'error', errorCode: error.code })
       // 다시 시도할 수 있게 질문을 입력창에 되돌린다. 새로 입력한 내용은 덮어쓰지 않는다.

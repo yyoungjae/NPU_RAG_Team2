@@ -64,7 +64,9 @@ function UngroundedAnswer({ text }) {
 }
 
 function GroundedAnswer({ message, isChatLoading, onAsk, onOpenSource }) {
-  const { answer, sources, suggestions = [] } = message
+  // 예시 대화와 Mock 응답에는 nextSteps와 terms가 없다.
+  const { answer, sources, nextSteps = [], terms = [], suggestions = [] } = message
+  const citedText = [answer, ...nextSteps].join('\n')
   return (
     <>
       <article className="answer-card">
@@ -75,6 +77,29 @@ function GroundedAnswer({ message, isChatLoading, onAsk, onOpenSource }) {
         <div className="answer-card-body type-body-md">
           <AnswerText text={answer} />
         </div>
+        {nextSteps.length > 0 && (
+          <section className="answer-extra">
+            <h3 className="type-label-lg primary">이렇게 해 보세요</h3>
+            <ol className="next-steps type-body-md">
+              {nextSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {terms.length > 0 && (
+          <section className="answer-extra">
+            <h3 className="type-label-lg primary">어려운 말 풀이</h3>
+            <dl className="terms type-body-sm">
+              {terms.map(({ term, description }) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
       </article>
 
       <div className="answer-sources">
@@ -84,8 +109,8 @@ function GroundedAnswer({ message, isChatLoading, onAsk, onOpenSource }) {
             <SourceCard
               key={source.id}
               source={source}
-              // 답변에 [1]처럼 인용 번호가 있을 때만 카드에도 번호를 붙인다.
-              showNumber={answer.includes(`[${source.id}]`)}
+              // 답변이나 할 일에 [1]처럼 인용 번호가 있을 때만 카드에도 번호를 붙인다.
+              showNumber={citedText.includes(`[${source.id}]`)}
               onOpen={() => onOpenSource(source)}
             />
           ))}
