@@ -24,6 +24,11 @@ export function hasFullArticle(source) {
   return source.type === 'law' && Boolean(source.article) && !source.fullText
 }
 
+// 원문 가운데 관련 문장만 보여 주는 근거인지. 문장이 끊기지 않아 "…"가 없으므로 글로 알린다.
+export function isPartial(source) {
+  return source.type !== 'law' && !source.fullText
+}
+
 // 조문에서 근거로 쓴 부분의 [시작, 끝]. 띄어쓰기가 달라도 찾고, 없으면 null.
 export function findExcerpt(text, source) {
   const positions = []

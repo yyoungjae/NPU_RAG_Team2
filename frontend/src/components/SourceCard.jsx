@@ -1,5 +1,5 @@
 import Icon from './Icon.jsx'
-import { getIssuer, getLocation, hasFullArticle } from '../utils/source.js'
+import { getIssuer, getLocation, hasFullArticle, isPartial } from '../utils/source.js'
 
 // 답변의 근거 문서 카드. source는 /api/ask 응답의 sources 배열 항목 하나이다.
 export default function SourceCard({ source, showNumber, onOpen }) {
@@ -20,7 +20,10 @@ export default function SourceCard({ source, showNumber, onOpen }) {
         <blockquote className="source-card-quote type-body-sm">"{source.excerpt}"</blockquote>
       </div>
       <footer className="source-card-footer">
-        <span className="type-label-sm muted">{getIssuer(source)}</span>
+        <span className="type-label-sm muted">
+          {getIssuer(source)}
+          {isPartial(source) && ' · 일부 발췌'}
+        </span>
         <button type="button" className="source-card-button type-label-sm" onClick={onOpen}>
           <Icon name="article" size={15} />
           <span>{hasFullArticle(source) ? '조문 전체 보기' : '근거 보기'}</span>

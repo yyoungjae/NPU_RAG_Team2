@@ -18,6 +18,7 @@ from app.rag.clients import (
     create_query_embeddings,
     create_steps_llm,
 )
+from app.rag.excerpts import find_sentences
 from app.rag.generator import Source, answer_question
 from app.rag.retriever import search
 from app.schemas import AskResponse, Metrics, SourceItem, TermItem
@@ -50,17 +51,19 @@ def clarify_question(question: str) -> str:
 
 
 def make_source_item(source: Source, answer: str) -> SourceItem:
-    """화면에 보낼 출처. 법령은 200자에서 자르지 않고 근거가 된 항 전체를 보여 준다."""
-    values = {f.name: getattr(source, f.name) for f in fields(source) if f.name != "chunk_text"}
-    if source.type == "law" and source.article:
-        try:
+    """화면에 보낼 출처. 법령은 근거가 된 항 전체, 나머지는 끊기지 않은 문장 몇 개를 보여 준다."""
+    hidden = ("chunk_text", "chunk_id")
+    values = {f.name: getattr(source, f.name) for f in fields(source) if f.name not in hidden}
+    try:
+        if source.type == "law" and source.article:
             article = get_article(source.title, source.article)
-            values["excerpt"] = (
-                find_paragraph(article, source.chunk_text, answer) or source.excerpt
-            )
-        except Exception as error:
-            # 조문을 못 읽어도 짧은 근거와 답변은 보여 준다.
-            logger.warning("조문을 읽지 못했습니다: %s", type(error).__name__)
+            wider = find_paragraph(article, source.chunk_text, answer)
+        else:
+            wider = find_sentences(source.chunk_id, source.type, answer)
+        values["excerpt"] = wider or source.excerpt
+    except Exception as error:
+        # 원문을 못 읽어도 짧은 근거와 답변은 보여 준다.
+        logger.warning("근거 원문을 읽지 못했습니다: %s", type(error).__name__)
     return SourceItem(**values)
 
 
