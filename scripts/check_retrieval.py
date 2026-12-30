@@ -14,7 +14,12 @@ from openai import APIStatusError, OpenAIError
 
 from app import config
 from app.rag.clients import create_embeddings
-from app.rag.retriever import IndexNotReadyError, RetrievedChunk, search
+from app.rag.retriever import (
+    IndexNotReadyError,
+    RetrievedChunk,
+    format_location,
+    search,
+)
 
 QUESTIONS_FILE = config.PROJECT_ROOT / "tests" / "questions.json"
 RESULT_FILE = config.PROJECT_ROOT / "results" / "retrieval.json"
@@ -26,15 +31,6 @@ def find_rank(expected: dict, chunks: list[RetrievedChunk]) -> int | None:
         if expected.items() <= chunk.metadata.items():
             return rank
     return None
-
-
-def format_location(metadata: dict) -> str:
-    """"제3조"나 "22쪽"처럼 문서 안의 위치. 둘 다 없으면 빈 문자열."""
-    if "article" in metadata:
-        return metadata["article"]
-    if "printed_page" in metadata:
-        return f"{metadata['printed_page']}쪽"
-    return ""
 
 
 def check_question(item: dict, embeddings: Embeddings) -> dict:

@@ -1,3 +1,7 @@
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
 import chromadb
 import pytest
 from langchain_core.embeddings import Embeddings
@@ -143,3 +147,26 @@ def test_missing_or_empty_index_raises(tmp_path, monkeypatch):
     client.create_collection(config.COLLECTION_NAME, embedding_function=None)
     with pytest.raises(IndexNotReadyError):
         search("대항력", UnusedEmbeddings())
+
+
+def test_chroma_is_opened_one_at_a_time(add_chunks, monkeypatch):
+    add_chunks([("law", LAW, "대항력", 0.1)])
+    opening = threading.Semaphore(1)
+    overlaps = []
+    original = chromadb.PersistentClient
+
+    def open_slowly(*args, **kwargs):
+        if not opening.acquire(blocking=False):
+            overlaps.append(True)
+            return original(*args, **kwargs)
+        try:
+            time.sleep(0.05)
+            return original(*args, **kwargs)
+        finally:
+            opening.release()
+
+    monkeypatch.setattr(chromadb, "PersistentClient", open_slowly)
+    with ThreadPoolExecutor(4) as pool:
+        found = list(pool.map(lambda _: search("대항력", FakeEmbeddings()), range(4)))
+    assert [len(chunks) for chunks in found] == [1] * 4
+    assert overlaps == []

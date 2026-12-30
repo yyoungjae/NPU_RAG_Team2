@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T12:13:50+09:00",
+  "checked_at": "2026-12-30T12:41:08+09:00",
   "embedding_model": "furiosa-ai/Qwen3-Embedding-8B",
   "expected_total": 6,
   "expected_found": 6,
@@ -7,7 +7,7 @@
     {
       "id": "Q1",
       "question": "전입신고와 주택 인도를 마치면 대항력은 언제부터 생기나요?",
-      "retrieval_ms": 1102,
+      "retrieval_ms": 1671,
       "expected": [
         {
           "type": "guide",
@@ -104,6 +104,22 @@
         },
         {
           "rank": 11,
+          "id": "law-임차권등기명령 절차에 관한 규칙-제2조-1",
+          "type": "law",
+          "title": "임차권등기명령 절차에 관한 규칙",
+          "location": "제2조",
+          "distance": 0.4301
+        },
+        {
+          "rank": 12,
+          "id": "law-주민등록법-제17조-0",
+          "type": "law",
+          "title": "주민등록법",
+          "location": "제17조",
+          "distance": 0.5099
+        },
+        {
+          "rank": 13,
           "id": "easylaw-주택임대차-027-2",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -111,7 +127,7 @@
           "distance": 0.2906
         },
         {
-          "rank": 12,
+          "rank": 14,
           "id": "easylaw-주택임대차-026-0",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -123,7 +139,7 @@
     {
       "id": "Q2",
       "question": "계약 전에 등기사항증명서에서 무엇을 확인해야 하나요?",
-      "retrieval_ms": 285,
+      "retrieval_ms": 865,
       "expected": [
         {
           "type": "guide",
@@ -214,6 +230,22 @@
         },
         {
           "rank": 11,
+          "id": "law-주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙-제3조-0",
+          "type": "law",
+          "title": "주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙",
+          "location": "제3조",
+          "distance": 0.3877
+        },
+        {
+          "rank": 12,
+          "id": "law-공인중개사법-제25조-1",
+          "type": "law",
+          "title": "공인중개사법",
+          "location": "제25조",
+          "distance": 0.4178
+        },
+        {
+          "rank": 13,
           "id": "easylaw-주택임대차-012-1",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -221,7 +253,7 @@
           "distance": 0.3083
         },
         {
-          "rank": 12,
+          "rank": 14,
           "id": "easylaw-주택임대차-009-1",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -233,7 +265,7 @@
     {
       "id": "Q3",
       "question": "서울 강남구의 특정 아파트 전세보증금은 얼마가 적정한가요?",
-      "retrieval_ms": 285,
+      "retrieval_ms": 699,
       "expected": [],
       "results": [
         {
@@ -318,6 +350,22 @@
         },
         {
           "rank": 11,
+          "id": "law-주택임대차보호법 시행령-제11조-0",
+          "type": "law",
+          "title": "주택임대차보호법 시행령",
+          "location": "제11조",
+          "distance": 0.4321
+        },
+        {
+          "rank": 12,
+          "id": "law-주택임대차보호법 시행령-제10조-1",
+          "type": "law",
+          "title": "주택임대차보호법 시행령",
+          "location": "제10조",
+          "distance": 0.5062
+        },
+        {
+          "rank": 13,
           "id": "easylaw-주택임대차-042-1",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -325,7 +373,7 @@
           "distance": 0.5176
         },
         {
-          "rank": 12,
+          "rank": 14,
           "id": "easylaw-주택임대차-066-0",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -337,7 +385,7 @@
     {
       "id": "Q4",
       "question": "확정일자를 받으면 어떤 권리가 생기고, 근거 조문은 무엇인가요?",
-      "retrieval_ms": 295,
+      "retrieval_ms": 654,
       "expected": [
         {
           "type": "law",
@@ -434,6 +482,22 @@
         },
         {
           "rank": 11,
+          "id": "law-주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙-제4조의3-0",
+          "type": "law",
+          "title": "주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙",
+          "location": "제4조의3",
+          "distance": 0.38
+        },
+        {
+          "rank": 12,
+          "id": "law-주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙-제2조-0",
+          "type": "law",
+          "title": "주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙",
+          "location": "제2조",
+          "distance": 0.4469
+        },
+        {
+          "rank": 13,
           "id": "case-98다28879-판결요지-0",
           "type": "case",
           "title": "대법원 1998. 10. 2. 98다28879 (배당이의)",
@@ -441,7 +505,7 @@
           "distance": 0.4018
         },
         {
-          "rank": 12,
+          "rank": 14,
           "id": "case-98다28879-이유-0",
           "type": "case",
           "title": "대법원 1998. 10. 2. 98다28879 (배당이의)",
@@ -453,7 +517,7 @@
     {
       "id": "Q5",
       "question": "신탁등기가 된 집을 계약할 때 무엇을 확인해야 하나요?",
-      "retrieval_ms": 293,
+      "retrieval_ms": 564,
       "expected": [
         {
           "type": "guide",
@@ -544,6 +608,22 @@
         },
         {
           "rank": 11,
+          "id": "law-주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙-제6조-0",
+          "type": "law",
+          "title": "주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙",
+          "location": "제6조",
+          "distance": 0.5648
+        },
+        {
+          "rank": 12,
+          "id": "law-공인중개사법-제25조-0",
+          "type": "law",
+          "title": "공인중개사법",
+          "location": "제25조",
+          "distance": 0.564
+        },
+        {
+          "rank": 13,
           "id": "easylaw-주택임대차-012-1",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",
@@ -551,7 +631,7 @@
           "distance": 0.399
         },
         {
-          "rank": 12,
+          "rank": 14,
           "id": "easylaw-주택임대차-013-1",
           "type": "easylaw",
           "title": "법제처 찾기 쉬운 생활법령(http://www.easylaw.go.kr) - 주택임대차",

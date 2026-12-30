@@ -2,6 +2,7 @@
 
 import math
 import re
+import threading
 from collections import Counter
 from dataclasses import dataclass
 
@@ -18,7 +19,7 @@ GUIDE_FILTER = {"type": "guide"}
 SOURCE_GROUPS = (
     ({"title": config.LAW_TITLE}, 4),
     (GUIDE_FILTER, 5),
-    ({"$and": [{"type": "law"}, {"title": {"$ne": config.LAW_TITLE}}]}, 1),
+    ({"$and": [{"type": "law"}, {"title": {"$ne": config.LAW_TITLE}}]}, 3),
 )
 # 판례와 생활법령 해설. 먼저 검색해 안내서를 찾는 단서로도 쓴다.
 REFERENCE_GROUP = ({"type": {"$in": ["case", "easylaw"]}}, 2)
@@ -27,6 +28,9 @@ REFERENCE_GROUP = ({"type": {"$in": ["case", "easylaw"]}}, 2)
 BM25_K1 = 1.2
 BM25_B = 0.75
 RRF_K = 60
+
+# 여러 요청이 동시에 Chroma를 처음 열면 오류가 나므로 하나씩 연다.
+CLIENT_LOCK = threading.Lock()
 
 
 @dataclass(frozen=True)
@@ -46,7 +50,8 @@ def open_collection() -> chromadb.Collection:
     # PersistentClient는 폴더가 없으면 새로 만들므로 먼저 확인한다.
     if not (config.CHROMA_DIR / "chroma.sqlite3").is_file():
         raise IndexNotReadyError("색인 폴더가 없습니다.")
-    client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    with CLIENT_LOCK:
+        client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
     try:
         collection = client.get_collection(
             config.COLLECTION_NAME, embedding_function=None
@@ -65,6 +70,15 @@ def is_index_ready() -> bool:
     except IndexNotReadyError:
         return False
     return True
+
+
+def format_location(metadata: dict) -> str:
+    """"제3조"나 "22쪽"처럼 문서 안의 위치. 둘 다 없으면 빈 문자열."""
+    if "article" in metadata:
+        return metadata["article"]
+    if "printed_page" in metadata:
+        return f"{metadata['printed_page']}쪽"
+    return ""
 
 
 def tokenize(text: str) -> list[str]:
