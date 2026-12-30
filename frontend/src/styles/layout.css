@@ -16,6 +16,16 @@
   min-width: 0;
 }
 
+/* 원문 창(z-index 50)보다 위에 두어 창이 열려도 보이게 한다. */
+.legal-notice {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 4px 24px;
+  background: var(--primary);
+  color: var(--white);
+}
+
 .demo-notice {
   padding: 4px 24px;
   background: var(--warning-container);

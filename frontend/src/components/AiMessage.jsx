@@ -2,6 +2,7 @@ import AnswerText from './AnswerText.jsx'
 import Badge from './Badge.jsx'
 import Icon from './Icon.jsx'
 import SourceCard from './SourceCard.jsx'
+import { getErrorMessage } from '../utils/errors.js'
 
 // AI 답변 한 개. status와 grounded에 따라 로딩, 오류, 근거 부족, 근거 있는 답변 중 하나를 그린다.
 export default function AiMessage({ message, isChatLoading, onAsk, onOpenSource }) {
@@ -27,7 +28,7 @@ export default function AiMessage({ message, isChatLoading, onAsk, onOpenSource 
         )}
         {status === 'error' && (
           <p role="alert" className="ai-message-status type-body-md">
-            요청을 처리하지 못했습니다. 다시 시도해 주세요.
+            {getErrorMessage(message.errorCode)}
           </p>
         )}
         {isDone && !grounded && <UngroundedAnswer text={message.answer} />}

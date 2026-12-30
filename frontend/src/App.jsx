@@ -4,6 +4,7 @@ import { useChat } from './hooks/useChat.js'
 import { SAMPLE_CONVERSATION } from './mocks/conversation.js'
 import DemoNotice from './components/DemoNotice.jsx'
 import IconRail from './components/IconRail.jsx'
+import LegalNotice from './components/LegalNotice.jsx'
 import SideMenu from './components/SideMenu.jsx'
 import SourceModal from './components/SourceModal.jsx'
 import TopBar from './components/TopBar.jsx'
@@ -35,6 +36,7 @@ export default function App() {
   return (
     <div className="app">
       <TopBar />
+      <LegalNotice />
       <DemoNotice currentView={currentView} />
       <div className="app-body">
         <IconRail currentView={currentView} onNavigate={navigateTo} />

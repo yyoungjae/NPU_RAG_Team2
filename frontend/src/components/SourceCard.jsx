@@ -9,7 +9,7 @@ export default function SourceCard({ source, showNumber, onOpen }) {
       <div className="source-card-main">
         <header className="source-card-header">
           <div className="source-card-title">
-            <Icon name={source.type === 'law' ? 'gavel' : 'description'} size={18} />
+            <Icon name={['law', 'case'].includes(source.type) ? 'gavel' : 'description'} size={18} />
             <h3 className="type-title-md">
               {showNumber && `[${source.id}] `}
               {source.title}

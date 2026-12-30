@@ -2,8 +2,9 @@
 // 모두 React 텍스트로 넣으므로 답변에 HTML이 섞여 있어도 실행되지 않고 글자로 보인다.
 export default function AnswerText({ text }) {
   const blocks = []
-  for (const line of text.split('\n')) {
-    if (line.trim() === '') continue
+  for (const rawLine of text.split('\n')) {
+    const line = rawLine.trim() // 모델은 목록 앞에 공백을 넣기도 한다.
+    if (line === '') continue
     if (line.startsWith('- ')) {
       const lastBlock = blocks.at(-1)
       if (Array.isArray(lastBlock)) lastBlock.push(line.slice(2))
