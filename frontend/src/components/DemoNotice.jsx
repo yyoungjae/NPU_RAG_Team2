@@ -13,6 +13,7 @@ const NOTICES = {
 const HAS_EXAMPLES = {
   workspace: ['documentUpload', 'map', 'risk', 'compare'].some(isEnabled),
   chatbot: isEnabled('sampleConversation'),
+  checklist: false, // 안내서의 실제 내용
 }
 
 // 실제 데이터가 아닌 내용을 알리는 줄. 화면이 실제 API와 연결되면 해당 문구를 지운다.

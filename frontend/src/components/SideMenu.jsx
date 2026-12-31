@@ -6,6 +6,7 @@ const MENU_GROUPS = [
     items: [
       { view: 'workspace', label: 'AI 안전 워크스페이스', tag: 'RAG' },
       { view: 'chatbot', label: 'AI 전세계약 챗봇' },
+      { view: 'checklist', label: '단계별 체크리스트' },
     ],
   },
   {

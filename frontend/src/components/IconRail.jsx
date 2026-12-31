@@ -4,6 +4,7 @@ import { isEnabled } from '../features.js'
 const RAIL_ITEMS = [
   { view: 'workspace', icon: 'home', title: 'AI 전세계약 워크스페이스' },
   { view: 'chatbot', icon: 'forum', title: 'AI 전세계약 챗봇' },
+  { view: 'checklist', icon: 'checklist', title: '단계별 체크리스트' },
   { view: 'map', icon: 'map', title: '부동산 지도' },
   { view: 'risk', icon: 'analytics', title: '전세계약 위험도 상세 분석' },
   { view: 'compare', icon: 'compare_arrows', title: '저장한 매물 비교·관리' },

@@ -9,6 +9,7 @@ import SideMenu from './components/SideMenu.jsx'
 import SourceModal from './components/SourceModal.jsx'
 import TopBar from './components/TopBar.jsx'
 import ChatbotView from './views/ChatbotView.jsx'
+import ChecklistView from './views/ChecklistView.jsx'
 import CompareView from './views/CompareView.jsx'
 import MapView from './views/MapView.jsx'
 import RiskView from './views/RiskView.jsx'
@@ -25,8 +26,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
-  // 워크스페이스에서 질문하면 챗봇 화면으로 옮겨 답변을 보여 준다.
-  function askFromWorkspace(question) {
+  // 워크스페이스나 체크리스트에서 질문하면 챗봇 화면으로 옮겨 답변을 보여 준다.
+  function askInChatbot(question) {
     navigateTo('chatbot')
     chat.sendQuestion(question)
   }
@@ -45,7 +46,7 @@ export default function App() {
             <WorkspaceView
               hidden={currentView !== 'workspace'}
               isLoading={chat.isLoading}
-              onAsk={askFromWorkspace}
+              onAsk={askInChatbot}
               onNavigate={navigateTo}
               onOpenSource={setOpenedSource}
             />
@@ -55,6 +56,13 @@ export default function App() {
             chat={chat}
             onOpenSource={setOpenedSource}
           />
+          {isEnabled('checklist') && (
+            <ChecklistView
+              hidden={currentView !== 'checklist'}
+              isLoading={chat.isLoading}
+              onAsk={askInChatbot}
+            />
+          )}
           {isEnabled('map') && (
             <MapView hidden={currentView !== 'map'} onNavigate={navigateTo} />
           )}
